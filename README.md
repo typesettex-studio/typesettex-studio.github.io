@@ -221,7 +221,7 @@ git commit -m "Describe your change"
 git push
 ```
 
-GitHub Pages rebuilds automatically (usually within a minute). The workflow that deployed it lives in the personal account `Dealora-prime`, with `.git/config` already pointing at the org repo.
+GitHub Pages rebuilds automatically (usually within a minute). This folder is already a git repo whose `origin` is `https://github.com/typesettex-studio/typesettex-studio.github.io.git`; its local config uses the GitHub CLI (`C:/Users/ashwin.megha/.tools/gh/bin/gh.exe auth git-credential`) so pushes authenticate as the org owner account `HAPPYLYZER200715`. If a push ever asks for credentials, run `gh auth login` (or `gh auth setup-git`) for that account, then push again.
 
 Any static host works because there is no build step:
 
