@@ -1,0 +1,250 @@
+# TypeSetTeX Studio — business website
+
+A complete, responsive one-page website for **TypeSetTeX Studio**, a LaTeX typesetting and academic formatting studio (research papers, theses, conference papers, books, reports, academic CVs, Word/PDF → LaTeX conversion).
+
+It is a **static site**: plain HTML, CSS and JavaScript with no build step, no framework and no dependencies to install. Fonts are loaded from Google Fonts; everything else is local.
+
+---
+
+## 1. Preview the site
+
+**Simplest:** double-click `index.html` — it opens in your browser and everything works.
+
+**Recommended (closer to real hosting):** run a tiny local server from this folder and open `http://localhost:4173`.
+
+```powershell
+# Python 3
+python -m http.server 4173
+
+# or Node.js
+npx serve -l 4173 .
+```
+
+Then open `http://localhost:4173` in Chrome, Edge, Firefox or Safari. (A server is needed only if you later add a form backend; `file://` works for everything currently in the site.)
+
+---
+
+## 2. Files in this folder
+
+```
+typesettex-studio/
+├── index.html            All page content: hero, services, showcase, process, pricing, FAQ, quote form, footer
+├── styles.css            Complete design system + responsive styles + reduced-motion support
+├── script.js             All interactivity (edit STUDIO_EMAIL and the LaTeX examples here)
+├── README.md             This file
+└── assets/
+    ├── logo-mark.svg     Orange rounded tile mark used in the header, menu and footer
+    ├── favicon.svg       Browser tab icon
+    └── og-card.png       1200 × 630 social sharing / link-preview card
+```
+
+External requests: only Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`). No analytics, no trackers, no cookies.
+
+---
+
+## 3. What's on the page
+
+| Section | What it does |
+|---|---|
+| Sticky header | Logo, glass section nav with a **sliding gradient pill** that follows the active section (and glides to whichever link you hover or focus), **Get a quote** button, scroll-progress bar. Collapses to a full-screen frosted-glass menu on mobile with the owner credit. |
+| Hero (`#top`) | Headline, intro, two CTAs, trust points, frosted paper mock-up with glass chips that tilt in 3D and parallax with the pointer, a handwritten “typeset with love ♥ **H.x.H**” note, and an animated template marquee (IEEEtran, Elsevier, Springer, ACM, Taylor & Francis, Wiley, MDPI, APA 7, Chicago…). |
+| Services (`#services`) | Six frosted glass cards with a light spotlight that follows the cursor: research papers, theses, conference papers, books/reports, academic CVs & cover letters, Word/PDF → LaTeX & equations. Each CTA jumps to the quote form and pre-selects that service. |
+| Showcase (`#work`) | Interactive glass tabs (Journal paper / Thesis / Book / Academic CV). Each tab swaps highlighted LaTeX source, file name, engine, page count and a rendered paper preview on a frosted stage. Includes a **Copy** button with a working fallback for non-secure contexts. |
+| Process (`#process`) | Four steps with glass time chips + a sticky sunset-gradient card with the 12-point “publish-ready” checklist. |
+| Pricing (`#pricing`) | Three plans (Quick typeset, Research paper, Thesis & long-form) — two frosted glass cards with pointer spotlight, one frosted sunset-gradient featured card. Plan buttons pre-fill the quote form and add the chosen plan to the brief. |
+| FAQ (`#faq`) | Eight native `<details>` accordion items (each its own glass card). With JavaScript on, open/close animates smoothly via height; with JavaScript off, the browser's native accordion still works. |
+| Quote / contact (`#quote`) | Frosted glass form over a refracted gradient halo. Validates input, builds a quote brief, opens the visitor's email app (`mailto:`) or copies the brief to the clipboard. Also has copy-email buttons. |
+| Footer | Glass footer with brand, section links, service links, format chips, a signed **H.x.H — HAPPYLYZER.x.HACKSUN** signature card, owner credit, dynamic year and back-to-top link. |
+| Extras | **“Silk” (v3.2) polish**: blur-free frosted glass tuned for 60fps scrolling, static sunset gradients instead of repainting animations, composited-only motion with iOS-like easing, native-app text selection (only the LaTeX source, email addresses and form fields can be selected/copied — everything else is locked like an app), 2 × 2 showcase tabs on phones, tighter small-phone spacing and a smaller back-to-top button. **“Liquid Glass” (v3) theme**: fixed living aurora backdrop, transparent frosted-glass sections/cards/nav/form/footer, sliding nav pill, pointer-parallax hero glows, 3D tilt on the paper stack, spotlights on cards, animated FAQ accordion, floating glass back-to-top button (hides over the footer), owner signature **HAPPYLYZER.x.HACKSUN / H.x.H** in the hero, mobile menu, footer, page metadata and social card, blur-rise scroll reveals, drifting aurora blobs, drawn headline underline, gradient text accents, button shine sweep, hover lifts, custom sunset scrollbar, fits every screen from 320px phones to 4K in portrait & landscape, notch-safe insets, touch-friendly tap targets and a compact / two-column mobile menu on short screens, skip-to-content link, keyboard-accessible tabs (arrow keys, Home/End), toast notifications, `prefers-reduced-motion` support, JSON-LD `ProfessionalService` schema with founder, Open Graph/Twitter meta tags. |
+
+---
+
+## 4. ⚠️ Replace before going live (placeholders)
+
+Everything below is a **placeholder** written to make the site look complete. Check each one and replace it with your real details before launch.
+
+### 4.1 Email address
+The studio email is already set to **`hellotypesettex.studio@gmail.com`** everywhere (JSON-LD, header/mobile menu, FAQ card, quote section, footer, `mailto:` links and `script.js`).
+
+To change it later:
+1. Open `script.js` and change line ~12 (and the fallbacks in `index.html` so the no-JS address matches):
+   ```js
+   const STUDIO_EMAIL = 'hellotypesettex.studio@gmail.com';
+   ```
+   All email links, visible addresses, the copy-email buttons and the form submission update automatically from this constant (when JS is enabled).
+2. Update the hard-coded fallbacks too (for no-JS visitors, search engines and link previews): replace every `hellotypesettex.studio@gmail.com` in `index.html` (search for it — it appears in the header/mobile menu, FAQ card, quote section, footer, `mailto:` links and the JSON-LD `"email"` field).
+
+### 4.2 Prices, scopes and deliverables
+In `index.html` → `#pricing`:
+
+- **Quick typeset — ₹499 / document** (up to 5 pages, 1 revision round)
+- **Research paper — ₹1,499 / paper** (up to 15 pages, 2 revision rounds)
+- **Thesis & long-form — Custom** (fixed quote, revisions scoped per project)
+
+Change the amounts, plan names, `data-plan="…"` attributes on the three plan buttons, the feature lists and the pricing note (“prices are starting points in INR…”) to match what you actually want to charge. If you don't want public prices, remove the numbers and keep “Custom / fixed quote”.
+
+### 4.3 Turnaround times, promises and claims
+These are illustrative and should reflect what you can actually deliver:
+
+- Process step chips: **“Takes ~5 minutes”**, **“Typical: 1–3 working days”**, **“1–2 revision rounds”** (`#process`).
+- FAQ answers: **24–48 hours** for short documents, **2–4 working days** for research papers, thesis/book timelines, revision policy, confidentiality/NDA, templates supported, “we don't write or edit your research content”, etc. (`#faq`).
+- Quote section: **“usually within one working day”** reply time, **“No payment now. No obligation.”**
+- Hero and checklist claims: **“0 errors · 0 warnings”** sample chip, **“NDA on request”**, **“Source files included”**, 12-point checklist card.
+- Showcase example stats: **6 pages**, **128 pages**, **184 pages**, **2 pages** for the demo documents.
+
+### 4.4 Sample documents (illustrative)
+The hero paper, four showcase papers and all LaTeX snippets use fictional examples (author “Aarav Sharma”, titles such as “Adaptive Graph Learning…”, Northfield Institute of Technology, etc.). They are design mock-ups, not real client work. You can edit the snippets, file names, engines and page counts in the `projects` object near the top of the showcase code in `script.js`. The rendered paper previews are static HTML inside `index.html` (search for `panel-journal`, `panel-thesis`, `panel-book`, `panel-cv`).
+
+### 4.5 Domain, social preview and SEO
+- The page currently has **no canonical URL**, and `og:image` / `twitter:image` use a **relative** path (`assets/og-card.png`). After deploying, change both to absolute URLs:
+  ```html
+  <meta property="og:image" content="https://your-domain.com/assets/og-card.png">
+  <meta name="twitter:image" content="https://your-domain.com/assets/og-card.png">
+  ```
+  Most social platforms require an absolute image URL. If you buy `typesettex.studio`, use `https://typesettex.studio/…`.
+- Optionally add `<link rel="canonical" href="https://your-domain.com/">`, `og:url`, and a `"url"` / `"sameAs"` (LinkedIn, GitHub, Google Scholar…) to the JSON-LD block in `<head>`.
+- The social card image `assets/og-card.png` (1200 × 630) was rendered from an HTML mock-up; it's a PNG you can use as-is, or replace it with a screenshot/design made in Canva or Figma. Keep the same 1200 × 630 size.
+
+---
+
+## 5. How to customise
+
+### Colours, fonts and spacing
+Open `styles.css`. The file has five layers (each later layer overrides the one before):
+
+1. **Structure & layout rules** (lines 1–4483): grid, spacing, type scale, responsive breakpoints and reduced-motion handling.
+2. **Luminous theme (v2)** (starts at the `LUMINOUS THEME (v2)` banner, line ~4486): the bright “sunlit editorial” colour system — ivory paper, coral → rose → violet gradients, gradients on accent words, gradient checklist & featured plan, light footer, etc.
+3. **Liquid Glass theme (v3)** (starts at `LIQUID GLASS (v3)`, line ~5818): transparent frosted-glass surfaces, a fixed living aurora backdrop (`body::before`), the sliding nav pill, glass cards/FAQ/forms, owner signature styles (`H.x.H`) and the motion hooks. Sections become transparent here so the aurora shows through every glass surface.
+4. **Finish & Fit (v3.1)** (starts at `FINISH & FIT (v3.1)`, line ~6777): custom scrollbar (sunset pill thumb on a clear track, with a thin themed fallback for Firefox), safe-area padding for notched / rounded phones, light `color-scheme` + autofill styling, 16px mobile form text (stops iOS zoom on focus), larger touch targets, a compact / two-column mobile menu on short and landscape screens, the hero visual fix on small laptops (981–1280px) and a slightly wider container on 1700px+ / 4K displays.
+5. **Silk (v3.2)** (starts at `SILK (v3.2)`, line ~7197): performance + feel pass — removes every `backdrop-filter` (compensating with slightly richer semi-opaque glass gradients), drops the noise blend pass, freezes animated gradient positions, swaps the aurora's rotate/scale drift for a slow translate, moves the button shine sweep and status-dot pulse onto transform/opacity only, softens reveal timing, throttles the card spotlight to one write per animation frame, adds `touch-action: manipulation` + `overscroll-behavior: contain`, locks text selection everywhere except the copy-worthy content (LaTeX code, email addresses, form fields), turns the phone tabs into a 2 × 2 grid, tightens phone spacing and adds `-webkit-tap-highlight-color` cleanup.
+
+The palette variables live at the top of the v2 block:
+
+```css
+--ink: #231a35;          /* deep plum — headings & primary text (no dark backgrounds) */
+--paper: #fff7ee;        /* warm ivory base */
+--accent: #ff5a3c;       /* coral */
+--accent-deep: #c2351a;  /* accessible coral for small text on light backgrounds */
+--rose: #ff3d7f;
+--violet: #7c5cff;
+--mint: #1fa878;
+--gold: #ffb347;
+--grad-warm: linear-gradient(100deg, #ff5a3c 0%, #ff3d7f 46%, #6d4bff 100%);
+--grad-sunset: linear-gradient(140deg, #ff6a3d 0%, #ff3f79 50%, #7b5bff 100%);
+--font-display: "Instrument Serif", …;   /* headlines */
+--font-sans: "Manrope", …;               /* body & UI */
+--font-mono: "JetBrains Mono", …;        /* code, labels */
+--font-paper: "STIX Two Text", …;        /* rendered paper previews */
+--font-script: "Caveat", …;              /* handwritten “typeset with love” note */
+--font-sign: "Mrs Saint Delafield", …;   /* H.x.H signature (v3) */
+--container: 1240px;
+```
+
+The v3 block adds the glass tokens at its top — tweak these to make the glass stronger/softer:
+
+```css
+--glass-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.32) 100%);
+--glass-bg-strong: linear-gradient(140deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%);
+--glass-border: rgba(255, 255, 255, 0.74);
+--glass-blur: blur(12px) saturate(150%);
+--glass-shadow: 0 26px 56px -34px rgba(84, 42, 84, 0.42), …;
+```
+
+Only the LaTeX code window (`.code-window`) stays dark as a deliberate contrast moment. Every section background is transparent over the fixed aurora; cards, nav, tabs, FAQ, form, footer, chips and toast keep the frosted-glass look with layered white gradients, hairline borders and inset highlights. The original `--glass-blur` token is still defined in the v3 block, but the Silk (v3.2) layer sets `backdrop-filter: none` on every surface — live background blur is what made scrolling feel heavy — so the glass now costs nothing extra per frame. Where a browser lacks `backdrop-filter`, the `@supports not` fallback still supplies near-opaque surfaces.
+
+Animations & interactions:
+- **CSS keyframes:** `auroraOne` / `auroraTwo` (drifting hero blobs), `auroraSoft` (slow translate-only drift of the full-page aurora), `orbitSpin` (dashed orbit), `cardFloat` (floating hero paper), `twinkle` (sparkles), `floatY` (chips), `marquee` (template strip), `panelIn` (tab panel swap), `dotPing` (composited status-dot pulse) and `drawUnderline` (hand-drawn line under “publish-ready.” and the signature swash). Everything that loops is transform/opacity only, so it runs on the compositor. The old `gradientFlow`, `gradientDrift`, `ambientDrift` and `pulseDot` keyframes still exist in earlier layers but are switched off in Silk (gradient words and the sunset panels use rich static blends instead).
+- **Scroll reveals:** opacity + rise (`translate`) on a calm ease-out curve, triggered by `IntersectionObserver`, with halved stagger delays so content settles quickly.
+- **Pointer effects (fine pointers only):** hero glows parallax, paper stack tilts in 3D (`--rx` / `--ry`), floating chips drift, and service/pricing cards get a light spotlight (`--mx` / `--my`) that follows the cursor, throttled to one style write per animation frame.
+- **Components:** sliding gradient nav pill (follows active section, hover & keyboard focus), height-animated FAQ accordion, floating back-to-top button with hide-on-footer, logo wiggle on hover, custom sunset scrollbar.
+- **Text selection:** `html, body { user-select: none }` makes the site behave like a native app — headings, paragraphs, buttons, cards and menu items don’t highlight when tapped or dragged. Selection is switched back on only for `.code-window__pre` (the LaTeX source, with its own coral selection tint), `.js-email-text` (email addresses) and `input` / `textarea` / `select` / `[contenteditable]`. Copy buttons keep working as before.
+- **Devices & browsers:** content fits every screen from 320px phones to 2560px+ desktops, in portrait and landscape (tested on 320, 360, 375, 390, 414, 430, 480, 600, 768, 820, 1024, 1180, 1280, 1366, 1440, 1920 and 2560px wide viewports, plus 667×375 / 844×390 / 932×430 landscape phones). Safe-area insets (`env()`) keep the header, mobile menu, to-top button, toast and footer clear of notches and home indicators. Touch screens get 40px tap targets, no sticky hover lifts, 16px form fields (no iOS auto-zoom), a compact menu on short screens and a two-column menu in landscape. Phones (≤600px) see all four showcase tabs at once as a 2 × 2 grid, calmer section spacing and a compact 42px back-to-top button (≤390px). `color-scheme: light` keeps native pickers, dropdowns and autofill consistent even when the device is in dark mode.
+- **Reduced motion:** `prefers-reduced-motion: reduce` turns off reveals, pointer tilt/parallax/spotlight JS, aurora drift, FAQ height animation and looping CSS motion, while keeping glass surfaces and all content readable.
+
+If you change fonts, update the Google Fonts `<link>` in `index.html` as well. To run fully offline (e.g., in a demo with no internet), download the font files and self-host them with `@font-face` rules instead of the Google Fonts link.
+
+### Services
+Service cards live in `index.html` under `<section … id="services">`. Each CTA looks like:
+
+```html
+<a class="service-card__link" href="#quote" data-service="Research paper">
+```
+
+The `data-service` value **must exactly match** one of the `<option>` values in the form's `#service` select:
+
+`Research paper`, `Thesis / dissertation`, `Conference paper`, `Book / report`, `CV / cover letter`, `Word/PDF to LaTeX conversion`, `Other / not sure yet`.
+
+If you add a new service, add a matching `<option>` first, then use the same text in `data-service`.
+
+### Pricing buttons
+Each plan CTA has `data-service` (which service to pre-select) and `data-plan` (the text shown in the chip on the form and included in the brief):
+
+```html
+<a … href="#quote" data-service="Research paper" data-plan="Research paper — from ₹1,499">
+```
+
+### FAQ
+Edit/add/remove `<details class="faq-item">` blocks in `#faq`. No JavaScript changes needed — with JS enabled the open/close height is animated, and without JS (or with reduced motion) the native `<details>` toggle takes over.
+
+### Owner name & signature (HAPPYLYZER.x.HACKSUN / H.x.H)
+The site is signed by **HAPPYLYZER.x.HACKSUN**, short **H.x.H**. To change or localise it, search for `HAPPYLYZER` / `H.x.H` in:
+- `index.html` — `meta name="author"`, JSON-LD `founder` / `creator`, hero scribble (`.hero__sign`), mobile menu credit (`.mobile-nav__credit`), footer signature card (`.signature`), footer credit line.
+- `assets/og-card.png` — social card (also shows the signature; regenerate or edit the image if you change the name).
+- The signature font is `Mrs Saint Delafield` (Google Fonts, loaded in `index.html`); the cursive “typeset with love” note uses `Caveat`.
+
+### Phone / WhatsApp
+There is currently **no phone number or WhatsApp button** (I didn't want to invent one). If you want WhatsApp, add a link to `https://wa.me/91XXXXXXXXXX` in the hero actions / quote section / footer and update the copy accordingly.
+
+---
+
+## 6. Making the quote form send real emails
+
+Right now the form is **100% static and privacy-friendly**:
+
+- **Send project brief** validates the fields, builds a formatted brief and opens the visitor's default email app with the recipient, subject and body pre-filled. The visitor must press Send in their own mail app. If they don't have one configured, nothing is sent — that's why the **Copy brief instead** button exists (it copies “To / Subject / body” to the clipboard and tells them to paste it into an email).
+- No data is transmitted to any server by this website.
+
+If you want submissions to arrive without the visitor opening their email app, connect a form service. The easiest options (all have free tiers):
+
+1. **Formspree / Getform / Basin / Web3Forms** — create a form endpoint, then in `script.js` replace the `window.location.href = mailtoLink;` line inside the `form.addEventListener('submit', …)` handler with a `fetch('https://…', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })` call, and show the success state on OK. Remember to add `name="..."` attributes to the fields.
+2. **Netlify Forms** (if hosting on Netlify) — add `name="quote" method="POST" data-netlify="true"` to `<form id="quoteForm">`, include a hidden `<input type="hidden" name="form-name" value="quote">`, and remove the `e.preventDefault()` submit handler so the browser posts normally.
+3. **Your own endpoint** — any serverless function or PHP script that accepts a POST and emails you.
+
+Whichever you choose, add a spam honeypot field and test it before launch. Keep the **Copy brief** button as a fallback.
+
+---
+
+## 7. Publishing the site
+
+Any static host works because there is no build step:
+
+- **Netlify Drop** — go to `app.netlify.com/drop` and drag this whole folder onto the page. Add your custom domain in Site settings → Domain management.
+- **Cloudflare Pages / Vercel** — import the folder/repository; leave build command empty and output directory as the root.
+- **GitHub Pages** — push the folder to a repo and enable Pages on the main branch.
+- **Any shared hosting / cPanel** — upload `index.html`, `styles.css`, `script.js` and `assets/` into `public_html`.
+
+After publishing: open the live URL on a real phone, click every link, submit the form, and run the URL through Google's Rich Results Test (for the JSON-LD) and a social preview debugger (LinkedIn Post Inspector / Facebook Sharing Debugger / opengraph.xyz) to confirm the preview image loads.
+
+---
+
+## 8. Notes for developers
+
+- **No JavaScript?** All content, the layout and the FAQ accordion stay visible and usable (native `<details>` toggle), every anchor link still jumps to its section, and the H.x.H signature swash shows fully drawn. The showcase tabs/code window, mobile menu toggle, copy buttons and the quote form need JavaScript. Reveal animations are opt-in via the `js` class on `<html>` (added by an inline script in `<head>`), so nothing stays hidden if JS fails or is disabled.
+- **Accessibility:** skip link, landmarks (`header`, `main`, `footer`, `nav`), labelled form fields, `aria-selected` / `role="tab"` on showcase tabs, `aria-expanded` on the menu toggle, visible `:focus-visible` rings, `prefers-reduced-motion` media query, decorative SVGs marked `aria-hidden`.
+- **Clipboard:** uses the async Clipboard API on `https://` or `localhost`, with a `execCommand('copy')` fallback for `file://` and older browsers.
+- **Fonts:** the Google Fonts URL loads Instrument Serif (display), Manrope (UI), JetBrains Mono (code/labels), STIX Two Text (paper previews), Caveat (handwritten note in the hero) and Mrs Saint Delafield (H.x.H signature).
+- **Scrollbar:** in Chromium, Edge and Safari the page scrollbar is a rounded coral → rose → violet pill on a clear 12px track (`::-webkit-scrollbar` rules in the Finish & Fit layer); Firefox falls back to `scrollbar-width: thin; scrollbar-color`. On iOS/Android the native overlay scrollbar is used (nothing to style there) and the dark code window gets its own subtle light thumb.
+- **Text selection:** global `user-select: none` lives in the Silk (v3.2) layer, with `user-select: text` re-enabled only for `.code-window__pre`, `.js-email-text`, and form controls. Native inputs still select/edit normally; the JS clipboard fallback uses a temporary off-screen `<textarea>`, so it is unaffected.
+- **Testing done:** Chrome headless at 320–2560 px widths plus landscape phones and touch emulation (no horizontal overflow, no clipped text, no console errors, mobile menu fits without scrolling at every phone size), tab switching/keyboard navigation across all four showcase tabs, copy-code, service & plan pre-fill, form validation, copy-brief, mobile menu (open / Escape / link click), FAQ animated open/close, nav sliding pill, pointer tilt/spotlight, back-to-top, anchor offsets, scroll reveals, `file://` mode, no-JS mode and reduced-motion mode — all re-checked after the v3.2 Silk pass (email set to `hellotypesettex.studio@gmail.com`). The Silk checks additionally confirm: zero `backdrop-filter` / blend-mode surfaces, no looping `background-position` animations, computed `user-select: none` on headings/paragraphs/buttons and `text` on code, email text and inputs, triple-click copy of every email address, drag/double-click selection in the code window, and the 2 × 2 phone tab layout at 320px.
+
+---
+
+## 9. Quick launch checklist
+
+- [x] ~~Replace `hello@typesettex.studio`~~ — set to `hellotypesettex.studio@gmail.com` in `script.js` (`STUDIO_EMAIL`) and `index.html` (9 occurrences, including JSON-LD).
+- [ ] Review prices, plan features and `data-plan` strings in `#pricing`.
+- [ ] Review turnaround times and FAQ claims.
+- [ ] Add phone/WhatsApp if you want it.
+- [ ] Confirm the owner name & signature (`HAPPYLYZER.x.HACKSUN` / `H.x.H`) in `index.html`, JSON-LD and `assets/og-card.png`.
+- [ ] Deploy, connect your domain, and switch `og:image` / `twitter:image` to absolute `https://` URLs.
+- [ ] Test the quote form on the live site (and connect a form backend if you don't want to rely on `mailto:`).
