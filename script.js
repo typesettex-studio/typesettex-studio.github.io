@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    1. Change STUDIO_EMAIL below to your real email address. Every email link,
       visible address and form submission updates automatically.
-   2. Prices, copy and example documents live in index.html.
+   2. Plans, copy and example documents live in index.html.
    ========================================================================== */
 
 (function () {
@@ -550,7 +550,7 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
     });
   });
 
-  /* ---------- Quote form: prefill from services / plans ---------- */
+  /* ---------- Free request form: prefill from services / plans ---------- */
   const form = $('#quoteForm');
   const serviceSelect = $('#service');
   const planChip = $('#planChip');
@@ -617,11 +617,11 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
         details: $('#details').value.trim()
       };
 
-      const subject = `Project quote — ${data.service || 'LaTeX project'}${data.name ? ` — ${data.name}` : ''}`;
+      const subject = `Free typesetting request — ${data.service || 'LaTeX project'}${data.name ? ` — ${data.name}` : ''}`;
       const lines = [
         'Hi TypeSetTeX Studio,',
         '',
-        "I'd like a quote for a LaTeX project.",
+        "I'd like to request free typesetting (training mode) for a LaTeX project.",
         '',
         `Name: ${data.name}`,
         `Email: ${data.email}`,
@@ -647,7 +647,7 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
         form.reportValidity();
         if (formStatus) {
           formStatus.classList.remove('is-success');
-          formStatus.textContent = 'Please complete the highlighted fields so we can prepare your quote.';
+          formStatus.textContent = 'Please complete the highlighted fields so we can prepare your free request.';
         }
         return;
       }

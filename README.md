@@ -30,7 +30,7 @@ Then open `http://localhost:4173` in Chrome, Edge, Firefox or Safari. (A server 
 
 ```
 typesettex-studio/
-├── index.html            All page content: hero, services, showcase, process, pricing, FAQ, quote form, footer
+├── index.html            All page content: hero, services, showcase, process, pricing (free), FAQ, request form, footer
 ├── styles.css            Complete design system + responsive styles + reduced-motion support
 ├── script.js             All interactivity (edit STUDIO_EMAIL and the LaTeX examples here)
 ├── README.md             This file
@@ -48,16 +48,16 @@ External requests: only Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.co
 
 | Section | What it does |
 |---|---|
-| Sticky header | Logo, glass section nav with a **sliding gradient pill** that follows the active section (and glides to whichever link you hover or focus), **Get a quote** button, scroll-progress bar. Collapses to a full-screen frosted-glass menu on mobile with the owner credit. |
+| Sticky header | Logo, glass section nav with a **sliding gradient pill** that follows the active section (and glides to whichever link you hover or focus), **Free** nav link, **Start free** button, scroll-progress bar. Collapses to a full-screen frosted-glass menu on mobile with the owner credit. |
 | Hero (`#top`) | Headline, intro, two CTAs, trust points, frosted paper mock-up with glass chips that tilt in 3D and parallax with the pointer, a handwritten “typeset with love ♥ **H.x.H**” note, and an animated template marquee (IEEEtran, Elsevier, Springer, ACM, Taylor & Francis, Wiley, MDPI, APA 7, Chicago…). |
-| Services (`#services`) | Six frosted glass cards with a light spotlight that follows the cursor: research papers, theses, conference papers, books/reports, academic CVs & cover letters, Word/PDF → LaTeX & equations. Each CTA jumps to the quote form and pre-selects that service. |
+| Services (`#services`) | Six frosted glass cards with a light spotlight that follows the cursor: research papers, theses, conference papers, books/reports, academic CVs & cover letters, Word/PDF → LaTeX & equations. Each **Start free** CTA jumps to the request form and pre-selects that service. |
 | Showcase (`#work`) | Interactive glass tabs (Journal paper / Thesis / Book / Academic CV). Each tab swaps highlighted LaTeX source, file name, engine, page count and a rendered paper preview on a frosted stage. Includes a **Copy** button with a working fallback for non-secure contexts. |
 | Process (`#process`) | Four steps with glass time chips + a sticky sunset-gradient card with the 12-point “publish-ready” checklist. |
-| Pricing (`#pricing`) | Three plans (Quick typeset, Research paper, Thesis & long-form) — two frosted glass cards with pointer spotlight, one frosted sunset-gradient featured card. Plan buttons pre-fill the quote form and add the chosen plan to the brief. |
-| FAQ (`#faq`) | Eight native `<details>` accordion items (each its own glass card). With JavaScript on, open/close animates smoothly via height; with JavaScript off, the browser's native accordion still works. |
-| Quote / contact (`#quote`) | Frosted glass form over a refracted gradient halo. Validates input, builds a quote brief, opens the visitor's email app (`mailto:`) or copies the brief to the clipboard. Also has copy-email buttons. |
+| Pricing / free (`#pricing`) | Three plans (Quick typeset, Research paper, Thesis & long-form) — all **Free in training mode** (no charges, no subscriptions, no payment details; honest feedback requested in return) — two frosted glass cards with pointer spotlight, one frosted sunset-gradient featured card. Plan buttons pre-fill the request form and add the chosen plan to the brief. |
+| FAQ (`#faq`) | Nine native `<details>` accordion items (each its own glass card); the first one, open by default, explains the free training mode. With JavaScript on, open/close animates smoothly via height; with JavaScript off, the browser's native accordion still works. |
+| Quote / contact (`#quote`) | Frosted glass free-request form over a refracted gradient halo. Validates input, builds a free typesetting request brief, opens the visitor's email app (`mailto:`) or copies the brief to the clipboard. Also has copy-email buttons. |
 | Footer | Glass footer with brand, section links, service links, format chips, a signed **H.x.H — HAPPYLYZER.x.HACKSUN** signature card, owner credit, dynamic year and back-to-top link. |
-| Extras | **“Silk” (v3.2) polish**: blur-free frosted glass tuned for 60fps scrolling, static sunset gradients instead of repainting animations, composited-only motion with iOS-like easing, native-app text selection (only the LaTeX source, email addresses and form fields can be selected/copied — everything else is locked like an app), 2 × 2 showcase tabs on phones, tighter small-phone spacing and a smaller back-to-top button. **“Liquid Glass” (v3) theme**: fixed living aurora backdrop, transparent frosted-glass sections/cards/nav/form/footer, sliding nav pill, pointer-parallax hero glows, 3D tilt on the paper stack, spotlights on cards, animated FAQ accordion, floating glass back-to-top button (hides over the footer), owner signature **HAPPYLYZER.x.HACKSUN / H.x.H** in the hero, mobile menu, footer, page metadata and social card, blur-rise scroll reveals, drifting aurora blobs, drawn headline underline, gradient text accents, button shine sweep, hover lifts, custom sunset scrollbar, fits every screen from 320px phones to 4K in portrait & landscape, notch-safe insets, touch-friendly tap targets and a compact / two-column mobile menu on short screens, skip-to-content link, keyboard-accessible tabs (arrow keys, Home/End), toast notifications, `prefers-reduced-motion` support, JSON-LD `ProfessionalService` schema with founder, Open Graph/Twitter meta tags. |
+| Extras | **“Training mode” (v3.3)**: all prices and payment wording removed — every service and plan is shown as **Free in training mode** (no charges, no subscriptions, no payment details; honest feedback requested in return), with CTAs, process, FAQ, request form, meta/OG tags and JSON-LD `priceRange` updated to match. **“Silk” (v3.2) polish**: blur-free frosted glass tuned for 60fps scrolling, static sunset gradients instead of repainting animations, composited-only motion with iOS-like easing, native-app text selection (only the LaTeX source, email addresses and form fields can be selected/copied — everything else is locked like an app), 2 × 2 showcase tabs on phones, tighter small-phone spacing and a smaller back-to-top button. **“Liquid Glass” (v3) theme**: fixed living aurora backdrop, transparent frosted-glass sections/cards/nav/form/footer, sliding nav pill, pointer-parallax hero glows, 3D tilt on the paper stack, spotlights on cards, animated FAQ accordion, floating glass back-to-top button (hides over the footer), owner signature **HAPPYLYZER.x.HACKSUN / H.x.H** in the hero, mobile menu, footer, page metadata and social card, blur-rise scroll reveals, drifting aurora blobs, drawn headline underline, gradient text accents, button shine sweep, hover lifts, custom sunset scrollbar, fits every screen from 320px phones to 4K in portrait & landscape, notch-safe insets, touch-friendly tap targets and a compact / two-column mobile menu on short screens, skip-to-content link, keyboard-accessible tabs (arrow keys, Home/End), toast notifications, `prefers-reduced-motion` support, JSON-LD `ProfessionalService` schema with founder, Open Graph/Twitter meta tags. |
 
 ---
 
@@ -76,21 +76,25 @@ To change it later:
    All email links, visible addresses, the copy-email buttons and the form submission update automatically from this constant (when JS is enabled).
 2. Update the hard-coded fallbacks too (for no-JS visitors, search engines and link previews): replace every `hellotypesettex.studio@gmail.com` in `index.html` (search for it — it appears in the header/mobile menu, FAQ card, quote section, footer, `mailto:` links and the JSON-LD `"email"` field).
 
-### 4.2 Prices, scopes and deliverables
-In `index.html` → `#pricing`:
+### 4.2 Training mode — everything is free (current state)
+The studio is in **training mode** right now, so the site charges nothing: every service and all three plans are shown as **Free** — no charges, no subscriptions, no payment details — in exchange for honest feedback on the formatted document. This is applied consistently across the site:
 
-- **Quick typeset — ₹499 / document** (up to 5 pages, 1 revision round)
-- **Research paper — ₹1,499 / paper** (up to 15 pages, 2 revision rounds)
-- **Thesis & long-form — Custom** (fixed quote, revisions scoped per project)
+- `index.html` → `#pricing`: the three plan cards say **Free / document**, **Free / paper** and **Free / project**, with badge “Start here”, the pricing note, and the new FAQ item **“Is everything really free?”** (open by default). The hero lead + trust list, process steps, `#quote` section, and header/footer nav labels (**Free**, **Start free**) match.
+- Meta description, Open Graph / Twitter descriptions, and JSON-LD `description` + `priceRange` (“Free during training mode”).
+- `script.js`: the request brief subject/body (“Free typesetting request…”) and the form validation message.
 
-Change the amounts, plan names, `data-plan="…"` attributes on the three plan buttons, the feature lists and the pricing note (“prices are starting points in INR…”) to match what you actually want to charge. If you don't want public prices, remove the numbers and keep “Custom / fixed quote”.
+When you later leave training mode and introduce paid plans:
+1. Replace the **Free** labels in the three plan cards (`plan__amt plan__amt--text` + `plan__per`) with prices or “Custom”, and update the three `data-plan="… free (training mode)"` attributes plus the pricing heading/intro/note.
+2. Update the FAQ answer **“Is everything really free?”**, the hero/process/quote copy that mentions free training mode, and the header/footer CTA labels if needed.
+3. Update the meta/OG descriptions and JSON-LD `description` / `priceRange`.
+4. Update the request-brief wording in `script.js` (`buildBrief()`).
 
 ### 4.3 Turnaround times, promises and claims
 These are illustrative and should reflect what you can actually deliver:
 
 - Process step chips: **“Takes ~5 minutes”**, **“Typical: 1–3 working days”**, **“1–2 revision rounds”** (`#process`).
 - FAQ answers: **24–48 hours** for short documents, **2–4 working days** for research papers, thesis/book timelines, revision policy, confidentiality/NDA, templates supported, “we don't write or edit your research content”, etc. (`#faq`).
-- Quote section: **“usually within one working day”** reply time, **“No payment now. No obligation.”**
+- Quote section: **“usually within one working day”** reply time, **“Free in training mode. No payment, no subscription.”**, and the three-step summary (send brief → confirm plan → review & receive + feedback).
 - Hero and checklist claims: **“0 errors · 0 warnings”** sample chip, **“NDA on request”**, **“Source files included”**, 12-point checklist card.
 - Showcase example stats: **6 pages**, **128 pages**, **184 pages**, **2 pages** for the demo documents.
 
@@ -177,7 +181,7 @@ If you add a new service, add a matching `<option>` first, then use the same tex
 Each plan CTA has `data-service` (which service to pre-select) and `data-plan` (the text shown in the chip on the form and included in the brief):
 
 ```html
-<a … href="#quote" data-service="Research paper" data-plan="Research paper — from ₹1,499">
+<a … href="#quote" data-service="Research paper" data-plan="Research paper — free (training mode)">
 ```
 
 ### FAQ
@@ -194,11 +198,11 @@ There is currently **no phone number or WhatsApp button** (I didn't want to inve
 
 ---
 
-## 6. Making the quote form send real emails
+## 6. Making the request form send real emails
 
 Right now the form is **100% static and privacy-friendly**:
 
-- **Send project brief** validates the fields, builds a formatted brief and opens the visitor's default email app with the recipient, subject and body pre-filled. The visitor must press Send in their own mail app. If they don't have one configured, nothing is sent — that's why the **Copy brief instead** button exists (it copies “To / Subject / body” to the clipboard and tells them to paste it into an email).
+- **Send free request** validates the fields, builds a formatted brief and opens the visitor's default email app with the recipient, subject and body pre-filled. The visitor must press Send in their own mail app. If they don't have one configured, nothing is sent — that's why the **Copy brief instead** button exists (it copies “To / Subject / body” to the clipboard and tells them to paste it into an email).
 - No data is transmitted to any server by this website.
 
 If you want submissions to arrive without the visitor opening their email app, connect a form service. The easiest options (all have free tiers):
@@ -236,23 +240,23 @@ After publishing: open the live URL on a real phone, click every link, submit th
 
 ## 8. Notes for developers
 
-- **No JavaScript?** All content, the layout and the FAQ accordion stay visible and usable (native `<details>` toggle), every anchor link still jumps to its section, and the H.x.H signature swash shows fully drawn. The showcase tabs/code window, mobile menu toggle, copy buttons and the quote form need JavaScript. Reveal animations are opt-in via the `js` class on `<html>` (added by an inline script in `<head>`), so nothing stays hidden if JS fails or is disabled.
+- **No JavaScript?** All content, the layout and the FAQ accordion stay visible and usable (native `<details>` toggle), every anchor link still jumps to its section, and the H.x.H signature swash shows fully drawn. The showcase tabs/code window, mobile menu toggle, copy buttons and the request form need JavaScript. Reveal animations are opt-in via the `js` class on `<html>` (added by an inline script in `<head>`), so nothing stays hidden if JS fails or is disabled.
 - **Accessibility:** skip link, landmarks (`header`, `main`, `footer`, `nav`), labelled form fields, `aria-selected` / `role="tab"` on showcase tabs, `aria-expanded` on the menu toggle, visible `:focus-visible` rings, `prefers-reduced-motion` media query, decorative SVGs marked `aria-hidden`.
 - **Clipboard:** uses the async Clipboard API on `https://` or `localhost`, with a `execCommand('copy')` fallback for `file://` and older browsers.
 - **Fonts:** the Google Fonts URL loads Instrument Serif (display), Manrope (UI), JetBrains Mono (code/labels), STIX Two Text (paper previews), Caveat (handwritten note in the hero) and Mrs Saint Delafield (H.x.H signature).
 - **Scrollbar:** in Chromium, Edge and Safari the page scrollbar is a rounded coral → rose → violet pill on a clear 12px track (`::-webkit-scrollbar` rules in the Finish & Fit layer); Firefox falls back to `scrollbar-width: thin; scrollbar-color`. On iOS/Android the native overlay scrollbar is used (nothing to style there) and the dark code window gets its own subtle light thumb.
 - **Text selection:** global `user-select: none` lives in the Silk (v3.2) layer, with `user-select: text` re-enabled only for `.code-window__pre`, `.js-email-text`, and form controls. Native inputs still select/edit normally; the JS clipboard fallback uses a temporary off-screen `<textarea>`, so it is unaffected.
-- **Testing done:** Chrome headless at 320–2560 px widths plus landscape phones and touch emulation (no horizontal overflow, no clipped text, no console errors, mobile menu fits without scrolling at every phone size), tab switching/keyboard navigation across all four showcase tabs, copy-code, service & plan pre-fill, form validation, copy-brief, mobile menu (open / Escape / link click), FAQ animated open/close, nav sliding pill, pointer tilt/spotlight, back-to-top, anchor offsets, scroll reveals, `file://` mode, no-JS mode and reduced-motion mode — all re-checked after the v3.2 Silk pass (email set to `hellotypesettex.studio@gmail.com`). The Silk checks additionally confirm: zero `backdrop-filter` / blend-mode surfaces, no looping `background-position` animations, computed `user-select: none` on headings/paragraphs/buttons and `text` on code, email text and inputs, triple-click copy of every email address, drag/double-click selection in the code window, and the 2 × 2 phone tab layout at 320px.
+- **Testing done:** Chrome headless at 320–2560 px widths plus landscape phones and touch emulation (no horizontal overflow, no clipped text, no console errors, mobile menu fits without scrolling at every phone size), tab switching/keyboard navigation across all four showcase tabs, copy-code, service & plan pre-fill, form validation, copy-brief, mobile menu (open / Escape / link click), FAQ animated open/close, nav sliding pill, pointer tilt/spotlight, back-to-top, anchor offsets, scroll reveals, `file://` mode, no-JS mode and reduced-motion mode — all re-checked after the v3.2 Silk pass (email set to `hellotypesettex.studio@gmail.com`). The Silk checks additionally confirm: zero `backdrop-filter` / blend-mode surfaces, no looping `background-position` animations, computed `user-select: none` on headings/paragraphs/buttons and `text` on code, email text and inputs, triple-click copy of every email address, drag/double-click selection in the code window, and the 2 × 2 phone tab layout at 320px. The v3.3 training-mode content update (all plans free, new “Is everything really free?” FAQ, updated CTAs/hero/process/quote/request form/JSON-LD) was re-tested across desktop and phone widths with zero overflow and zero console errors.
 
 ---
 
 ## 9. Quick launch checklist
 
 - [x] ~~Replace `hello@typesettex.studio`~~ — set to `hellotypesettex.studio@gmail.com` in `script.js` (`STUDIO_EMAIL`) and `index.html` (9 occurrences, including JSON-LD).
-- [ ] Review prices, plan features and `data-plan` strings in `#pricing`.
+- [x] ~~Review prices, plan features and `data-plan` strings in `#pricing`.~~ — all three plans are now **Free in training mode** (no prices; feedback requested in return), with matching CTAs, FAQ, quote section, meta tags and JSON-LD. When paid plans open later, follow §4.2.
 - [ ] Review turnaround times and FAQ claims.
 - [ ] Add phone/WhatsApp if you want it.
 - [ ] Confirm the owner name & signature (`HAPPYLYZER.x.HACKSUN` / `H.x.H`) in `index.html`, JSON-LD and `assets/og-card.png`.
 - [x] Deploy on GitHub Pages at `https://typesettex-studio.github.io/` with absolute canonical / Open Graph / Twitter image URLs and JSON-LD `url`.
 - [ ] (Optional) Connect a custom domain or add `sameAs` social profile links to the JSON-LD.
-- [ ] Test the quote form on the live site (and connect a form backend if you don't want to rely on `mailto:`).
+- [ ] Test the request form on the live site (and connect a form backend if you don't want to rely on `mailto:`).
