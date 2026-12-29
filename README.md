@@ -1,5 +1,7 @@
 # TypeSetTeX Studio — business website
 
+**Live site:** [https://typesettex-studio.github.io/](https://typesettex-studio.github.io/) (GitHub Pages, source repo: `typesettex-studio/typesettex-studio.github.io`)
+
 A complete, responsive one-page website for **TypeSetTeX Studio**, a LaTeX typesetting and academic formatting studio (research papers, theses, conference papers, books, reports, academic CVs, Word/PDF → LaTeX conversion).
 
 It is a **static site**: plain HTML, CSS and JavaScript with no build step, no framework and no dependencies to install. Fonts are loaded from Google Fonts; everything else is local.
@@ -96,13 +98,8 @@ These are illustrative and should reflect what you can actually deliver:
 The hero paper, four showcase papers and all LaTeX snippets use fictional examples (author “Aarav Sharma”, titles such as “Adaptive Graph Learning…”, Northfield Institute of Technology, etc.). They are design mock-ups, not real client work. You can edit the snippets, file names, engines and page counts in the `projects` object near the top of the showcase code in `script.js`. The rendered paper previews are static HTML inside `index.html` (search for `panel-journal`, `panel-thesis`, `panel-book`, `panel-cv`).
 
 ### 4.5 Domain, social preview and SEO
-- The page currently has **no canonical URL**, and `og:image` / `twitter:image` use a **relative** path (`assets/og-card.png`). After deploying, change both to absolute URLs:
-  ```html
-  <meta property="og:image" content="https://your-domain.com/assets/og-card.png">
-  <meta name="twitter:image" content="https://your-domain.com/assets/og-card.png">
-  ```
-  Most social platforms require an absolute image URL. If you buy `typesettex.studio`, use `https://typesettex.studio/…`.
-- Optionally add `<link rel="canonical" href="https://your-domain.com/">`, `og:url`, and a `"url"` / `"sameAs"` (LinkedIn, GitHub, Google Scholar…) to the JSON-LD block in `<head>`.
+- The site is live on GitHub Pages at **`https://typesettex-studio.github.io/`**, and the page already has a canonical URL plus **absolute** `og:url`, `og:image` and `twitter:image` tags pointing at `https://typesettex-studio.github.io/…` (also added `"url"` in the JSON-LD). The site is a project-free user/org Pages site, so the repo name (`typesettex-studio.github.io`) and the org name (`typesettex-studio`) must stay unchanged for this URL to keep working.
+- If you later connect a **custom domain** (e.g. `typesettex.studio`): add the domain in the repo's Settings → Pages → Custom domain (a `CNAME` file gets committed), point DNS at GitHub Pages, then replace `https://typesettex-studio.github.io` in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`) and in this README with the new domain. Optionally add `"sameAs"` (LinkedIn, GitHub, Google Scholar…) to the JSON-LD block in `<head>`.
 - The social card image `assets/og-card.png` (1200 × 630) was rendered from an HTML mock-up; it's a PNG you can use as-is, or replace it with a screenshot/design made in Canva or Figma. Keep the same 1200 × 630 size.
 
 ---
@@ -216,6 +213,16 @@ Whichever you choose, add a spam honeypot field and test it before launch. Keep 
 
 ## 7. Publishing the site
 
+**Current deployment:** live on **GitHub Pages** at [https://typesettex-studio.github.io/](https://typesettex-studio.github.io/) from the public repo `typesettex-studio/typesettex-studio.github.io` (branch `main`, folder `/`, `.nojekyll` included). To update the live site after editing files here:
+
+```powershell
+git add -A
+git commit -m "Describe your change"
+git push
+```
+
+GitHub Pages rebuilds automatically (usually within a minute). The workflow that deployed it lives in the personal account `Dealora-prime`, with `.git/config` already pointing at the org repo.
+
 Any static host works because there is no build step:
 
 - **Netlify Drop** — go to `app.netlify.com/drop` and drag this whole folder onto the page. Add your custom domain in Site settings → Domain management.
@@ -246,5 +253,6 @@ After publishing: open the live URL on a real phone, click every link, submit th
 - [ ] Review turnaround times and FAQ claims.
 - [ ] Add phone/WhatsApp if you want it.
 - [ ] Confirm the owner name & signature (`HAPPYLYZER.x.HACKSUN` / `H.x.H`) in `index.html`, JSON-LD and `assets/og-card.png`.
-- [ ] Deploy, connect your domain, and switch `og:image` / `twitter:image` to absolute `https://` URLs.
+- [x] Deploy on GitHub Pages at `https://typesettex-studio.github.io/` with absolute canonical / Open Graph / Twitter image URLs and JSON-LD `url`.
+- [ ] (Optional) Connect a custom domain or add `sameAs` social profile links to the JSON-LD.
 - [ ] Test the quote form on the live site (and connect a form backend if you don't want to rely on `mailto:`).
