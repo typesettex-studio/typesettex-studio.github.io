@@ -1,11 +1,11 @@
 /* ==========================================================================
-   TypeSetTeX Studio — shared interactions (multi-page site)
+   TypeSetTeX Studio — shared interactions (single-page site)
    --------------------------------------------------------------------------
    1. Change STUDIO_EMAIL below to update every email link, visible address
-      and generated request brief across all pages.
-   2. Page copy lives in index.html, services.html, work.html, process.html,
-      submission.html, free.html, faq.html and request.html.
-   3. request.html adds intake.js; submission.html adds submission.js.
+      and generated request brief across the site.
+   2. Page copy lives in index.html (single page, chapters 01–07).
+   3. index.html also loads intake.js (request builder) and submission.js
+      (manuscript readiness check). The old multi-page URLs are redirect stubs.
    ========================================================================== */
 
 (function () {
@@ -59,15 +59,16 @@
   // Expose a tiny shared toolkit for page scripts (intake.js, submission.js)
   window.TSStudio = { STUDIO_EMAIL, showToast, copyText };
 
-  /* ---------- Legacy anchor redirects (old single-page bookmarks) ---------- */
-  const legacyRedirects = {
-    '#quote': 'request.html',
-    '#pricing': 'free.html',
-    '#faq': 'faq.html'
+  /* ---------- Legacy anchor aliases (old single-page bookmarks) ---------- */
+  // #quote and #pricing were the v3.3 ids for the request and free sections.
+  // location.replace only changes the hash here (same document), so the
+  // browser jumps to the aliased section natively without reloading.
+  const legacyHashes = {
+    '#quote': '#request',
+    '#pricing': '#free'
   };
-  if (legacyRedirects[window.location.hash]) {
-    window.location.replace(legacyRedirects[window.location.hash]);
-    return;
+  if (legacyHashes[window.location.hash]) {
+    window.location.replace(legacyHashes[window.location.hash]);
   }
 
   /* ---------- Email address + year ---------- */
@@ -95,13 +96,18 @@
   const toTop = $('#toTop');
   const heroGlyph = $('.hero__glyph');
 
-  // The current page's link is fixed in the markup (is-active / aria-current).
-  // Page-to-page links never scroll-spy, so the pill can't jump between items.
-  let activeNavLink = navLinks.find(
-    (link) => link.classList.contains('is-active') || link.getAttribute('aria-current') === 'page'
-  ) || null;
+  // Every section the scroll-spy watches, in page order. "request" has no nav
+  // link on purpose, so no item stays highlighted once you reach the builder.
+  const navSections = ['top', 'services', 'work', 'process', 'submission', 'free', 'faq', 'request']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  // Scroll-spy drives the active link; hover / focus temporarily override it.
+  let activeNavLink = null;
   let hoveredNavLink = null;
   let indicatorReady = false;
+  let navClickLock = null;
+  let navClickLockTimer = 0;
 
   function setLit(target) {
     navLinks.forEach((item) => item.classList.toggle('is-lit', item === target));
@@ -145,11 +151,25 @@
   function commitNavClick(link) {
     activeNavLink = link;
     hoveredNavLink = null;
+
+    // Keep the clicked item highlighted while the smooth scroll travels to its
+    // section, then hand control back to the scroll-spy once it arrives (or
+    // after a short fallback for interrupted / instant jumps).
+    const targetId = (link.getAttribute('href') || '').replace(/^#/, '');
+    navClickLock = targetId || null;
+    window.clearTimeout(navClickLockTimer);
+    if (navClickLock) {
+      navClickLockTimer = window.setTimeout(() => {
+        navClickLock = null;
+        requestScrollUpdate();
+      }, 1100);
+    }
+
     navLinks.forEach((item) => {
       const on = item === link;
       item.classList.toggle('is-active', on);
-      if (on) item.setAttribute('aria-current', 'page');
-      else if (item.getAttribute('aria-current') === 'page') item.removeAttribute('aria-current');
+      if (on) item.setAttribute('aria-current', 'location');
+      else if (item.hasAttribute('aria-current')) item.removeAttribute('aria-current');
     });
     paintNav();
   }
@@ -196,6 +216,14 @@
     const scrollable = document.documentElement.scrollHeight - viewportH;
     const progress = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
 
+    // Which watched section owns the reading line at 38% of the viewport?
+    let currentId = '';
+    navSections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= viewportH * 0.38) {
+        currentId = section.id;
+      }
+    });
+
     if (header) header.classList.toggle('is-scrolled', y > 24);
     if (toTop) toTop.classList.toggle('is-visible', y > 620);
     if (scrollBar) scrollBar.style.transform = `scaleX(${progress})`;
@@ -203,6 +231,30 @@
     if (heroGlyph) {
       const drift = Math.min(y, viewportH) * 0.16;
       heroGlyph.style.translate = drift > 1 ? `0 ${(-drift).toFixed(1)}px` : '';
+    }
+
+    if (navClickLock && currentId === navClickLock) {
+      navClickLock = null;
+      window.clearTimeout(navClickLockTimer);
+    }
+
+    if (!navClickLock) {
+      let nextActive = null;
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${currentId}`;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
+          nextActive = link;
+          link.setAttribute('aria-current', 'location');
+        } else if (link.hasAttribute('aria-current')) {
+          link.removeAttribute('aria-current');
+        }
+      });
+
+      if (nextActive !== activeNavLink) {
+        activeNavLink = nextActive;
+        paintNav();
+      }
     }
 
     scrollTicking = false;
@@ -325,7 +377,7 @@
     revealElements.forEach((element) => element.classList.add('is-visible'));
   }
 
-  /* ---------- Showcase (work.html): tabs, code highlighting, copy ---------- */
+  /* ---------- Showcase (02 · Work): tabs, code highlighting, copy ---------- */
   const projects = {
     journal: {
       file: 'manuscript.tex',
@@ -580,19 +632,54 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
     });
   }
 
+  function scrollToWork() {
+    const anchor = $('#work');
+    if (anchor) anchor.scrollIntoView({ block: 'start' });
+  }
+
   if (codeBlock) {
     const hashKey = (window.location.hash || '').replace('#', '').toLowerCase();
     const hasProjectHash = PROJECT_KEYS.includes(hashKey);
     setProject(hasProjectHash ? hashKey : 'journal');
 
     if (hasProjectHash) {
-      const anchor = $('#showcase');
-      if (anchor) {
-        window.requestAnimationFrame(() => {
-          anchor.scrollIntoView({ block: 'start' });
+      window.requestAnimationFrame(scrollToWork);
+
+      // Web fonts can reflow the sections above the showcase after the first
+      // scroll lands, so re-align once the fonts are ready — unless the
+      // visitor has already started scrolling on their own.
+      if (document.fonts && document.fonts.ready) {
+        let userScrolled = false;
+        const cancel = () => { userScrolled = true; };
+        const cancelEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+        cancelEvents.forEach((name) => window.addEventListener(name, cancel, { passive: true, once: true }));
+        document.fonts.ready.then(() => {
+          cancelEvents.forEach((name) => window.removeEventListener(name, cancel));
+          if (!userScrolled) scrollToWork();
         });
       }
     }
+
+    // "See a sample" buttons on the service cards jump to the matching tab.
+    $$('a[data-project][href="#work"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const key = link.dataset.project;
+        if (!PROJECT_KEYS.includes(key)) return;
+        event.preventDefault();
+        setProject(key);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', `#${key}`);
+        }
+        scrollToWork();
+      });
+    });
+
+    // Keep the tabs in sync if the hash is edited or a project link is followed.
+    window.addEventListener('hashchange', () => {
+      const key = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (PROJECT_KEYS.includes(key)) setProject(key);
+    });
   }
 
   /* ---------- Copy email buttons ---------- */
@@ -786,21 +873,45 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
   });
 
   /* ---------- FAQ deep links: open an item if the hash points to one ---------- */
+  // Opening a deep-linked answer can collapse the first answer above it (which
+  // shifts the target upward), and on a fresh load the browser's own fragment
+  // jump races with this script. So we snap instantly to the item and re-assert
+  // the position once layout has settled — unless the visitor has started
+  // scrolling on their own in the meantime.
   function openFaqFromHash() {
     const id = (window.location.hash || '').replace('#', '');
     if (!id) return;
     const item = document.getElementById(id);
-    if (item && item.matches('.faq-item') && !item.open) {
+    if (!item || !item.matches('.faq-item')) return;
+
+    if (!item.open) {
       $$('.faq-item').forEach((other) => {
-        if (other !== item && other.open) {
-          other.open = false;
-        }
+        if (other !== item && other.open) other.open = false;
       });
       item.open = true;
     }
-    if (item && item.matches('.faq-item')) {
-      window.requestAnimationFrame(() => item.scrollIntoView({ block: 'start' }));
-    }
+
+    const root = document.documentElement;
+    let userScrolled = false;
+    const cancel = () => { userScrolled = true; };
+    const cancelEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    cancelEvents.forEach((name) => window.addEventListener(name, cancel, { passive: true, once: true }));
+
+    const snap = () => {
+      if (userScrolled) return;
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      item.scrollIntoView({ block: 'start' });
+      root.style.scrollBehavior = previous;
+    };
+
+    snap();
+    window.requestAnimationFrame(snap);
+    window.setTimeout(snap, 140);
+    window.setTimeout(() => {
+      snap();
+      cancelEvents.forEach((name) => window.removeEventListener(name, cancel));
+    }, 560);
   }
 
   window.addEventListener('hashchange', openFaqFromHash);

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TypeSetTeX Studio — submission readiness check (submission.html)
+   TypeSetTeX Studio — submission readiness check (04 · Submission guide)
    12-item interactive checklist with a live readiness score, saved progress
    in localStorage and a copyable summary.
    ========================================================================== */
@@ -146,7 +146,7 @@
     } else {
       lines.push('(nothing left — ready to submit!)');
     }
-    lines.push('', 'Free in training mode — feedback is the only fee.', 'https://typesettex-studio.github.io/request.html');
+    lines.push('', 'Free in training mode — feedback is the only fee.', 'https://typesettex-studio.github.io/#request');
     return lines.join('\n');
   }
 

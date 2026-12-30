@@ -12589,3 +12589,115 @@ html:not(.js) .wizard__next {
     transition: opacity 0.2s ease !important;
   }
 }
+
+/* ==========================================================================
+   ATELIER (v3.5) — part 7: single-page restoration. Restores the full section
+   rhythm for chapter openers that used to sit under v3.4 page heroes, spaces
+   the 02.1 explain block inside the showcase gradient, and softens chapter
+   seams. Layout and paint only: no new motion, no backdrop-filter.
+   ========================================================================== */
+
+/* ---------- Chapter openers: back to the base .section rhythm ----------
+   v3.4 shrank these tops so each section could tuck under its own page hero.
+   On the single page every chapter opens with its own heading, so they get
+   the standard .section breathing room back. */
+.services-detail,
+.showcase--page,
+.process--page,
+.ready,
+.pricing--page,
+.faq--page,
+.request {
+  padding-top: clamp(5.5rem, 9vw, 8.75rem);
+}
+
+/* 03 — deliverables now follows inside the same chapter, so tighten the gap
+   between the process steps and the 03.1 deliverables block. */
+.process--page {
+  padding-bottom: clamp(2.4rem, 4vw, 4rem);
+}
+
+/* 01 → 02 — services closes on its cream paper; start the showcase gradient
+   on the exact same tone so the chapter boundary has no seam. */
+.showcase--page {
+  background: linear-gradient(180deg, #fff9f2 0%, #f8f1ff 46%, #fff7f0 100%);
+}
+
+/* 02.1 — the explain block used to be its own section below the showcase.
+   It now lives inside the same gradient, separated by a soft hairline. */
+.showcase__explain {
+  margin-top: clamp(3.2rem, 5.6vw, 5.6rem);
+  padding-top: clamp(2.2rem, 3.6vw, 3.2rem);
+  border-top: 1px solid rgba(35, 26, 53, 0.08);
+}
+
+/* 07 — the request builder closes the page; keep its foot clear of the footer */
+.request {
+  padding-bottom: clamp(4.5rem, 7vw, 7rem);
+}
+
+/* 06 — quick-jump label above the FAQ pill links (maps the 11 answers) */
+.faq__jump-label {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Anchors that land on sub-blocks rather than chapter openers */
+#plans,
+#check,
+#included,
+#how {
+  scroll-margin-top: 16px;
+}
+
+/* Keep the restored chapter rhythm in step with the base .section breakpoints */
+@media (max-width: 760px) {
+  .services-detail,
+  .showcase--page,
+  .process--page,
+  .ready,
+  .pricing--page,
+  .faq--page,
+  .request {
+    padding-top: 76px;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-detail,
+  .showcase--page,
+  .process--page,
+  .ready,
+  .pricing--page,
+  .faq--page,
+  .request {
+    padding-top: 64px;
+  }
+
+  .showcase__explain {
+    margin-top: 2.4rem;
+    padding-top: 1.9rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .services-detail,
+  .showcase--page,
+  .process--page,
+  .ready,
+  .pricing--page,
+  .faq--page,
+  .request {
+    padding-top: 56px;
+  }
+
+  .request {
+    padding-bottom: 56px;
+  }
+}

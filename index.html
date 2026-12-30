@@ -68,7 +68,7 @@
   <!-- ============================== HEADER ============================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header__inner">
-      <a class="brand" href="index.html" aria-label="TypeSetTeX Studio — home">
+      <a class="brand" href="#top" aria-label="TypeSetTeX Studio — home">
         <img class="brand__mark" src="assets/logo-mark.svg" width="42" height="42" alt="">
         <span class="brand__word">
           <span class="brand__name">TypeSet<span>TeX</span></span>
@@ -78,16 +78,16 @@
 
       <nav class="nav" aria-label="Primary">
         <span class="nav__indicator" aria-hidden="true"></span>
-        <a class="nav__link" href="services.html">Services</a>
-        <a class="nav__link" href="work.html">Work</a>
-        <a class="nav__link" href="process.html">Process</a>
-        <a class="nav__link" href="submission.html">Submission</a>
-        <a class="nav__link" href="free.html">Free</a>
-        <a class="nav__link" href="faq.html">FAQ</a>
+        <a class="nav__link" href="#services">Services</a>
+        <a class="nav__link" href="#work">Work</a>
+        <a class="nav__link" href="#process">Process</a>
+        <a class="nav__link" href="#submission">Submission</a>
+        <a class="nav__link" href="#free">Free</a>
+        <a class="nav__link" href="#faq">FAQ</a>
       </nav>
 
       <div class="header__actions">
-        <a class="btn btn--primary btn--small header__cta" href="request.html">
+        <a class="btn btn--primary btn--small header__cta" href="#request">
           Start free
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
@@ -101,13 +101,13 @@
   <!-- Mobile navigation -->
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
     <nav class="mobile-nav__links" aria-label="Mobile">
-      <a href="services.html"><span>01</span> Services</a>
-      <a href="work.html"><span>02</span> Work</a>
-      <a href="process.html"><span>03</span> Process</a>
-      <a href="submission.html"><span>04</span> Submission</a>
-      <a href="free.html"><span>05</span> Free</a>
-      <a href="faq.html"><span>06</span> FAQ</a>
-      <a href="request.html"><span>07</span> Start free</a>
+      <a href="#services"><span>01</span> Services</a>
+      <a href="#work"><span>02</span> Work</a>
+      <a href="#process"><span>03</span> Process</a>
+      <a href="#submission"><span>04</span> Submission</a>
+      <a href="#free"><span>05</span> Free</a>
+      <a href="#faq"><span>06</span> FAQ</a>
+      <a href="#request"><span>07</span> Start free</a>
     </nav>
     <div class="mobile-nav__foot">
       <p>Prefer email? Write to us at</p>
@@ -143,11 +143,11 @@
             TypeSetTeX Studio turns research papers, theses, books and academic documents into beautifully typeset, submission-ready PDFs — with clean LaTeX source you can edit. Every service is free while we're in training mode.
           </p>
           <div class="hero__actions reveal" style="--delay: 240ms">
-            <a class="btn btn--primary btn--lg" href="request.html">
+            <a class="btn btn--primary btn--lg" href="#request">
               Get free typesetting
               <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
-            <a class="btn btn--ghost btn--lg" href="work.html">
+            <a class="btn btn--ghost btn--lg" href="#work">
               <span class="btn__icon btn__icon--ghost"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
               See the work
             </a>
@@ -308,385 +308,1746 @@
     </section>
 
 
-    <!-- ============================== SERVICES OVERVIEW ============================== -->
-    <section class="section services services--home" id="services">
+    <!-- ============================== 01 · SERVICES ============================== -->
+    <section class="section services services-detail" id="services">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="kicker reveal"><span>01</span> What we do</p>
             <h2 class="section-title reveal">One studio for every <em>academic document.</em></h2>
           </div>
-          <p class="section-intro reveal">From a six-page conference paper to a 200-page thesis, we handle the layout, equations, references and fine print — so you can focus on the research.</p>
+          <p class="section-intro reveal">From a six-page conference paper to a 200-page thesis, TypeSetTeX Studio handles the layout, equations, references and fine print — so you can focus on the research. Every service below is free in training mode.</p>
         </div>
 
-        <div class="services__grid">
-          <article class="service-card reveal">
-            <div class="service-card__top">
-              <span class="service-card__icon">
+        <div class="svc-grid">
+
+          <!-- 01 Research papers -->
+          <article class="svc-card reveal" id="research-papers">
+            <div class="svc-card__head">
+              <span class="svc-card__icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 15.5h6M9 8.8h2.5"/></svg>
               </span>
-              <span class="service-card__num">01</span>
+              <div class="svc-card__title">
+                <span class="svc-card__num">Service 01</span>
+                <h2>Research papers &amp; journal articles</h2>
+              </div>
             </div>
-            <span class="service-card__glyph" aria-hidden="true">∑</span>
-            <h3>Research papers &amp; journal articles</h3>
-            <p>Submission-ready manuscripts in your target journal's template — clean equations, figures, tables and references, checked before you hit submit.</p>
-            <div class="service-card__tags">
-              <span>IEEE</span><span>Elsevier</span><span>Springer</span><span>References</span>
+            <p class="svc-card__lead">Submission-ready manuscripts in your target journal's template — clean equations, figures, tables and references, checked before you hit submit.</p>
+            <div class="svc-card__body">
+              <div>
+                <h3 class="svc-card__label">What's included</h3>
+                <ul class="svc-list">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your target journal's template, applied precisely</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Equations, figures and tables set cleanly</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>References &amp; BibTeX cleanup, citations linked</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Page-limit and layout review before delivery</li>
+                </ul>
+              </div>
+              <div class="svc-card__side">
+                <h3 class="svc-card__label">Templates &amp; styles</h3>
+                <div class="svc-tags"><span>IEEEtran</span><span>Elsevier</span><span>Springer</span><span>ACM</span><span>BibTeX</span><span>APA</span></div>
+                <p class="svc-card__best"><strong>Best for:</strong> journal submissions, revised manuscripts and camera-ready papers up to about 15 pages.</p>
+              </div>
             </div>
-            <a class="service-card__link" href="services.html#research-papers">
-              Explore service
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <div class="svc-card__foot">
+              <span class="svc-card__fee"><i aria-hidden="true"></i>Free in training mode</span>
+              <div class="svc-card__actions">
+                <a class="btn btn--ghost btn--small" href="#work" data-project="journal">See a sample</a>
+                <a class="btn btn--primary btn--small" href="#request" data-request-service="Research paper" data-request-plan="research">
+                  Start free
+                  <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="service-card reveal" style="--delay: 80ms">
-            <div class="service-card__top">
-              <span class="service-card__icon">
+          <!-- 02 Theses -->
+          <article class="svc-card reveal" id="theses" style="--delay: 80ms">
+            <div class="svc-card__head">
+              <span class="svc-card__icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9.5 9.5-4.5 9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.6v4.1c1.6 1.3 3.4 2 5.5 2s3.9-.7 5.5-2v-4.1"/><path d="M21.5 9.5v5"/></svg>
               </span>
-              <span class="service-card__num">02</span>
+              <div class="svc-card__title">
+                <span class="svc-card__num">Service 02</span>
+                <h2>Theses &amp; dissertations</h2>
+              </div>
             </div>
-            <span class="service-card__glyph" aria-hidden="true">§</span>
-            <h3>Theses &amp; dissertations</h3>
-            <p>University-compliant formatting from title page to appendix: chapters, TOC, lists of figures and tables, captions and cross-references.</p>
-            <div class="service-card__tags">
-              <span>Report class</span><span>University guidelines</span><span>Long-form</span>
+            <p class="svc-card__lead">University-compliant formatting from title page to appendix: chapters, TOC, lists of figures and tables, captions and cross-references.</p>
+            <div class="svc-card__body">
+              <div>
+                <h3 class="svc-card__label">What's included</h3>
+                <ul class="svc-list">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>University-approved title page, margins and spacing</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Chapters, sections and appendix formatting</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>TOC, list of figures and list of tables</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Theorem, lemma and proof environments</li>
+                </ul>
+              </div>
+              <div class="svc-card__side">
+                <h3 class="svc-card__label">Templates &amp; styles</h3>
+                <div class="svc-tags"><span>Report class</span><span>University guidelines</span><span>Long-form</span><span>BibLaTeX</span></div>
+                <p class="svc-card__best"><strong>Best for:</strong> PhD and master's theses, dissertations and long reports, scheduled chapter by chapter.</p>
+              </div>
             </div>
-            <a class="service-card__link" href="services.html#theses">
-              Explore service
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <div class="svc-card__foot">
+              <span class="svc-card__fee"><i aria-hidden="true"></i>Free in training mode</span>
+              <div class="svc-card__actions">
+                <a class="btn btn--ghost btn--small" href="#work" data-project="thesis">See a sample</a>
+                <a class="btn btn--primary btn--small" href="#request" data-request-service="Thesis / dissertation" data-request-plan="thesis">
+                  Start free
+                  <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="service-card reveal" style="--delay: 160ms">
-            <div class="service-card__top">
-              <span class="service-card__icon">
+          <!-- 03 Conference papers -->
+          <article class="svc-card reveal" id="conference-papers">
+            <div class="svc-card__head">
+              <span class="svc-card__icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M12 16.5V21M8 21h8"/><path d="m8 12 2.5-2.7 2.2 2 3.3-3.5"/></svg>
               </span>
-              <span class="service-card__num">03</span>
+              <div class="svc-card__title">
+                <span class="svc-card__num">Service 03</span>
+                <h2>Conference papers</h2>
+              </div>
             </div>
-            <span class="service-card__glyph" aria-hidden="true">¶</span>
-            <h3>Conference papers</h3>
-            <p>Camera-ready papers with strict page limits, double-column layouts, blinded versions and deadline-safe delivery.</p>
-            <div class="service-card__tags">
-              <span>IEEE</span><span>ACM</span><span>Springer LNCS</span><span>Camera-ready</span>
+            <p class="svc-card__lead">Camera-ready papers with strict page limits, double-column layouts, blinded versions and deadline-safe delivery.</p>
+            <div class="svc-card__body">
+              <div>
+                <h3 class="svc-card__label">What's included</h3>
+                <ul class="svc-list">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Strict page limits and double-column layouts</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>IEEE, ACM and Springer LNCS templates</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Blinded / anonymised versions when the venue needs one</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Camera-ready polish and reference style compliance</li>
+                </ul>
+              </div>
+              <div class="svc-card__side">
+                <h3 class="svc-card__label">Templates &amp; styles</h3>
+                <div class="svc-tags"><span>IEEE</span><span>ACM</span><span>Springer LNCS</span><span>Camera-ready</span><span>Blinded</span></div>
+                <p class="svc-card__best"><strong>Best for:</strong> conference deadlines, workshop papers, extended abstracts and camera-ready revisions.</p>
+              </div>
             </div>
-            <a class="service-card__link" href="services.html#conference-papers">
-              Explore service
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <div class="svc-card__foot">
+              <span class="svc-card__fee"><i aria-hidden="true"></i>Free in training mode</span>
+              <div class="svc-card__actions">
+                <a class="btn btn--ghost btn--small" href="#work" data-project="journal">See a sample</a>
+                <a class="btn btn--primary btn--small" href="#request" data-request-service="Conference paper" data-request-plan="research">
+                  Start free
+                  <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="service-card reveal">
-            <div class="service-card__top">
-              <span class="service-card__icon">
+          <!-- 04 Books -->
+          <article class="svc-card reveal" id="books-reports" style="--delay: 80ms">
+            <div class="svc-card__head">
+              <span class="svc-card__icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7 0 5.2.6 8 2 2.8-1.4 5.3-2 8-2v13c-2.7 0-5.2.6-8 2-2.8-1.4-5.3-2-8-2v-13Z"/><path d="M12 7.5v13"/><path d="M7 9.5h2.5M7 12.5h2.5M14.5 9.5H17M14.5 12.5H17"/></svg>
               </span>
-              <span class="service-card__num">04</span>
+              <div class="svc-card__title">
+                <span class="svc-card__num">Service 04</span>
+                <h2>Books, reports &amp; monographs</h2>
+              </div>
             </div>
-            <span class="service-card__glyph" aria-hidden="true">❧</span>
-            <h3>Books, reports &amp; monographs</h3>
-            <p>Long-form documents with refined typography, running heads, indexes, tables and a layout that readers actually enjoy.</p>
-            <div class="service-card__tags">
-              <span>Book class</span><span>Proposals</span><span>Technical reports</span>
+            <p class="svc-card__lead">Long-form documents with refined typography, running heads, indexes, tables and a layout that readers actually enjoy.</p>
+            <div class="svc-card__body">
+              <div>
+                <h3 class="svc-card__label">What's included</h3>
+                <ul class="svc-list">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Book-class typesetting with running heads</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Refined typography, spacing and chapter openers</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tables, figures, captions and indexes</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Print-ready PDF and complete editable source</li>
+                </ul>
+              </div>
+              <div class="svc-card__side">
+                <h3 class="svc-card__label">Templates &amp; styles</h3>
+                <div class="svc-tags"><span>Book class</span><span>Proposals</span><span>Technical reports</span><span>XeLaTeX</span></div>
+                <p class="svc-card__best"><strong>Best for:</strong> monographs, edited volumes, grant proposals, annual reports and technical documentation.</p>
+              </div>
             </div>
-            <a class="service-card__link" href="services.html#books-reports">
-              Explore service
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <div class="svc-card__foot">
+              <span class="svc-card__fee"><i aria-hidden="true"></i>Free in training mode</span>
+              <div class="svc-card__actions">
+                <a class="btn btn--ghost btn--small" href="#work" data-project="book">See a sample</a>
+                <a class="btn btn--primary btn--small" href="#request" data-request-service="Book / report" data-request-plan="thesis">
+                  Start free
+                  <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="service-card reveal" style="--delay: 80ms">
-            <div class="service-card__top">
-              <span class="service-card__icon">
+          <!-- 05 CVs -->
+          <article class="svc-card reveal" id="cvs">
+            <div class="svc-card__head">
+              <span class="svc-card__icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.8 16c.5-1.4 1.5-2.1 2.7-2.1s2.2.7 2.7 2.1M13.5 9.5H18M13.5 13H18M13.5 16H16.5"/></svg>
               </span>
-              <span class="service-card__num">05</span>
+              <div class="svc-card__title">
+                <span class="svc-card__num">Service 05</span>
+                <h2>Academic CVs &amp; cover letters</h2>
+              </div>
             </div>
-            <span class="service-card__glyph" aria-hidden="true">CV</span>
-            <h3>Academic CVs &amp; cover letters</h3>
-            <p>Elegant LaTeX CVs and cover letters that make your education, publications and experience effortless to scan.</p>
-            <div class="service-card__tags">
-              <span>Academic CV</span><span>Resume</span><span>Cover letter</span>
+            <p class="svc-card__lead">Elegant LaTeX CVs and cover letters that make your education, publications and experience effortless to scan.</p>
+            <div class="svc-card__body">
+              <div>
+                <h3 class="svc-card__label">What's included</h3>
+                <ul class="svc-list">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Clean, scannable one-column academic CV</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Publication lists formatted consistently</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Education, grants, teaching and experience sections</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Matching cover letter, PDF and editable source</li>
+                </ul>
+              </div>
+              <div class="svc-card__side">
+                <h3 class="svc-card__label">Templates &amp; styles</h3>
+                <div class="svc-tags"><span>Academic CV</span><span>Résumé</span><span>Cover letter</span><span>LaTeX</span></div>
+                <p class="svc-card__best"><strong>Best for:</strong> faculty applications, postdoc and PhD applications, fellowships and grant biographies.</p>
+              </div>
             </div>
-            <a class="service-card__link" href="services.html#cvs">
-              Explore service
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <div class="svc-card__foot">
+              <span class="svc-card__fee"><i aria-hidden="true"></i>Free in training mode</span>
+              <div class="svc-card__actions">
+                <a class="btn btn--ghost btn--small" href="#work" data-project="cv">See a sample</a>
+                <a class="btn btn--primary btn--small" href="#request" data-request-service="CV / cover letter" data-request-plan="quick">
+                  Start free
+                  <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="service-card reveal" style="--delay: 160ms">
-            <div class="service-card__top">
-              <span class="service-card__icon">
+          <!-- 06 Conversion -->
+          <article class="svc-card reveal" id="conversion" style="--delay: 80ms">
+            <div class="svc-card__head">
+              <span class="svc-card__icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4M12 7l-2.5 10"/><path d="M15 8h5l-2.6 3.1c1.8.4 3 1.5 3 3.2 0 1.8-1.5 2.9-3.4 2.9-1.2 0-2.2-.4-3-1.1"/></svg>
               </span>
-              <span class="service-card__num">06</span>
+              <div class="svc-card__title">
+                <span class="svc-card__num">Service 06</span>
+                <h2>Word/PDF → LaTeX &amp; equations</h2>
+              </div>
             </div>
-            <span class="service-card__glyph" aria-hidden="true">λ</span>
-            <h3>Word/PDF → LaTeX &amp; equations</h3>
-            <p>Already have a draft? We convert Word, PDF or handwritten math into tidy LaTeX, with TikZ figures and BibTeX cleanup.</p>
-            <div class="service-card__tags">
-              <span>Conversion</span><span>TikZ</span><span>BibTeX</span><span>Beamer</span>
+            <p class="svc-card__lead">Already have a draft? We convert Word, PDF or handwritten math into tidy LaTeX, with TikZ figures and BibTeX cleanup.</p>
+            <div class="svc-card__body">
+              <div>
+                <h3 class="svc-card__label">What's included</h3>
+                <ul class="svc-list">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Word, PDF or scanned draft rebuilt in clean LaTeX</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Handwritten math typed as proper equations</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>TikZ figures and diagrams</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>BibTeX references cleaned, linked and compiled</li>
+                </ul>
+              </div>
+              <div class="svc-card__side">
+                <h3 class="svc-card__label">Templates &amp; styles</h3>
+                <div class="svc-tags"><span>Conversion</span><span>TikZ</span><span>BibTeX</span><span>Beamer</span></div>
+                <p class="svc-card__best"><strong>Best for:</strong> moving an existing draft into LaTeX, repairing a broken template or adding slides and posters.</p>
+              </div>
             </div>
-            <a class="service-card__link" href="services.html#conversion">
-              Explore service
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <div class="svc-card__foot">
+              <span class="svc-card__fee"><i aria-hidden="true"></i>Free in training mode</span>
+              <div class="svc-card__actions">
+                <a class="btn btn--ghost btn--small" href="#work">See a sample</a>
+                <a class="btn btn--primary btn--small" href="#request" data-request-service="Word/PDF to LaTeX conversion" data-request-plan="quick">
+                  Start free
+                  <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </div>
+            </div>
           </article>
         </div>
 
         <div class="section-foot reveal">
-          <a class="btn btn--ghost" href="services.html">
-            Compare all six services in detail
+          <a class="btn btn--ghost" href="#plans">
+            Compare the three plans
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="section-foot__note">Every service is free in training mode.</span>
+          <span class="section-foot__note">Every service is free in training mode — honest feedback is the only fee.</span>
         </div>
       </div>
     </section>
 
-    <!-- ============================== WORK TEASER ============================== -->
-    <section class="section work-teaser" id="work">
-      <div class="work-teaser__glow work-teaser__glow--a" aria-hidden="true"></div>
-      <div class="work-teaser__glow work-teaser__glow--b" aria-hidden="true"></div>
+    <!-- ============================== 02 · WORK / SHOWCASE ============================== -->
+<section class="section showcase showcase--page" id="work">
+      <div class="showcase__glow showcase__glow--one" aria-hidden="true"></div>
+      <div class="showcase__glow showcase__glow--two" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head section-head--on-dark">
+        <div class="showcase__head">
           <div>
-            <p class="kicker kicker--on-dark reveal"><span>02</span> Inside the studio</p>
+            <p class="kicker reveal"><span>02</span> Inside the studio</p>
             <h2 class="section-title reveal">Clean code in. <em>Beautiful pages out.</em></h2>
           </div>
-          <p class="section-intro reveal">Pick a document type to see the LaTeX behind it and the page it becomes. Every sample is compiled, checked and delivered with its source.</p>
+          <p class="section-intro reveal">Switch tabs to see each compiled page beside the LaTeX that produced it. Every sample is illustrative — your document gets the same care in your target format.</p>
         </div>
 
-        <div class="work-tiles">
-          <a class="work-tile reveal" href="work.html#journal">
-            <span class="work-tile__stage">
-              <span class="mini-doc mini-doc--journal" aria-hidden="true">
-                <i class="md-bar"></i>
-                <i class="md-title"></i>
-                <i class="md-meta"></i>
-                <span class="md-cols"><i></i><i></i></span>
-              </span>
-            </span>
-            <span class="work-tile__meta"><span>Sample 01</span><span>6 pages</span></span>
-            <h3>Journal paper</h3>
-            <p>IEEEtran two-column layout with equations, figures and numbered references.</p>
-            <span class="work-tile__link">Open the sample <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-
-          <a class="work-tile reveal" href="work.html#thesis" style="--delay: 70ms">
-            <span class="work-tile__stage work-tile__stage--warm">
-              <span class="mini-doc mini-doc--thesis" aria-hidden="true">
-                <i class="md-crest"></i>
-                <i class="md-title"></i>
-                <i class="md-rule"></i>
-                <i class="md-line"></i>
-                <i class="md-line md-line--short"></i>
-                <span class="md-chapter"><i></i><i></i><i></i><i></i></span>
-              </span>
-            </span>
-            <span class="work-tile__meta"><span>Sample 02</span><span>128 pages</span></span>
-            <h3>Thesis</h3>
-            <p>Report-class chapters, theorem boxes, tables and lists of figures and tables.</p>
-            <span class="work-tile__link">Open the sample <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-
-          <a class="work-tile reveal" href="work.html#book" style="--delay: 140ms">
-            <span class="work-tile__stage work-tile__stage--violet">
-              <span class="mini-doc mini-doc--book" aria-hidden="true">
-                <i class="md-run"></i>
-                <i class="md-chap"></i>
-                <i class="md-title"></i>
-                <span class="md-prose"><i class="md-drop"></i><i></i><i></i><i></i><i></i><i></i></span>
-                <i class="md-quote"></i>
-              </span>
-            </span>
-            <span class="work-tile__meta"><span>Sample 03</span><span>184 pages</span></span>
-            <h3>Book</h3>
-            <p>Trade-format typesetting with running heads, drop caps and pull quotes.</p>
-            <span class="work-tile__link">Open the sample <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-
-          <a class="work-tile reveal" href="work.html#cv" style="--delay: 210ms">
-            <span class="work-tile__stage work-tile__stage--mint">
-              <span class="mini-doc mini-doc--cv" aria-hidden="true">
-                <i class="md-name"></i>
-                <i class="md-role"></i>
-                <span class="md-cvsec"><i class="md-label"></i><i class="md-line"></i><i class="md-line"></i></span>
-                <span class="md-cvsec"><i class="md-label"></i><i class="md-line"></i><i class="md-line md-line--short"></i></span>
-                <span class="md-cvsec"><i class="md-label"></i><i class="md-line"></i><i class="md-line"></i></span>
-              </span>
-            </span>
-            <span class="work-tile__meta"><span>Sample 04</span><span>2 pages</span></span>
-            <h3>Academic CV</h3>
-            <p>A scannable one-column CV with education, publications and awards.</p>
-            <span class="work-tile__link">Open the sample <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
+        <div class="showcase__tabs reveal" role="tablist" aria-label="Document examples">
+          <button class="showcase-tab is-active" id="tab-journal" type="button" role="tab" aria-selected="true" aria-controls="panel-journal" data-project="journal">Journal paper</button>
+          <button class="showcase-tab" id="tab-thesis" type="button" role="tab" aria-selected="false" aria-controls="panel-thesis" data-project="thesis" tabindex="-1">Thesis</button>
+          <button class="showcase-tab" id="tab-book" type="button" role="tab" aria-selected="false" aria-controls="panel-book" data-project="book" tabindex="-1">Book</button>
+          <button class="showcase-tab" id="tab-cv" type="button" role="tab" aria-selected="false" aria-controls="panel-cv" data-project="cv" tabindex="-1">Academic CV</button>
         </div>
 
-        <div class="work-teaser__foot reveal">
-          <a class="btn btn--primary" href="work.html">
-            Explore the full showcase
-            <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a>
-          <span class="work-teaser__note">Interactive LaTeX source + rendered previews</span>
+        <div class="showcase__body reveal">
+          <!-- Code window -->
+          <div class="code-window">
+            <div class="code-window__bar">
+              <div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="code-file">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4"/></svg>
+                <span id="codeFile">manuscript.tex</span>
+              </span>
+              <button class="copy-btn" id="copyCode" type="button" aria-label="Copy LaTeX source">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre class="code-window__pre" tabindex="0" aria-label="Example LaTeX source code"><code class="latex-code" id="codeBlock"></code></pre>
+            <div class="code-window__status">
+              <i class="status-led" aria-hidden="true"></i>
+              <span id="codeEngine">pdfLaTeX · compiled cleanly</span>
+              <span class="code-window__meta" id="codeMeta">6 pages</span>
+            </div>
+          </div>
+
+          <!-- Rendered previews -->
+          <div class="preview-stage">
+            <div class="preview-stage__badge"><i class="status-led" aria-hidden="true"></i> Rendered preview</div>
+            <div class="preview-panels">
+
+              <!-- Journal preview -->
+              <div class="project-panel is-active" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" tabindex="0">
+                <article class="paper paper--journal">
+                  <div class="j-head">
+                    <span>IEEE Transactions on Data Science</span>
+                    <span>Vol. 12 · No. 4 · 2026</span>
+                  </div>
+                  <h4 class="j-title">Adaptive Graph Learning for Low-Resource Scientific Retrieval</h4>
+                  <p class="j-authors">Aarav Sharma, Riya Iyer, and Meilin Chen</p>
+                  <div class="j-cols">
+                    <div class="j-col">
+                      <p class="j-abs"><b>Abstract—</b>Scientific search engines rely on dense retrieval models that struggle when labelled data is scarce. We introduce a lightweight, graph-aware framework that couples citation structure with query-aware attention. Across three benchmarks, it improves retrieval accuracy while using 38% fewer parameters.</p>
+                      <p class="j-kw"><b>Index Terms—</b>Graph learning, information retrieval, low-resource learning.</p>
+                      <h5>I. Introduction</h5>
+                      <p>Scientific literature is growing faster than any researcher can read. Dense retrievers ease the burden, yet they demand large labelled datasets that rarely exist in specialised fields.</p>
+                      <h5>II. Method</h5>
+                      <p>We encode each paper as a node and propagate contextual information across citation edges. A query-aware gate balances lexical and semantic evidence before scoring.</p>
+                      <div class="j-eq">
+                        <span class="j-eq__body">ℒ = − <span class="j-sum">∑</span> log p<sub>θ</sub>(y<sub>i</sub> | x<sub>i</sub>) + λ‖θ‖<sup>2</sup><sub>2</sub></span>
+                        <span class="j-eq__num">(1)</span>
+                      </div>
+                    </div>
+                    <div class="j-col">
+                      <div class="j-fig">
+                        <div class="j-legend"><span><i class="j-dot j-dot--a"></i>Baseline</span><span><i class="j-dot j-dot--b"></i>Ours</span></div>
+                        <svg viewBox="0 0 190 88" role="img" aria-label="Bar chart comparing baseline and proposed method across three benchmarks">
+                          <line x1="17" y1="72" x2="186" y2="72" stroke="#c9c0b4" stroke-width="0.8"/>
+                          <line x1="17" y1="10" x2="17" y2="72" stroke="#c9c0b4" stroke-width="0.8"/>
+                          <g stroke="#eee7dc" stroke-width="0.6">
+                            <line x1="17" y1="57" x2="186" y2="57"/><line x1="17" y1="42" x2="186" y2="42"/><line x1="17" y1="27" x2="186" y2="27"/>
+                          </g>
+                          <g fill="#c9bdf0">
+                            <rect x="37" y="44" width="11" height="28" rx="1.5"/>
+                            <rect x="85" y="41" width="11" height="31" rx="1.5"/>
+                            <rect x="133" y="46" width="11" height="26" rx="1.5"/>
+                          </g>
+                          <g fill="#ff5c35">
+                            <rect x="50" y="31" width="11" height="41" rx="1.5"/>
+                            <rect x="98" y="29" width="11" height="43" rx="1.5"/>
+                            <rect x="146" y="33" width="11" height="39" rx="1.5"/>
+                          </g>
+                          <g font-family="Manrope, sans-serif" font-size="5.6" fill="#5f5866" text-anchor="middle">
+                            <text x="49" y="81">SciDocs</text>
+                            <text x="97" y="81">SciRepEval</text>
+                            <text x="145" y="81">Lab corpus</text>
+                          </g>
+                        </svg>
+                      </div>
+                      <p class="j-cap">Fig. 1. Retrieval accuracy across three scientific benchmarks.</p>
+                      <h5>III. Results</h5>
+                      <p>On SciDocs, SciRepEval and a private lab corpus, our method improves nDCG@10 by 4.1 points over strong baselines while converging in fewer epochs.</p>
+                      <h5>References</h5>
+                      <p class="j-ref">[1] T. Chen, L. Wu, and K. Park, “Graph-aware dense retrieval,” in <i>Proc. ACL</i>, 2024.</p>
+                      <p class="j-ref">[2] M. Rossi et al., “Low-resource scientific search,” <i>J. Informetrics</i>, 2025.</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Thesis preview -->
+              <div class="project-panel" id="panel-thesis" role="tabpanel" aria-labelledby="tab-thesis" tabindex="0" hidden>
+                <article class="paper paper--thesis">
+                  <div class="t-uni">Northfield Institute of Technology</div>
+                  <div class="t-dept">Department of Computer Science &amp; Engineering</div>
+                  <div class="t-rule" aria-hidden="true"></div>
+                  <h4 class="t-title">Adaptive Graph Learning for Scientific Discovery</h4>
+                  <p class="t-sub">A thesis submitted in partial fulfilment of the requirements for the degree of Doctor of Philosophy</p>
+                  <p class="t-author">Aarav Sharma · 2026</p>
+                  <div class="t-chapter">
+                    <span class="t-chapnum">Chapter 3</span>
+                    <h5>Methodology</h5>
+                    <p><span class="drop">T</span>his chapter presents the proposed graph-aware retrieval framework and the experimental protocol used to evaluate it. We begin with an overview of the architecture, then formalise the training objective and describe the datasets.</p>
+                    <div class="t-theorem">
+                      <b>Theorem 3.1.</b> Let <i>G</i> = (<i>V</i>, <i>E</i>) be a connected citation graph and let <i>f</i><sub>θ</sub> be a query-aware encoder. Then the retrieval risk is bounded by the spectral gap of the normalised Laplacian <i>L</i><sub>sym</sub>.
+                    </div>
+                    <p>The encoder maps each paper to a dense vector, which is refined by two rounds of neighbourhood aggregation. A learned gate then combines this representation with the query embedding.</p>
+                    <table class="t-table">
+                      <caption><b>Table 3.1.</b> Summary of evaluation datasets and sizes.</caption>
+                      <thead>
+                        <tr><th>Dataset</th><th>Queries</th><th>Documents</th><th>nDCG@10</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>SciDocs</td><td>12,400</td><td>86,200</td><td>0.714</td></tr>
+                        <tr><td>SciRepEval</td><td>8,950</td><td>54,700</td><td>0.683</td></tr>
+                        <tr><td>Lab corpus</td><td>3,210</td><td>19,400</td><td>0.742</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Book preview -->
+              <div class="project-panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book" tabindex="0" hidden>
+                <article class="paper paper--book">
+                  <div class="b-running"><span>Designing Calm Systems</span><span>Chapter Two</span></div>
+                  <div class="b-chapter">
+                    <span class="b-num">Chapter Two</span>
+                    <h4>The Quiet Architecture</h4>
+                    <svg class="b-ornament" viewBox="0 0 90 12" aria-hidden="true">
+                      <path d="M2 6h30M58 6h30" stroke="currentColor" stroke-width="0.8"/>
+                      <path d="M45 1.5 49 6l-4 4.5L41 6l4-4.5Z" fill="currentColor"/>
+                      <circle cx="36" cy="6" r="1.3" fill="currentColor"/><circle cx="54" cy="6" r="1.3" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <p class="b-lede"><span class="drop">G</span>ood systems do not shout. They arrange themselves quietly around the people who use them, hiding complexity behind clear surfaces and predictable rhythms. The most memorable interfaces feel less like software and more like well-set type.</p>
+                  <p>When we designed the first version of the archive, we began not with features but with margins. Generous white space signalled that the content mattered; a single column kept the eye moving without friction. Every element earned its place.</p>
+                  <blockquote class="b-pull">“Order is not the absence of complexity, but the presence of clarity.”</blockquote>
+                  <p>The same principle guides typography. A page does not become beautiful by adding more; it becomes beautiful when nothing is left to remove. Structure, repetition and restraint do the quiet work.</p>
+                  <p>In the chapters that follow, we will look at how these ideas shape navigation, feedback and the small moments of delight that make a tool feel considered.</p>
+                  <div class="b-foot">24</div>
+                </article>
+              </div>
+
+              <!-- CV preview -->
+              <div class="project-panel" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" tabindex="0" hidden>
+                <article class="paper paper--cv">
+                  <header class="cv-head">
+                    <h4>Aarav Sharma</h4>
+                    <p class="cv-role">Ph.D. Candidate · Computational Linguistics &amp; Information Retrieval</p>
+                    <p class="cv-contact">aarav.sharma@example.edu · github.com/aarav-sharma · Bengaluru, India</p>
+                  </header>
+                  <div class="cv-sec">
+                    <h5>Education</h5>
+                    <div class="cv-row">
+                      <b>Ph.D. in Computer Science</b><span>2022 – 2026 (expected)</span>
+                      <p>Northfield Institute of Technology · Thesis: Adaptive Graph Learning for Scientific Discovery</p>
+                    </div>
+                    <div class="cv-row">
+                      <b>B.Tech in Computer Science &amp; Engineering</b><span>2018 – 2022</span>
+                      <p>National Institute of Technology · CGPA 9.1/10 · Institute Gold Medal</p>
+                    </div>
+                  </div>
+                  <div class="cv-sec">
+                    <h5>Research Experience</h5>
+                    <div class="cv-row">
+                      <b>Graduate Research Assistant · Scientific Retrieval Lab</b><span>2023 – Present</span>
+                      <ul>
+                        <li>Designed a graph-aware retriever that improves nDCG@10 by 4.1 points on three scientific benchmarks.</li>
+                        <li>Built reproducible evaluation pipelines in Python and LaTeX for multi-lab collaborations.</li>
+                      </ul>
+                    </div>
+                    <div class="cv-row">
+                      <b>Research Intern · Applied NLP Group</b><span>Summer 2022</span>
+                      <ul>
+                        <li>Developed weakly supervised methods for low-resource document ranking and citation recommendation.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="cv-sec">
+                    <h5>Selected Publications</h5>
+                    <div class="cv-row">
+                      <p class="cv-pub"><b>A. Sharma</b>, R. Iyer, and M. Chen. “Adaptive Graph Learning for Low-Resource Scientific Retrieval.” <i>IEEE Trans. Data Science</i>, 2026.</p>
+                      <p class="cv-pub"><b>A. Sharma</b> and R. Iyer. “Citation Signals for Scientific Search.” <i>Proc. ACL</i>, 2025.</p>
+                    </div>
+                  </div>
+                  <div class="cv-sec">
+                    <h5>Skills &amp; Awards</h5>
+                    <p class="cv-skills"><b>Languages:</b> Python, LaTeX, SQL, R &nbsp;·&nbsp; <b>Tools:</b> PyTorch, Hugging Face, Git, Docker</p>
+                    <p class="cv-skills"><b>Honours:</b> Best Student Paper (ACL 2025) · Prime Minister's Research Fellowship</p>
+                  </div>
+                </article>
+              </div>
+
+            </div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- ============================== PROCESS TEASER ============================== -->
-    <section class="section home-process" id="process">
-      <div class="container">
+      <div class="container showcase__explain">
         <div class="section-head">
           <div>
-            <p class="kicker reveal"><span>03</span> How it works</p>
-            <h2 class="section-title reveal">A calm process. <em>Zero formatting panic.</em></h2>
+            <p class="kicker reveal"><span>02.1</span> Behind every sample</p>
+            <h2 class="section-title reveal">Same care, <em>every document.</em></h2>
           </div>
-          <p class="section-intro reveal">You send the draft and the deadline. We typeset, compile and check it, then refine it with you until it is ready — every project is free during training mode.</p>
+          <p class="section-intro reveal">The four samples above show the range: a journal paper, a thesis, a book and an academic CV. Your document gets the same line-by-line attention in whatever template you need.</p>
         </div>
 
-        <div class="psteps">
-          <article class="pstep reveal">
-            <div class="pstep__top"><span class="pstep__num">01</span><span class="pstep__time">~5 minutes</span></div>
-            <h3>Share the brief</h3>
-            <p>Tell us the document type, template, deadline and draft link — our request builder collects everything in one go.</p>
+        <div class="explain-grid">
+          <article class="explain-card reveal">
+            <span class="explain-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4M12 7l-2.5 10"/><path d="M15 8h5l-2.6 3.1c1.8.4 3 1.5 3 3.2 0 1.8-1.5 2.9-3.4 2.9-1.2 0-2.2-.4-3-1.1"/></svg>
+            </span>
+            <h3>Read the source</h3>
+            <p>Switch tabs above to see real, compilable LaTeX — document class, packages, equations, tables and bibliography included. Copy any snippet you like.</p>
           </article>
-          <article class="pstep reveal" style="--delay: 80ms">
-            <div class="pstep__top"><span class="pstep__num">02</span><span class="pstep__time">1–3 working days</span></div>
-            <h3>We set the type</h3>
-            <p>Clean LaTeX — equations, tables, figures and citations — compiled and checked line by line. No payment in training mode.</p>
+          <article class="explain-card reveal" style="--delay: 80ms">
+            <span class="explain-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 15.5h6M9 8.8h2.5"/></svg>
+            </span>
+            <h3>Compare the page</h3>
+            <p>Beside each snippet is the compiled page: two-column IEEE layout, report-class chapters, trade-format book typography and a scannable academic CV.</p>
           </article>
-          <article class="pstep reveal" style="--delay: 160ms">
-            <div class="pstep__top"><span class="pstep__num">03</span><span class="pstep__time">1–2 revision rounds</span></div>
-            <h3>You review the PDF</h3>
-            <p>Read the compiled document, send formatting notes in one pass, and we fix them without chasing.</p>
-          </article>
-          <article class="pstep reveal" style="--delay: 240ms">
-            <div class="pstep__top"><span class="pstep__num">04</span><span class="pstep__time">Ready to go</span></div>
-            <h3>Download &amp; submit</h3>
-            <p>Final PDF, complete LaTeX source and compile notes — then tell us honestly how it looks.</p>
+          <article class="explain-card reveal" style="--delay: 160ms">
+            <span class="explain-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+            </span>
+            <h3>Ask for your format</h3>
+            <p>These are illustrative samples. Send your draft, template or target venue and we will typeset your paper — free while we are in training mode.</p>
           </article>
         </div>
 
         <div class="section-foot reveal">
-          <a class="btn btn--ghost" href="process.html">
-            See the full process &amp; the 12-point check
+          <a class="btn btn--primary" href="#request" data-request-service="Other / not sure yet">
+            Start a free request
+            <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="btn btn--ghost" href="#services">
+            Explore all six services
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="section-foot__note">Every delivery includes PDF + editable LaTeX source.</span>
         </div>
       </div>
     </section>
 
-    <!-- ============================== FREE IN TRAINING MODE ============================== -->
-    <section class="section home-free" id="free">
-      <div class="home-free__glow home-free__glow--a" aria-hidden="true"></div>
-      <div class="home-free__glow home-free__glow--b" aria-hidden="true"></div>
-      <div class="home-free__glyph" aria-hidden="true">\TeX</div>
-      <div class="container">
-        <div class="free-band">
-          <div class="free-band__copy">
-            <p class="kicker kicker--on-dark reveal"><span>05</span> Training mode</p>
-            <h2 class="section-title reveal">Free in training mode. <em>Feedback is the fee.</em></h2>
-            <p class="free-band__lead reveal">Every service and every plan is 100% free right now — no charges, no subscriptions, no payment details. In return, we ask for honest feedback on your formatted document so we can sharpen our craft before paid plans ever open.</p>
-            <div class="free-band__actions reveal">
-              <a class="btn btn--primary btn--lg" href="request.html">
-                Get free typesetting
-                <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-              </a>
-              <a class="btn btn--on-dark btn--lg" href="free.html">
-                See what's free
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+
+    <!-- ============================== 03 · PROCESS ============================== -->
+    <div class="chapter chapter--process">
+      <section class="section process process--page" id="process">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal"><span>03</span> How it works</p>
+              <h2 class="section-title reveal">A calm process. <em>Zero formatting panic.</em></h2>
             </div>
-            <ul class="free-band__points reveal">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No charges</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No subscription</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No payment details</li>
-            </ul>
+            <p class="section-intro reveal">You send the draft and the deadline. We turn it into a clean, compliant document, show you the compiled PDF, and refine it until it is ready — every project is free during training mode.</p>
           </div>
 
-          <div class="free-pass reveal" aria-label="Training mode studio pass — everything is free">
-            <div class="free-pass__head">
-              <span class="free-pass__brand">TypeSetTeX Studio</span>
-              <span class="free-pass__tag">Training mode</span>
-            </div>
-            <p class="free-pass__label">Studio pass · all services</p>
-            <div class="free-pass__price">
-              <span class="free-pass__amt">Free</span>
-              <span class="free-pass__off">100% off</span>
-            </div>
-            <ul class="free-pass__list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>All six services</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>All three plans</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>PDF + editable .tex source</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No payment details needed</li>
+          <div class="process__grid">
+<ol class="steps">
+            <li class="step reveal">
+              <span class="step__num">01</span>
+              <div class="step__body">
+                <div class="step__head">
+                  <h3>Share the brief</h3>
+                  <span class="step__time">Takes ~5 minutes</span>
+                </div>
+                <p>Tell us the document type, target template, deadline and share your draft. A link to Google Drive, Dropbox or Overleaf is perfect — no link yet? We'll sort it over email.</p>
+              </div>
+            </li>
+            <li class="step reveal" style="--delay: 80ms">
+              <span class="step__num">02</span>
+              <div class="step__body">
+                <div class="step__head">
+                  <h3>We set the type</h3>
+                  <span class="step__time">Typical: 1–3 working days</span>
+                </div>
+                <p>We confirm the scope and timeline (no payment — training mode), then typeset your content in clean LaTeX: equations, tables, figures, citations and cross-references included. Every line is compiled and checked.</p>
+              </div>
+            </li>
+            <li class="step reveal" style="--delay: 160ms">
+              <span class="step__num">03</span>
+              <div class="step__body">
+                <div class="step__head">
+                  <h3>You review the PDF</h3>
+                  <span class="step__time">1–2 revision rounds</span>
+                </div>
+                <p>You get the compiled PDF to read through. Send your formatting notes in one pass and we'll fix them — no chasing, no vague "almost done" updates.</p>
+              </div>
+            </li>
+            <li class="step reveal" style="--delay: 240ms">
+              <span class="step__num">04</span>
+              <div class="step__body">
+                <div class="step__head">
+                  <h3>Download &amp; submit</h3>
+                  <span class="step__time">Ready to go</span>
+                </div>
+                <p>Receive the final PDF with the complete LaTeX source folder, bibliography, figures and short compile notes. Then tell us honestly how it looks — feedback is the only fee in training mode.</p>
+              </div>
+            </li>
+          </ol>
+
+<aside class="checklist reveal" style="--delay: 120ms">
+            <div class="checklist__glow" aria-hidden="true"></div>
+            <p class="checklist__label">The TypeSetTeX standard</p>
+            <h3 class="checklist__title">A 12-point <em>publish-ready</em> check.</h3>
+            <p class="checklist__intro">Before anything leaves the studio, every document is checked against this list.</p>
+            <ul class="checklist__items">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Template compliance</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Margins &amp; page size</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Fonts &amp; spacing</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Equations numbered</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tables aligned cleanly</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Figures &amp; captions</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cross-refs resolved</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>BibTeX &amp; citations</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>TOC, lists &amp; bookmarks</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Headers &amp; page numbers</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Zero compile errors</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Source packaged neatly</li>
             </ul>
-            <div class="free-pass__foot">
-              <span>The only fee</span>
-              <strong>Honest feedback</strong>
+            <div class="checklist__foot">
+              <span class="checklist__foot-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4"/></svg>
+              </span>
+              <p><strong>PDF + LaTeX source</strong><span>Always included. Always editable.</span></p>
+              <span class="checklist__badge">.tex</span>
             </div>
+          </aside>
+
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============================== START / SUBMIT ============================== -->
-    <section class="section home-start" id="start">
+      <!-- DELIVERABLES -->
+      <section class="section deliverables" id="deliverables">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal"><span>03.1</span> What you receive</p>
+              <h2 class="section-title reveal">Everything you need <em>to submit with confidence.</em></h2>
+            </div>
+            <p class="section-intro reveal">No locked files, no missing fonts, no mystery folders. Every delivery is one tidy package with the compiled PDF and the complete, editable LaTeX project.</p>
+          </div>
+
+          <div class="deliver-grid">
+            <article class="deliver-card reveal">
+              <span class="deliver-card__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4"/><path d="M9 13h6M9 16.5h4"/></svg>
+              </span>
+              <div>
+                <h3>Compiled PDF</h3>
+                <p>Print-ready and submission-ready, checked page by page against your target template.</p>
+              </div>
+            </article>
+            <article class="deliver-card reveal" style="--delay: 60ms">
+              <span class="deliver-card__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4M12 7l-2.5 10"/><path d="M15 8h5l-2.6 3.1c1.8.4 3 1.5 3 3.2 0 1.8-1.5 2.9-3.4 2.9-1.2 0-2.2-.4-3-1.1"/></svg>
+              </span>
+              <div>
+                <h3>Editable LaTeX source</h3>
+                <p>The complete <code>.tex</code> project — main file, chapters, sections and packages — ready to recompile.</p>
+              </div>
+            </article>
+            <article class="deliver-card reveal" style="--delay: 120ms">
+              <span class="deliver-card__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4.5 17 5-4.5 3.5 3 2.5-2 4 3.5"/></svg>
+              </span>
+              <div>
+                <h3>Figures &amp; images</h3>
+                <p>Every figure in the right format and resolution, placed with clean captions and labels.</p>
+              </div>
+            </article>
+            <article class="deliver-card reveal" style="--delay: 60ms">
+              <span class="deliver-card__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v14H5z"/><path d="M9 5.5v14M15 5.5v14M5 10h14M5 15h14"/></svg>
+              </span>
+              <div>
+                <h3>Bibliography files</h3>
+                <p>Clean <code>.bib</code> data with linked citations and the reference style your venue requires.</p>
+              </div>
+            </article>
+            <article class="deliver-card reveal" style="--delay: 120ms">
+              <span class="deliver-card__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="17.5" cy="18" r="2.2"/></svg>
+              </span>
+              <div>
+                <h3>Compile notes &amp; custom styles</h3>
+                <p>Short instructions on pdfLaTeX, XeLaTeX or LuaLaTeX, plus any custom <code>.cls</code> or <code>.sty</code> files we used.</p>
+              </div>
+            </article>
+            <article class="deliver-card reveal" style="--delay: 180ms">
+              <span class="deliver-card__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 5v6h-6"/></svg>
+              </span>
+              <div>
+                <h3>A revision round</h3>
+                <p>Read the PDF, send your formatting notes in one pass, and we fix them — simple.</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="deliver-note reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+            <span><strong>Free in training mode:</strong> all of the above is included at no charge. In return, we ask for honest feedback on the formatted document after delivery.</span>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== 04 · SUBMISSION ============================== -->
+    <div class="chapter chapter--submission">
+      <section class="section ready" id="submission">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal"><span>04</span> Submission guide</p>
+              <h2 class="section-title reveal">Ready to submit? <em>Run the checks.</em></h2>
+            </div>
+            <p class="section-intro reveal">A systematic pre-submission check for your manuscript. Tick items as you go, watch your readiness score climb, then send a complete brief — your progress is saved in this browser.</p>
+          </div>
+
+          <div class="ready-layout" id="check">
+            <div class="ready-card reveal">
+              <div class="ready-card__head">
+                <div>
+                  <p class="kicker"><span>04.1</span> Interactive checklist</p>
+                  <h2>Manuscript readiness check</h2>
+                  <p class="ready-card__lead">Tick each item you have already completed. Nothing is sent anywhere — it simply helps you see what is left before you submit or send us the draft.</p>
+                </div>
+                <button class="ready-reset" id="readyReset" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 5v6h-6"/></svg>
+                  Reset
+                </button>
+              </div>
+
+              <div class="ready-progress" aria-hidden="true">
+                <span class="ready-progress__track"><i id="readyBar"></i></span>
+                <span class="ready-progress__count" id="readyCount">0 of 12</span>
+              </div>
+
+              <div class="ready-groups">
+                <fieldset class="ready-group">
+                  <legend>Manuscript &amp; content</legend>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Title, authors &amp; affiliations confirmed">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Title, authors &amp; affiliations confirmed</strong><small>Final title, author order, affiliations and corresponding author are correct — or removed for blinded review.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Abstract &amp; keywords within limits">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Abstract &amp; keywords within limits</strong><small>The abstract fits the journal or university word limit, and keywords match the call for papers.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Page or word limit checked">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Page / word limit checked</strong><small>The draft fits the venue's maximum length, including references and appendices.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Equations numbered and referenced">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Equations numbered and referenced</strong><small>Every equation cited in the text has a number, and all symbols are defined where they appear.</small></span>
+                  </label>
+                </fieldset>
+
+                <fieldset class="ready-group">
+                  <legend>Layout &amp; references</legend>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="All figures placed with captions">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>All figures placed with captions</strong><small>Each figure is cited in the text, has a clear caption, and is sharp enough for print.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Tables formatted and cited">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Tables formatted and cited</strong><small>Tables use a consistent style, sit near their first mention and have clear headings and units.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="References complete and in the required style">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>References complete &amp; in style</strong><small>Every citation resolves, DOIs are current, and the reference style matches the venue.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Template and page size confirmed">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Template &amp; page size confirmed</strong><small>You know the exact template (IEEEtran, report class, university format…) and page size.</small></span>
+                  </label>
+                </fieldset>
+
+                <fieldset class="ready-group">
+                  <legend>Files &amp; final checks</legend>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Cross-references compile cleanly">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Cross-references compile cleanly</strong><small>No “??” or broken references; TOC, lists of figures and tables are up to date.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Anonymisation or blinding done">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Anonymisation / blinding done</strong><small>Names, affiliations, acknowledgements and file metadata removed if the venue uses double-blind review.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Supplementary files ready">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Supplementary files ready</strong><small>Highlights, cover letter, graphical abstract or extra data are prepared if the venue asks for them.</small></span>
+                  </label>
+                  <label class="ready-item">
+                    <input type="checkbox" data-ready value="Co-authors reviewed the final PDF">
+                    <span class="ready-item__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="ready-item__text"><strong>Co-authors reviewed the final PDF</strong><small>Everyone listed has seen the latest compiled PDF and approved the submission.</small></span>
+                  </label>
+                </fieldset>
+              </div>
+
+              <div class="ready-foot">
+                <p class="ready-status" id="readyStatus" role="status" aria-live="polite">Tick items as you complete them — your progress saves automatically.</p>
+                <div class="ready-foot__actions">
+                  <button class="btn btn--ghost btn--small" id="readyCopy" type="button">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                    <span>Copy summary</span>
+                  </button>
+                  <a class="btn btn--primary btn--small" href="#request" data-request-service="Other / not sure yet">
+                    Start a free request
+                    <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <aside class="ready-side">
+              <div class="ready-score reveal" aria-live="polite">
+                <p class="ready-score__label">Readiness score</p>
+                <div class="ready-score__ring" id="readyRing" style="--p: 0">
+                  <strong id="readyScore">0%</strong>
+                </div>
+                <p class="ready-score__state" id="readyState">Just getting started</p>
+                <p class="ready-score__hint" id="readyHint">Work through the three groups — the score updates as you tick each item.</p>
+                <ul class="ready-score__legend">
+                  <li><span>0–4</span> Getting started</li>
+                  <li><span>5–8</span> Good progress</li>
+                  <li><span>9–11</span> Almost there</li>
+                  <li><span>12</span> Ready to submit</li>
+                </ul>
+              </div>
+
+              <div class="ready-tip reveal">
+                <p class="ready-tip__label">Prefer email?</p>
+                <a class="js-email-link" href="mailto:hellotypesettex.studio@gmail.com"><span class="js-email-text">hellotypesettex.studio@gmail.com</span></a>
+                <button class="ready-tip__copy" type="button" data-copy-email>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT TO SEND -->
+      <section class="section send" id="what-to-send">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal"><span>04.2</span> What to send</p>
+              <h2 class="section-title reveal">A complete brief needs <em>six simple things.</em></h2>
+            </div>
+            <p class="section-intro reveal">You do not need to prepare everything perfectly. Send what you have — the request builder turns it into a clear brief and we confirm anything missing before starting.</p>
+          </div>
+
+          <div class="send-grid">
+            <article class="send-card reveal">
+              <span class="send-card__num">01</span>
+              <h3>Your draft</h3>
+              <p>Word, PDF, LaTeX source or clear handwritten notes. A Google Drive, Dropbox or Overleaf link works perfectly.</p>
+              <span class="send-card__tag">Required</span>
+            </article>
+            <article class="send-card reveal" style="--delay: 60ms">
+              <span class="send-card__num">02</span>
+              <h3>The target template</h3>
+              <p>Journal or conference template, university thesis guidelines, or just the venue name — we help you choose.</p>
+              <span class="send-card__tag">Or tell us the venue</span>
+            </article>
+            <article class="send-card reveal" style="--delay: 120ms">
+              <span class="send-card__num">03</span>
+              <h3>Figures &amp; data</h3>
+              <p>Original images, plots, diagrams or tables — the highest quality versions you have. Hand-drawn is fine too.</p>
+              <span class="send-card__tag">If you have them</span>
+            </article>
+            <article class="send-card reveal" style="--delay: 180ms">
+              <span class="send-card__num">04</span>
+              <h3>References</h3>
+              <p>A <code>.bib</code> file, reference manager export, or even a plain list of citations pasted into your notes.</p>
+              <span class="send-card__tag">BibTeX friendly</span>
+            </article>
+            <article class="send-card reveal" style="--delay: 240ms">
+              <span class="send-card__num">05</span>
+              <h3>Deadline &amp; venue</h3>
+              <p>The submission date and where the document is heading — that tells us how to prioritise and which checks to run.</p>
+              <span class="send-card__tag">Helps us plan</span>
+            </article>
+            <article class="send-card reveal" style="--delay: 300ms">
+              <span class="send-card__num">06</span>
+              <h3>Notes &amp; quirks</h3>
+              <p>Special package requests, page-limit tricks, anonymised versions, cover letters — tell us in the brief.</p>
+              <span class="send-card__tag">Optional</span>
+            </article>
+          </div>
+
+          <p class="send-note reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+            <span><strong>No payment details, ever.</strong> Training mode is completely free — we never ask for card numbers, bank details or a subscription.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- PIPELINE -->
+      <section class="section pipeline" id="pipeline">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal"><span>04.3</span> From inbox to submission</p>
+              <h2 class="section-title reveal">A clear pipeline, <em>start to finish.</em></h2>
+            </div>
+            <p class="section-intro reveal">Once your brief arrives, here is exactly what happens next. You always know which stage your document is in.</p>
+          </div>
+
+          <ol class="pipe">
+            <li class="pipe-step reveal">
+              <span class="pipe-step__num">01</span>
+              <h3>Brief received</h3>
+              <p>We read your document details, files and deadline, then reply with scope and timeline — usually within one working day.</p>
+              <span class="pipe-step__time">Day 0</span>
+            </li>
+            <li class="pipe-step reveal" style="--delay: 70ms">
+              <span class="pipe-step__num">02</span>
+              <h3>Scope confirmed</h3>
+              <p>We confirm the template, checks and delivery date in writing. No payment is needed in training mode.</p>
+              <span class="pipe-step__time">Day 0–1</span>
+            </li>
+            <li class="pipe-step reveal" style="--delay: 140ms">
+              <span class="pipe-step__num">03</span>
+              <h3>Typeset &amp; compiled</h3>
+              <p>Your content is set in clean LaTeX, equations and figures placed, citations linked and the 12-point check applied.</p>
+              <span class="pipe-step__time">1–3 working days</span>
+            </li>
+            <li class="pipe-step reveal" style="--delay: 210ms">
+              <span class="pipe-step__num">04</span>
+              <h3>Review round</h3>
+              <p>You read the compiled PDF and send formatting notes in one pass; we fix them and recompile.</p>
+              <span class="pipe-step__time">1–2 rounds</span>
+            </li>
+            <li class="pipe-step reveal" style="--delay: 280ms">
+              <span class="pipe-step__num">05</span>
+              <h3>Final package</h3>
+              <p>Final PDF, complete LaTeX source, figures, bibliography and compile notes — plus a request for your honest feedback.</p>
+              <span class="pipe-step__time">Ready to submit</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- DELIVERY PACKAGE -->
+      <section class="section package" id="package">
+        <div class="container">
+          <div class="package-grid">
+            <div class="package-card reveal">
+              <p class="kicker"><span>04.4</span> Final delivery</p>
+              <h2 class="section-title">One tidy folder. <em>Everything included.</em></h2>
+              <ul class="package-list">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>final.pdf</strong> — compiled, print-ready and checked page by page</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>main.tex + chapters/</strong> — the complete editable LaTeX project</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>references.bib</strong> — cleaned bibliography with linked citations</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>figures/</strong> — every image and plot in the right format</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>styles/</strong> — custom classes, packages and template files used</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>README.txt</strong> — which engine to use (pdfLaTeX / XeLaTeX / LuaLaTeX) and compile notes</span></li>
+              </ul>
+            </div>
+
+            <aside class="package-side reveal" style="--delay: 100ms">
+              <div class="package-side__card">
+                <span class="package-side__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.2"/></svg>
+                </span>
+                <h3>What you don't need to send</h3>
+                <ul>
+                  <li>Payment details or a deposit</li>
+                  <li>A perfectly formatted draft</li>
+                  <li>Final LaTeX files (we can convert from Word or PDF)</li>
+                  <li>A template — the venue name is enough to start</li>
+                </ul>
+              </div>
+              <div class="package-side__actions">
+                <a class="btn btn--primary btn--full" href="#request">
+                  Build my free request
+                  <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+                <a class="btn btn--ghost btn--full" href="#process">
+                  See the full process
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== 05 · FREE IN TRAINING MODE ============================== -->
+    <section class="section pricing pricing--page" id="free">
+      <div class="pricing__glow" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="kicker reveal"><span>07</span> Start a project</p>
-            <h2 class="section-title reveal">Two calm ways <em>to begin.</em></h2>
+            <p class="kicker reveal"><span>05</span> Training mode</p>
+            <h2 class="section-title reveal">Free in training mode. <em>Feedback is the fee.</em></h2>
           </div>
-          <p class="section-intro reveal">Use the guided request builder to send your document details in four steps, or run the submission check first to see what is left to prepare before you send.</p>
+          <p class="section-intro reveal">Every service and every plan is 100% free right now — no charges, no subscriptions, no payment details. In return, we ask for honest feedback on your formatted document so we can sharpen our craft before paid plans ever open.</p>
         </div>
 
-        <div class="start-grid">
-          <article class="start-card start-card--primary reveal">
-            <div class="start-card__head">
-              <span class="start-card__badge">A</span>
-              <span class="start-card__tag">Free in training mode</span>
+<div class="pricing__grid" id="plans">
+          <!-- Quick Typeset -->
+          <article class="plan reveal">
+            <div class="plan__top">
+              <h3 class="plan__name">Quick typeset</h3>
+              <span class="plan__for">Short &amp; polished</span>
             </div>
-            <h3>Start a free request</h3>
-            <p>A guided four-step builder — service, document details, files and deadline, contact — that turns your answers into a clean brief for your email app.</p>
-            <ol class="start-card__steps">
-              <li><span>01</span>Choose a service &amp; plan</li>
-              <li><span>02</span>Describe the document</li>
-              <li><span>03</span>Add files, deadline &amp; notes</li>
-              <li><span>04</span>Review, send or copy the brief</li>
-            </ol>
-            <a class="btn btn--primary btn--full" href="request.html">
-              Open the request builder
+            <div class="plan__price">
+              <span class="plan__amt plan__amt--text">Free</span><span class="plan__per">/ document</span>
+            </div>
+            <p class="plan__desc">For short assignments, CVs, cover letters and reports that need a clean, professional finish.</p>
+            <a class="btn btn--outline-light btn--full" href="#request" data-request-service="Other / not sure yet" data-request-plan="quick">
+              Start free
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <ul class="plan__features">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Up to 5 pages</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>One clean template or style</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Equations, tables &amp; figures</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>PDF + editable .tex source</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 round of formatting revisions</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free in training mode — feedback requested</li>
+            </ul>
+          </article>
+
+          <!-- Research Paper (featured) -->
+          <article class="plan plan--featured reveal" style="--delay: 100ms">
+            <div class="plan__top">
+              <h3 class="plan__name">Research paper</h3>
+              <span class="plan__badge">Start here</span>
+            </div>
+            <div class="plan__price">
+              <span class="plan__amt plan__amt--text">Free</span><span class="plan__per">/ paper</span>
+            </div>
+            <p class="plan__desc">For journal and conference submissions where every page, reference and equation has to be right.</p>
+            <a class="btn btn--primary btn--full" href="#request" data-request-service="Research paper" data-request-plan="research">
+              Start a paper
               <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
+            <ul class="plan__features">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Up to 15 pages</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your target journal template</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>References &amp; BibTeX cleanup</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Equations, figures &amp; tables</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Camera-ready quality check</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>2 rounds of formatting revisions</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free in training mode — feedback requested</li>
+            </ul>
           </article>
 
-          <article class="start-card reveal" style="--delay: 100ms">
-            <div class="start-card__head">
-              <span class="start-card__badge start-card__badge--violet">B</span>
-              <span class="start-card__tag start-card__tag--violet">Interactive checklist</span>
+          <!-- Thesis & long-form -->
+          <article class="plan reveal" style="--delay: 200ms">
+            <div class="plan__top">
+              <h3 class="plan__name">Thesis &amp; long-form</h3>
+              <span class="plan__for">Scoped per project</span>
             </div>
-            <h3>Run the submission check</h3>
-            <p>A systematic pre-submission check for your manuscript. Tick items as you go and watch your readiness score climb — progress is saved in your browser.</p>
-            <ul class="start-card__steps start-card__steps--check">
-              <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>12 practical checks across manuscript, template &amp; files</li>
-              <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Live readiness score &amp; next-step guidance</li>
-              <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Copy the summary straight into your brief</li>
-            </ul>
-            <a class="btn btn--ghost btn--full" href="submission.html">
-              Open the submission guide
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="plan__price">
+              <span class="plan__amt plan__amt--text">Free</span><span class="plan__per">/ project</span>
+            </div>
+            <p class="plan__desc">For theses, dissertations, books and reports that need careful planning, chapter by chapter.</p>
+            <a class="btn btn--outline-light btn--full" href="#request" data-request-service="Thesis / dissertation" data-request-plan="thesis">
+              Discuss your project
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </a>
+            <ul class="plan__features">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Chapter-by-chapter typesetting</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>University / publisher guidelines</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>TOC, lists &amp; cross-references</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Long-document support</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Priority communication</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Revisions scoped per project</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free in training mode — feedback requested</li>
+            </ul>
           </article>
+
+
+        <p class="pricing__note reveal">Training mode: every service above is completely free — no charges, no subscriptions and no payment details required. In return, we ask for honest feedback on your formatted document after delivery. When training mode ends, any paid plans will be announced clearly in advance — nothing requested during training mode will ever be charged.</p>
+      </div>
+    </section>
+
+    <div class="chapter chapter--free">
+      <!-- WHAT FREE INCLUDES -->
+      <section class="section free-facts" id="included">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal"><span>05.1</span> What free includes</p>
+              <h2 class="section-title reveal">The whole studio, <em>open right now.</em></h2>
+            </div>
+            <p class="section-intro reveal">Training mode is not a stripped-down trial. You get the same careful typesetting, the same checks and the same complete delivery package as any future paid project.</p>
+          </div>
+
+          <div class="facts-grid">
+            <article class="fact-card reveal">
+              <span class="fact-card__num">01</span>
+              <h3>All six services</h3>
+              <p>Research papers, theses, conference papers, books and reports, academic CVs, and Word/PDF to LaTeX conversion.</p>
+            </article>
+            <article class="fact-card reveal" style="--delay: 70ms">
+              <span class="fact-card__num">02</span>
+              <h3>All three plans</h3>
+              <p>Quick typeset, Research paper and Thesis &amp; long-form — every scope is free while training mode lasts.</p>
+            </article>
+            <article class="fact-card reveal" style="--delay: 140ms">
+              <span class="fact-card__num">03</span>
+              <h3>PDF + editable source</h3>
+              <p>Compiled PDF, complete <code>.tex</code> source, bibliography, figures and compile notes — always included.</p>
+            </article>
+            <article class="fact-card reveal" style="--delay: 210ms">
+              <span class="fact-card__num">04</span>
+              <h3>No payment details</h3>
+              <p>We never ask for card numbers, bank details or a subscription. There is nothing to cancel.</p>
+            </article>
+          </div>
+
+          <div class="promise-band reveal">
+            <div class="promise-band__head">
+              <p class="kicker kicker--light"><span>✳</span> The training-mode promise</p>
+              <h3>Clear rules, <em>no surprises.</em></h3>
+            </div>
+            <ul class="promise-band__list">
+              <li>
+                <span>01</span>
+                <div><strong>Free now, genuinely</strong><p>Every request accepted during training mode is typeset at no charge — no hidden fees and no upsells.</p></div>
+              </li>
+              <li>
+                <span>02</span>
+                <div><strong>Paid plans announced first</strong><p>If paid plans ever open after training mode, we will announce them clearly in advance with full details.</p></div>
+              </li>
+              <li>
+                <span>03</span>
+                <div><strong>Training requests stay free</strong><p>Nothing requested during training mode will ever be charged later — even after paid plans begin.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TRAINING MODE WORKS -->
+      <section class="section train-how" id="how">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal"><span>05.2</span> Training mode in practice</p>
+              <h2 class="section-title reveal">Three steps. <em>One honest review.</em></h2>
+            </div>
+            <p class="section-intro reveal">The only thing we ask in return for free typesetting is your honest feedback after you receive the formatted document.</p>
+          </div>
+
+          <div class="train-steps">
+            <article class="train-step reveal">
+              <span class="train-step__num">01</span>
+              <h3>Send your brief</h3>
+              <p>Use the request builder to share the document, template, deadline and files. Four guided steps, about three minutes.</p>
+            </article>
+            <article class="train-step reveal" style="--delay: 90ms">
+              <span class="train-step__num">02</span>
+              <h3>We typeset &amp; deliver</h3>
+              <p>You get a compiled PDF plus editable LaTeX source. Review it and send one round of formatting notes.</p>
+            </article>
+            <article class="train-step reveal" style="--delay: 180ms">
+              <span class="train-step__num">03</span>
+              <h3>Tell us honestly</h3>
+              <p>Once the final document is in your hands, share what worked and what could be better. That feedback is the fee.</p>
+            </article>
+          </div>
+
+          <p class="free-more reveal">Have a different question? <a href="#faq">Read all questions</a> or <a href="#request">start a free request</a>.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== 06 · FAQ ============================== -->
+    <section class="section faq faq--page" id="faq">
+      <div class="container">
+        <div class="faq__grid">
+          <div class="faq__intro">
+            <p class="kicker reveal"><span>06</span> Good to know</p>
+            <h2 class="section-title reveal">Questions, <em>answered.</em></h2>
+            <p class="faq__lead reveal">Everything about training mode, what to send, templates, revisions and confidentiality — in one place. Still unsure? Send the draft and we will tell you exactly what is possible.</p>
+            <p class="faq__jump-label reveal">Quick jump</p>
+            <nav class="faq__jump reveal" aria-label="FAQ quick jump">
+              <a href="#faq-free">Free in training mode</a>
+              <a href="#faq-return">What we ask in return</a>
+              <a href="#faq-charged">Charged later?</a>
+              <a href="#faq-getting-started">Getting started</a>
+              <a href="#faq-files-scope">Source files</a>
+              <a href="#faq-templates">Templates</a>
+              <a href="#faq-conversion">Word → LaTeX</a>
+              <a href="#faq-scope">What we don't do</a>
+              <a href="#faq-timing">Delivery time</a>
+              <a href="#faq-revisions">Revisions</a>
+              <a href="#faq-confidential">Confidentiality</a>
+            </nav>
+            <a class="faq__mail reveal" href="mailto:hellotypesettex.studio@gmail.com">
+              <span class="faq__mail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
+              </span>
+              <span>
+                <small>Email us anytime</small>
+                <strong class="js-email-text">hellotypesettex.studio@gmail.com</strong>
+              </span>
+            </a>
+          </div>
+
+          <div class="faq__list">
+            <details class="faq-item reveal" id="faq-free" open>
+              <summary>
+                <span class="faq-item__q">Is everything really free?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Yes. TypeSetTeX Studio is in training mode right now, so every service on this site is 100% free — no charges, no subscriptions and no payment details. All we ask in return is honest feedback on the formatted document once you receive it. If paid plans ever open later, we'll announce them clearly in advance, and nothing requested during training mode will be charged.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-return" style="--delay: 50ms">
+              <summary>
+                <span class="faq-item__q">What do you ask for in return?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Honest feedback on your formatted document after delivery — what looks right, what could be clearer, and how the process felt. It helps us improve before paid plans ever open, and there is no obligation to leave public reviews.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-charged" style="--delay: 100ms">
+              <summary>
+                <span class="faq-item__q">Will my training-mode request be charged later?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Never. Anything requested while training mode is active stays free. If paid plans open in the future, they will be announced clearly in advance and will apply only to new requests from that point.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-getting-started" style="--delay: 150ms">
+              <summary>
+                <span class="faq-item__q">What do you need from me to get started?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Send your draft (Word, PDF, LaTeX or clear handwritten notes), the target journal or university template if you have one, and your deadline. If you don't have a template yet, tell us where you plan to submit and we'll help you choose the right format.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-files-scope" style="--delay: 200ms">
+              <summary>
+                <span class="faq-item__q">Do I get the editable LaTeX source files?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Always. Every delivery includes the compiled PDF, the .tex source, bibliography files, figures and any custom style files we used — organised in one folder you can recompile. We also include short notes on whether to use pdfLaTeX, XeLaTeX or LuaLaTeX.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-templates" style="--delay: 200ms">
+              <summary>
+                <span class="faq-item__q">Which templates and reference styles can you handle?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>We regularly typeset in IEEEtran, Elsevier, Springer, ACM, Taylor &amp; Francis, Wiley and MDPI styles, plus university thesis formats. For references, we work with BibTeX and biblatex — numeric, APA, Harvard, Chicago, Vancouver and custom styles. Have an unusual template? Send it over and we'll check it first.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-conversion" style="--delay: 200ms">
+              <summary>
+                <span class="faq-item__q">Can you convert my Word or PDF into LaTeX?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Yes. We convert text, equations, tables, figures and references into clean LaTeX. Native Word files and text-based PDFs give the best results; for scanned PDFs or handwritten equations, accuracy depends on legibility, so we confirm the scope before we start.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-scope" style="--delay: 200ms">
+              <summary>
+                <span class="faq-item__q">Will you write or edit my research content?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>No. TypeSetTeX Studio is a typesetting and formatting service. We preserve your content, equations and conclusions, and focus on layout, structure and presentation. We don't write, rewrite or substantively edit research, and we don't submit papers to journals on your behalf.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-timing" style="--delay: 200ms">
+              <summary>
+                <span class="faq-item__q">How fast can you deliver?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>It depends on length and complexity. Short documents can often be turned around in 24–48 hours, research papers usually take 2–4 working days, and theses or books are scheduled chapter by chapter. Express slots depend on availability — mention your deadline in the brief and we'll confirm before we start.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-revisions" style="--delay: 200ms">
+              <summary>
+                <span class="faq-item__q">How do revisions work?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Each project includes revision rounds for formatting and layout fixes. Send all your formatting notes in one go and we'll adjust them. Adding new content, extra pages or switching templates after work has started may need a fresh scope — we'll always ask before doing extra work.</p>
+              </div>
+            </details>
+
+            <details class="faq-item reveal" id="faq-confidential" style="--delay: 200ms">
+              <summary>
+                <span class="faq-item__q">Is my document confidential?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <p>Yes. Your files are used only for your project and are never shared or resold. We're happy to sign an NDA on request, and you can ask us to delete your files after final delivery.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 07 · FREE REQUEST BUILDER ============================== -->
+    <section class="section request" id="request">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker reveal"><span>07</span> Free request builder</p>
+            <h2 class="section-title reveal">Tell us about <em>your document.</em></h2>
+          </div>
+          <p class="section-intro reveal">Four short steps turn what you know into a clean, complete brief for your email app. Your answers stay in this browser until you send them — and everything is free in training mode.</p>
         </div>
 
-        <div class="quick-questions reveal">
-          <span class="quick-questions__label">Quick answers</span>
-          <a href="faq.html#free">Is everything really free?</a>
-          <a href="faq.html#files-scope">Do I get the editable LaTeX source?</a>
-          <a href="faq.html#getting-started">How fast can you deliver?</a>
-          <a class="quick-questions__all" href="faq.html">All questions <span aria-hidden="true">→</span></a>
+        <div class="request-layout">
+          <div class="wizard reveal" id="requestWizard">
+            <div class="wizard__top">
+              <ol class="wizard__steps" aria-label="Request steps">
+                <li>
+                  <button class="wizard-stepbtn is-active" type="button" data-step-target="1" aria-current="step">
+                    <span>01</span><em>Service &amp; plan</em>
+                  </button>
+                </li>
+                <li>
+                  <button class="wizard-stepbtn" type="button" data-step-target="2">
+                    <span>02</span><em>Document</em>
+                  </button>
+                </li>
+                <li>
+                  <button class="wizard-stepbtn" type="button" data-step-target="3">
+                    <span>03</span><em>Files &amp; scope</em>
+                  </button>
+                </li>
+                <li>
+                  <button class="wizard-stepbtn" type="button" data-step-target="4">
+                    <span>04</span><em>Review &amp; send</em>
+                  </button>
+                </li>
+              </ol>
+              <div class="wizard__progress" aria-hidden="true"><span id="wizardProgress"></span></div>
+            </div>
+
+            <noscript>
+              <p class="wizard__noscript">JavaScript is off — you can still fill in every step below and press “Send free request” to open your email app with the details.</p>
+            </noscript>
+
+            <form class="wizard__form" id="requestForm" action="mailto:hellotypesettex.studio@gmail.com" method="post" enctype="text/plain" novalidate>
+              <!-- STEP 1 -->
+              <fieldset class="wizard-step is-active" data-step="1">
+                <legend class="sr-only">Step 1 — Service and plan</legend>
+                <header class="wizard-step__head">
+                  <span class="wizard-step__num">Step 1 of 4</span>
+                  <h2>Service &amp; plan</h2>
+                  <p>Choose what you need typeset and the scope that fits best. Both can be adjusted later — nothing is locked in.</p>
+                </header>
+
+                <div class="choice-set">
+                  <p class="choice-set__legend" id="serviceLegend">What do you need typeset? <span aria-hidden="true">*</span></p>
+                  <div class="choice-grid choice-grid--services" role="radiogroup" aria-labelledby="serviceLegend">
+                    <label class="choice">
+                      <input type="radio" name="service" value="Research paper" required>
+                      <span class="choice__body">
+                        <span class="choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 15.5h6M9 8.8h2.5"/></svg></span>
+                        <span class="choice__copy"><strong>Research paper</strong><small>Journal or conference manuscript</small></span>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="service" value="Thesis / dissertation" required>
+                      <span class="choice__body">
+                        <span class="choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2.5 9.5 9.5-4.5 9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.6v4.1c1.6 1.3 3.4 2 5.5 2s3.9-.7 5.5-2v-4.1"/><path d="M21.5 9.5v5"/></svg></span>
+                        <span class="choice__copy"><strong>Thesis / dissertation</strong><small>Long-form, chapter by chapter</small></span>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="service" value="Conference paper" required>
+                      <span class="choice__body">
+                        <span class="choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M12 16.5V21M8 21h8"/><path d="m8 12 2.5-2.7 2.2 2 3.3-3.5"/></svg></span>
+                        <span class="choice__copy"><strong>Conference paper</strong><small>Camera-ready, page limits, blinded</small></span>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="service" value="Book / report" required>
+                      <span class="choice__body">
+                        <span class="choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.7 0 5.2.6 8 2 2.8-1.4 5.3-2 8-2v13c-2.7 0-5.2.6-8 2-2.8-1.4-5.3-2-8-2v-13Z"/><path d="M12 7.5v13"/></svg></span>
+                        <span class="choice__copy"><strong>Book / report</strong><small>Monographs, proposals, reports</small></span>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="service" value="CV / cover letter" required>
+                      <span class="choice__body">
+                        <span class="choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.8 16c.5-1.4 1.5-2.1 2.7-2.1s2.2.7 2.7 2.1M13.5 9.5H18M13.5 13H18M13.5 16H16.5"/></svg></span>
+                        <span class="choice__copy"><strong>CV / cover letter</strong><small>Academic CV, résumé, cover letter</small></span>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="service" value="Word/PDF to LaTeX conversion" required>
+                      <span class="choice__body">
+                        <span class="choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 8-4 4 4 4M12 7l-2.5 10"/><path d="M15 8h5l-2.6 3.1c1.8.4 3 1.5 3 3.2 0 1.8-1.5 2.9-3.4 2.9-1.2 0-2.2-.4-3-1.1"/></svg></span>
+                        <span class="choice__copy"><strong>Word/PDF → LaTeX</strong><small>Conversion, equations, TikZ, BibTeX</small></span>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="service" value="Other / not sure yet" required>
+                      <span class="choice__body">
+                        <span class="choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.2"/></svg></span>
+                        <span class="choice__copy"><strong>Not sure yet</strong><small>Describe it and we'll suggest the fit</small></span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="choice-set">
+                  <p class="choice-set__legend" id="planLegend">Which scope fits best? <span aria-hidden="true">*</span></p>
+                  <div class="choice-grid choice-grid--plans" role="radiogroup" aria-labelledby="planLegend">
+                    <label class="choice choice--plan">
+                      <input type="radio" name="plan" value="quick" required>
+                      <span class="choice__body">
+                        <span class="choice__top"><strong>Quick typeset</strong><span class="choice__free">Free</span></span>
+                        <small>Up to 5 pages · one clean template · 1 revision round</small>
+                      </span>
+                    </label>
+                    <label class="choice choice--plan">
+                      <input type="radio" name="plan" value="research" required>
+                      <span class="choice__body">
+                        <span class="choice__top"><strong>Research paper</strong><span class="choice__free">Free</span></span>
+                        <small>Up to 15 pages · target journal template · 2 revision rounds</small>
+                      </span>
+                    </label>
+                    <label class="choice choice--plan">
+                      <input type="radio" name="plan" value="thesis" required>
+                      <span class="choice__body">
+                        <span class="choice__top"><strong>Thesis &amp; long-form</strong><span class="choice__free">Free</span></span>
+                        <small>Chapter by chapter · university or publisher guidelines</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <p class="wizard__error" data-step-error role="alert" hidden></p>
+                <div class="wizard__actions">
+                  <span class="wizard__hint">Free in training mode — no charges, no payment details.</span>
+                  <button class="btn btn--primary wizard__next" type="button" data-next>
+                    Continue to document details
+                    <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- STEP 2 -->
+              <fieldset class="wizard-step" data-step="2">
+                <legend class="sr-only">Step 2 — Document details</legend>
+                <header class="wizard-step__head">
+                  <span class="wizard-step__num">Step 2 of 4</span>
+                  <h2>Document details</h2>
+                  <p>The more we know about the document, the more accurate our scope and timeline will be. Estimates are fine.</p>
+                </header>
+
+                <div class="field">
+                  <label for="docTitle">Document title or working title <span aria-hidden="true">*</span></label>
+                  <input id="docTitle" name="docTitle" type="text" required autocomplete="off" placeholder="e.g. Adaptive Graph Learning for Low-Resource Scientific Retrieval">
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="venue">Target journal, conference or university <span class="optional">optional</span></label>
+                    <input id="venue" name="venue" type="text" autocomplete="off" placeholder="e.g. IEEE Transactions on Data Science">
+                  </div>
+                  <div class="field">
+                    <label for="docType">Document type <span aria-hidden="true">*</span></label>
+                    <div class="select-wrap">
+                      <select id="docType" name="docType" required>
+                        <option value="" selected disabled>Choose one…</option>
+                        <option>Journal paper</option>
+                        <option>Conference paper</option>
+                        <option>Thesis / dissertation</option>
+                        <option>Book / monograph</option>
+                        <option>Technical report / proposal</option>
+                        <option>Academic CV</option>
+                        <option>Cover letter</option>
+                        <option>Other</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="format">Current draft format <span aria-hidden="true">*</span></label>
+                    <div class="select-wrap">
+                      <select id="format" name="format" required>
+                        <option value="" selected disabled>Choose one…</option>
+                        <option>Word (.docx)</option>
+                        <option>PDF</option>
+                        <option>LaTeX source</option>
+                        <option>Handwritten notes (scan / photo)</option>
+                        <option>Mixed files</option>
+                        <option>Not written yet</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="pages">Approx. length in pages <span class="optional">optional</span></label>
+                    <input id="pages" name="pages" type="number" min="1" max="2000" inputmode="numeric" placeholder="e.g. 12">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="citation">Citation / reference style <span class="optional">optional</span></label>
+                  <div class="select-wrap">
+                    <select id="citation" name="citation">
+                      <option value="">Not sure yet — we'll advise</option>
+                      <option>BibTeX numeric (IEEE style)</option>
+                      <option>APA</option>
+                      <option>Harvard</option>
+                      <option>Chicago</option>
+                      <option>Vancouver</option>
+                      <option>Other / custom style</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
+                </div>
+
+                <fieldset class="check-set">
+                  <legend>What does the document include? <span class="optional">tick all that apply</span></legend>
+                  <div class="check-grid">
+                    <label class="check"><input type="checkbox" name="elements" value="Equations & math"><span>Equations &amp; math</span></label>
+                    <label class="check"><input type="checkbox" name="elements" value="Figures & images"><span>Figures &amp; images</span></label>
+                    <label class="check"><input type="checkbox" name="elements" value="Tables"><span>Tables</span></label>
+                    <label class="check"><input type="checkbox" name="elements" value="References / BibTeX"><span>References / BibTeX</span></label>
+                    <label class="check"><input type="checkbox" name="elements" value="Theorems & proofs"><span>Theorems &amp; proofs</span></label>
+                    <label class="check"><input type="checkbox" name="elements" value="Algorithms / pseudocode"><span>Algorithms &amp; pseudocode</span></label>
+                    <label class="check"><input type="checkbox" name="elements" value="Appendices"><span>Appendices</span></label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="notes">Notes for the typesetter <span class="optional">optional</span></label>
+                  <textarea id="notes" name="notes" placeholder="Special packages, page-limit tricks, template quirks, specific sections to focus on…"></textarea>
+                </div>
+
+                <p class="wizard__error" data-step-error role="alert" hidden></p>
+                <div class="wizard__actions">
+                  <button class="btn btn--ghost wizard__prev" type="button" data-prev>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                    Back
+                  </button>
+                  <button class="btn btn--primary wizard__next" type="button" data-next>
+                    Continue to files &amp; scope
+                    <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- STEP 3 -->
+              <fieldset class="wizard-step" data-step="3">
+                <legend class="sr-only">Step 3 — Files and scope</legend>
+                <header class="wizard-step__head">
+                  <span class="wizard-step__num">Step 3 of 4</span>
+                  <h2>Files, deadline &amp; scope</h2>
+                  <p>Share a link to your draft if you have one, tell us your deadline, and confirm the training-mode details.</p>
+                </header>
+
+                <div class="field">
+                  <label for="link">Draft link <span class="optional">Google Drive, Dropbox, Overleaf, GitHub…</span></label>
+                  <input id="link" name="link" type="url" inputmode="url" autocomplete="off" placeholder="https://…">
+                  <p class="field__hint">Make sure link sharing is turned on — or leave it blank and attach the files when we reply.</p>
+                </div>
+
+                <label class="check check--solo">
+                  <input type="checkbox" id="noLink" name="noLink" value="yes">
+                  <span>I don't have a link yet — I'll share the files over email.</span>
+                </label>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="deadline">Deadline <span class="optional">optional</span></label>
+                    <input id="deadline" name="deadline" type="date">
+                    <p class="field__hint">Submission date, revision deadline or “no fixed date”.</p>
+                  </div>
+                  <div class="field">
+                    <label for="urgency">How soon do you need it? <span class="optional">optional</span></label>
+                    <div class="select-wrap">
+                      <select id="urgency" name="urgency">
+                        <option value="">Flexible</option>
+                        <option>Within 24–48 hours (express)</option>
+                        <option>Within a few days</option>
+                        <option>Within 1–2 weeks</option>
+                        <option>More than two weeks away</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <fieldset class="check-set check-set--agree">
+                  <legend>Before you send <span aria-hidden="true">*</span></legend>
+                  <label class="check check--row">
+                    <input type="checkbox" id="agreeFree" name="agreeFree" required>
+                    <span>I understand every service is free in training mode, and honest feedback on the formatted document is requested after delivery.</span>
+                  </label>
+                  <label class="check check--row">
+                    <input type="checkbox" id="agreeShare" name="agreeShare" required>
+                    <span>I have the right to share this document and its files for typesetting, and I keep the copyright to my work.</span>
+                  </label>
+                  <label class="check check--row">
+                    <input type="checkbox" id="nda" name="nda" value="yes">
+                    <span>I'd like to sign an NDA before sharing files. <span class="optional">optional</span></span>
+                  </label>
+                </fieldset>
+
+                <p class="wizard__error" data-step-error role="alert" hidden></p>
+                <div class="wizard__actions">
+                  <button class="btn btn--ghost wizard__prev" type="button" data-prev>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                    Back
+                  </button>
+                  <button class="btn btn--primary wizard__next" type="button" data-next>
+                    Review my request
+                    <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- STEP 4 -->
+              <fieldset class="wizard-step" data-step="4">
+                <legend class="sr-only">Step 4 — Review and send</legend>
+                <header class="wizard-step__head">
+                  <span class="wizard-step__num">Step 4 of 4</span>
+                  <h2>Review &amp; send</h2>
+                  <p>Add your contact details, check the brief below, then open it in your email app or copy it into an email.</p>
+                </header>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="name">Your name <span aria-hidden="true">*</span></label>
+                    <input id="name" name="name" type="text" required autocomplete="name" placeholder="e.g. Aarav Sharma">
+                  </div>
+                  <div class="field">
+                    <label for="email">Email address <span aria-hidden="true">*</span></label>
+                    <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@university.edu">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="institution">Institution / affiliation <span class="optional">optional</span></label>
+                  <input id="institution" name="institution" type="text" autocomplete="organization" placeholder="e.g. Northfield Institute of Technology">
+                </div>
+
+                <div class="brief-box">
+                  <div class="brief-box__head">
+                    <span class="brief-box__label">Your request brief</span>
+                    <span class="brief-box__badge">Free in training mode</span>
+                  </div>
+                  <pre class="brief-preview" id="briefPreview" tabindex="0" aria-label="Generated request brief">Complete the earlier steps to see your brief here.</pre>
+                </div>
+
+                <p class="wizard__error" data-step-error role="alert" hidden></p>
+                <p class="wizard__status" id="requestStatus" role="status" aria-live="polite"></p>
+
+                <div class="wizard__actions wizard__actions--send">
+                  <button class="btn btn--ghost wizard__prev" type="button" data-prev>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                    Back
+                  </button>
+                  <div class="wizard__send-buttons">
+                    <button class="btn btn--ghost btn--copy-brief" id="copyBriefRequest" type="button">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                      Copy brief
+                    </button>
+                    <button class="btn btn--primary btn--submit" id="sendRequest" type="submit">
+                      Send free request
+                      <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                    </button>
+                  </div>
+                </div>
+                <p class="wizard__note">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
+                  <span>“Send free request” opens your email app with the brief pre-filled to <strong class="js-email-text">hellotypesettex.studio@gmail.com</strong>. Attach your draft files before hitting send.</span>
+                </p>
+              </fieldset>
+            </form>
+          </div>
+
+          <aside class="request-side">
+            <div class="request-summary reveal">
+              <div class="request-summary__head">
+                <p class="request-summary__label">Live brief</p>
+                <button class="request-summary__reset" id="resetDraft" type="button">Start over</button>
+              </div>
+              <h3>Your request so far</h3>
+              <ul class="request-summary__list">
+                <li><span>Service</span><strong id="summaryService">Not chosen yet</strong></li>
+                <li><span>Plan</span><strong id="summaryPlan">Not chosen yet</strong></li>
+                <li><span>Document</span><strong id="summaryDoc">—</strong></li>
+                <li><span>Includes</span><strong id="summaryElements">None selected</strong></li>
+                <li><span>Deadline</span><strong id="summaryDeadline">Flexible</strong></li>
+                <li><span>Contact</span><strong id="summaryContact">—</strong></li>
+              </ul>
+              <div class="request-summary__progress">
+                <div class="request-summary__progress-top"><span>Brief completeness</span><strong id="summaryPct">0%</strong></div>
+                <div class="request-summary__bar"><i id="summaryBar"></i></div>
+              </div>
+              <p class="request-summary__saved" id="draftState">Draft saves automatically in this browser.</p>
+            </div>
+
+            <div class="request-help reveal" style="--delay: 80ms">
+              <p class="request-help__label">What happens next</p>
+              <ol class="request-help__steps">
+                <li><span>01</span>We reply with scope &amp; timeline, usually within one working day.</li>
+                <li><span>02</span>You confirm, then we typeset and compile your document.</li>
+                <li><span>03</span>You review the PDF and share honest feedback after delivery.</li>
+              </ol>
+              <div class="request-help__mail">
+                <span>Prefer plain email?</span>
+                <a class="js-email-link" href="mailto:hellotypesettex.studio@gmail.com"><span class="js-email-text">hellotypesettex.studio@gmail.com</span></a>
+                <button class="request-help__copy" type="button" data-copy-email aria-label="Copy email address">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -697,7 +2058,7 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <a class="brand brand--footer" href="index.html" aria-label="TypeSetTeX Studio — home">
+          <a class="brand brand--footer" href="#top" aria-label="TypeSetTeX Studio — home">
             <img class="brand__mark" src="assets/logo-mark.svg" width="46" height="46" alt="">
             <span class="brand__word">
               <span class="brand__name">TypeSet<span>TeX</span></span>
@@ -723,24 +2084,24 @@
         <div class="footer__col">
           <h4>Services</h4>
           <ul>
-            <li><a href="services.html#research-papers">Research papers</a></li>
-            <li><a href="services.html#theses">Theses &amp; dissertations</a></li>
-            <li><a href="services.html#conference-papers">Conference papers</a></li>
-            <li><a href="services.html#books-reports">Books &amp; reports</a></li>
-            <li><a href="services.html#cvs">Academic CVs</a></li>
-            <li><a href="services.html#conversion">Word → LaTeX</a></li>
+            <li><a href="#research-papers">Research papers</a></li>
+            <li><a href="#theses">Theses &amp; dissertations</a></li>
+            <li><a href="#conference-papers">Conference papers</a></li>
+            <li><a href="#books-reports">Books &amp; reports</a></li>
+            <li><a href="#cvs">Academic CVs</a></li>
+            <li><a href="#conversion">Word → LaTeX</a></li>
           </ul>
         </div>
 
         <div class="footer__col">
           <h4>Studio</h4>
           <ul>
-            <li><a href="work.html">Inside the studio</a></li>
-            <li><a href="process.html">How it works</a></li>
-            <li><a href="submission.html">Submission guide</a></li>
-            <li><a href="free.html">Free in training mode</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="request.html">Start free</a></li>
+            <li><a href="#work">Inside the studio</a></li>
+            <li><a href="#process">How it works</a></li>
+            <li><a href="#submission">Submission guide</a></li>
+            <li><a href="#free">Free in training mode</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#request">Start free</a></li>
           </ul>
         </div>
 
@@ -769,5 +2130,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
+  <script src="intake.js"></script>
+  <script src="submission.js"></script>
 </body>
 </html>

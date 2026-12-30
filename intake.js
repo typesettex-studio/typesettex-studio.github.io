@@ -1,8 +1,8 @@
 /* ==========================================================================
-   TypeSetTeX Studio — request builder (request.html)
+   TypeSetTeX Studio — request builder (single-page #request section)
    Four-step document brief: service & plan, document details, files & scope,
-   review & send. Drafts persist in localStorage; query params prefill the
-   service and plan chosen on other pages.
+   review & send. Drafts persist in localStorage; query params and the
+   data-request-* buttons across the page prefill the service and plan.
    ========================================================================== */
 
 (function () {
@@ -512,6 +512,63 @@
 
     return Number.isFinite(stepParam) && stepParam >= 1 && stepParam <= steps.length ? stepParam : null;
   }
+
+  /* ---------- Prefill buttons across the single page ---------- */
+  // Any link carrying data-request-service / data-request-plan (hero, service
+  // cards, plans, checklist CTA...) presets step 1, saves the draft and glides
+  // down to the builder without reloading the page.
+  function applyPrefill(service, plan) {
+    if (service) {
+      const match = matchService(service);
+      if (match) match.checked = true;
+    }
+    if (plan) {
+      const wantedPlan = plan.toLowerCase();
+      $$('input[name="plan"]', form).forEach((radio) => {
+        if (radio.value === wantedPlan) radio.checked = true;
+      });
+    }
+  }
+
+  function scrollToBuilder() {
+    const target = wizard || document.getElementById('request');
+    if (target) {
+      target.scrollIntoView({
+        behavior: reduceMotion.matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+  }
+
+  function handlePrefillClick(event) {
+    if (event.defaultPrevented) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+
+    const target = event.target instanceof Element
+      ? event.target.closest('a[data-request-service], a[data-request-plan]')
+      : null;
+    if (!target) return;
+
+    const service = target.getAttribute('data-request-service');
+    const plan = target.getAttribute('data-request-plan');
+    if (!service && !plan) return;
+
+    event.preventDefault();
+    applyPrefill(service, plan);
+    clearStepError(1);
+    if (statusEl) statusEl.textContent = '';
+    goToStep(1, { focus: false, save: false });
+    refreshUI();
+    writeDraft();
+
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '#request');
+    }
+    scrollToBuilder();
+    showToast('Request prefilled — finish the brief below');
+  }
+
+  document.addEventListener('click', handlePrefillClick);
 
   /* ---------- Summary copy + email send ---------- */
   async function copyBrief() {
