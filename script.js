@@ -1,9 +1,11 @@
 /* ==========================================================================
-   TypeSetTeX Studio — interactions
+   TypeSetTeX Studio — shared interactions (multi-page site)
    --------------------------------------------------------------------------
-   1. Change STUDIO_EMAIL below to your real email address. Every email link,
-      visible address and form submission updates automatically.
-   2. Plans, copy and example documents live in index.html.
+   1. Change STUDIO_EMAIL below to update every email link, visible address
+      and generated request brief across all pages.
+   2. Page copy lives in index.html, services.html, work.html, process.html,
+      submission.html, free.html, faq.html and request.html.
+   3. request.html adds intake.js; submission.html adds submission.js.
    ========================================================================== */
 
 (function () {
@@ -54,8 +56,22 @@
     }
   }
 
+  // Expose a tiny shared toolkit for page scripts (intake.js, submission.js)
+  window.TSStudio = { STUDIO_EMAIL, showToast, copyText };
+
+  /* ---------- Legacy anchor redirects (old single-page bookmarks) ---------- */
+  const legacyRedirects = {
+    '#quote': 'request.html',
+    '#pricing': 'free.html',
+    '#faq': 'faq.html'
+  };
+  if (legacyRedirects[window.location.hash]) {
+    window.location.replace(legacyRedirects[window.location.hash]);
+    return;
+  }
+
   /* ---------- Email address + year ---------- */
-  $$('a[href^="mailto:"]').forEach((link) => {
+  $$('a.js-email-link').forEach((link) => {
     link.setAttribute('href', `mailto:${STUDIO_EMAIL}`);
   });
 
@@ -70,7 +86,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-  /* ---------- Header, scroll progress & active nav ---------- */
+  /* ---------- Header, scroll progress & sliding nav pill ---------- */
   const header = $('#siteHeader');
   const scrollBar = $('#scrollBar');
   const nav = $('.nav');
@@ -78,84 +94,107 @@
   const navLinks = $$('.nav__link');
   const toTop = $('#toTop');
   const heroGlyph = $('.hero__glyph');
-  // Every section the scroll-spy watches, in page order. "quote" has no nav
-  // link on purpose, so no item stays highlighted once you reach the form.
-  const navSections = ['top', 'services', 'work', 'process', 'pricing', 'faq', 'quote']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
 
-  let scrollTicking = false;
-
-  /* Sliding glass pill that follows the active or hovered nav link */
-  let activeNavLink = null;
+  // The current page's link is fixed in the markup (is-active / aria-current).
+  // Page-to-page links never scroll-spy, so the pill can't jump between items.
+  let activeNavLink = navLinks.find(
+    (link) => link.classList.contains('is-active') || link.getAttribute('aria-current') === 'page'
+  ) || null;
   let hoveredNavLink = null;
+  let indicatorReady = false;
 
-  function moveNavIndicator(link) {
+  function setLit(target) {
+    navLinks.forEach((item) => item.classList.toggle('is-lit', item === target));
+  }
+
+  function placeIndicator(target) {
     if (!nav || !navIndicator) return;
 
-    if (!link) {
+    if (!target || !nav.contains(target) || !target.offsetParent) {
       nav.classList.remove('has-indicator');
       navIndicator.classList.remove('is-visible');
-      navLinks.forEach((item) => item.classList.remove('is-lit'));
+      setLit(null);
       return;
     }
 
-    nav.classList.add('has-indicator');
-    navIndicator.style.width = `${link.offsetWidth}px`;
-    navIndicator.style.height = `${link.offsetHeight}px`;
-    navIndicator.style.top = `${link.offsetTop}px`;
-    navIndicator.style.transform = `translate3d(${link.offsetLeft}px, 0, 0)`;
+    // Measure both boxes in the same frame, relative to the nav's border box.
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = target.getBoundingClientRect();
+    const x = linkRect.left - navRect.left - nav.clientLeft;
+    const y = linkRect.top - navRect.top - nav.clientTop;
+
+    navIndicator.style.width = `${linkRect.width}px`;
+    navIndicator.style.height = `${linkRect.height}px`;
+    navIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     navIndicator.classList.add('is-visible');
-    navLinks.forEach((item) => item.classList.toggle('is-lit', item === link));
+    nav.classList.add('has-indicator');
+    setLit(target);
+
+    if (!indicatorReady) {
+      // Snap the very first placement into position, then enable motion.
+      void navIndicator.offsetWidth;
+      window.requestAnimationFrame(() => nav.classList.add('is-ready'));
+      indicatorReady = true;
+    }
+  }
+
+  function paintNav() {
+    placeIndicator(hoveredNavLink || activeNavLink);
+  }
+
+  function commitNavClick(link) {
+    activeNavLink = link;
+    hoveredNavLink = null;
+    navLinks.forEach((item) => {
+      const on = item === link;
+      item.classList.toggle('is-active', on);
+      if (on) item.setAttribute('aria-current', 'page');
+      else if (item.getAttribute('aria-current') === 'page') item.removeAttribute('aria-current');
+    });
+    paintNav();
   }
 
   navLinks.forEach((link) => {
-    link.addEventListener('pointerenter', () => {
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
       hoveredNavLink = link;
-      moveNavIndicator(link);
-    });
-
-    link.addEventListener('pointerleave', () => {
-      if (hoveredNavLink === link) {
-        hoveredNavLink = null;
-        moveNavIndicator(activeNavLink);
-      }
+      paintNav();
     });
 
     link.addEventListener('focus', () => {
       hoveredNavLink = link;
-      moveNavIndicator(link);
+      paintNav();
     });
 
-    link.addEventListener('blur', () => {
-      if (hoveredNavLink === link) {
-        hoveredNavLink = null;
-        moveNavIndicator(activeNavLink);
-      }
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      commitNavClick(link);
     });
   });
 
   if (nav) {
+    // Leaving the whole pill returns the indicator to the active page once.
     nav.addEventListener('pointerleave', () => {
       hoveredNavLink = null;
-      moveNavIndicator(activeNavLink);
+      paintNav();
+    });
+
+    // Tabbing out of the nav restores the active page pill.
+    nav.addEventListener('focusout', (event) => {
+      if (!event.relatedTarget || !nav.contains(event.relatedTarget)) {
+        hoveredNavLink = null;
+        paintNav();
+      }
     });
   }
 
+  let scrollTicking = false;
+
   function updateOnScroll() {
-    const y = window.scrollY || window.pageYOffset;
+    const y = window.scrollY || window.pageYOffset || 0;
     const viewportH = window.innerHeight;
     const scrollable = document.documentElement.scrollHeight - viewportH;
     const progress = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
-
-    // Read all layout measurements first, then write - one clean pass per
-    // frame, so scrolling never thrashes layout.
-    let currentId = '';
-    navSections.forEach((section) => {
-      if (section.getBoundingClientRect().top <= viewportH * 0.38) {
-        currentId = section.id;
-      }
-    });
 
     if (header) header.classList.toggle('is-scrolled', y > 24);
     if (toTop) toTop.classList.toggle('is-visible', y > 620);
@@ -164,18 +203,6 @@
     if (heroGlyph) {
       const drift = Math.min(y, viewportH) * 0.16;
       heroGlyph.style.translate = drift > 1 ? `0 ${(-drift).toFixed(1)}px` : '';
-    }
-
-    let nextActive = null;
-    navLinks.forEach((link) => {
-      const isActive = link.getAttribute('href') === `#${currentId}`;
-      link.classList.toggle('is-active', isActive);
-      if (isActive) nextActive = link;
-    });
-
-    if (nextActive !== activeNavLink) {
-      activeNavLink = nextActive;
-      if (!hoveredNavLink) moveNavIndicator(activeNavLink);
     }
 
     scrollTicking = false;
@@ -188,14 +215,27 @@
     }
   }
 
-  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
-  window.addEventListener('resize', () => {
+  function refreshNav() {
     hoveredNavLink = null;
-    moveNavIndicator(activeNavLink);
+    paintNav();
     requestScrollUpdate();
-  });
+  }
+
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', refreshNav);
+  window.addEventListener('pageshow', refreshNav);
+
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => moveNavIndicator(activeNavLink));
+    document.fonts.ready.then(() => {
+      indicatorReady = false;
+      nav?.classList.remove('is-ready');
+      paintNav();
+    });
+  }
+
+  if (nav && 'ResizeObserver' in window) {
+    const navObserver = new ResizeObserver(() => paintNav());
+    navObserver.observe(nav);
   }
 
   // Hide the floating back-to-top button while the footer (with its own link) is on screen
@@ -213,6 +253,7 @@
   }
 
   updateOnScroll();
+  paintNav();
 
   /* ---------- Mobile navigation ---------- */
   const navToggle = $('#navToggle');
@@ -230,7 +271,12 @@
 
     if (open) {
       const firstLink = $('a', mobileNav);
-      if (firstLink) firstLink.focus({ preventScroll: true });
+      if (firstLink) {
+        // Wait one frame so the menu's visibility flips before we move focus into it
+        window.requestAnimationFrame(() => {
+          if (mobileNav.classList.contains('is-open')) firstLink.focus({ preventScroll: true });
+        });
+      }
     } else if (restoreFocus) {
       navToggle.focus({ preventScroll: true });
     }
@@ -279,7 +325,7 @@
     revealElements.forEach((element) => element.classList.add('is-visible'));
   }
 
-  /* ---------- Showcase: tabs, code highlighting, copy ---------- */
+  /* ---------- Showcase (work.html): tabs, code highlighting, copy ---------- */
   const projects = {
     journal: {
       file: 'manuscript.tex',
@@ -444,6 +490,7 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
   const codeEngine = $('#codeEngine');
   const codeMeta = $('#codeMeta');
   const copyCodeButton = $('#copyCode');
+  const PROJECT_KEYS = Object.keys(projects);
 
   let currentProject = 'journal';
   let copyCodeTimer;
@@ -486,7 +533,12 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
   }
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => setProject(tab.dataset.project));
+    tab.addEventListener('click', () => {
+      setProject(tab.dataset.project);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', `#${tab.dataset.project}`);
+      }
+    });
 
     tab.addEventListener('keydown', (event) => {
       let nextIndex = null;
@@ -528,7 +580,20 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
     });
   }
 
-  if (codeBlock) setProject('journal');
+  if (codeBlock) {
+    const hashKey = (window.location.hash || '').replace('#', '').toLowerCase();
+    const hasProjectHash = PROJECT_KEYS.includes(hashKey);
+    setProject(hasProjectHash ? hashKey : 'journal');
+
+    if (hasProjectHash) {
+      const anchor = $('#showcase');
+      if (anchor) {
+        window.requestAnimationFrame(() => {
+          anchor.scrollIntoView({ block: 'start' });
+        });
+      }
+    }
+  }
 
   /* ---------- Copy email buttons ---------- */
   $$('[data-copy-email]').forEach((button) => {
@@ -550,150 +615,7 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
     });
   });
 
-  /* ---------- Free request form: prefill from services / plans ---------- */
-  const form = $('#quoteForm');
-  const serviceSelect = $('#service');
-  const planChip = $('#planChip');
-  const deadlineInput = $('#deadline');
-
-  let selectedPlan = '';
-
-  $$('[data-service]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const service = link.dataset.service;
-
-      if (serviceSelect && service) {
-        const hasOption = Array.from(serviceSelect.options).some(
-          (option) => option.value === service
-        );
-        if (hasOption) serviceSelect.value = service;
-      }
-
-      if (planChip) {
-        if (link.dataset.plan) {
-          selectedPlan = link.dataset.plan;
-          planChip.textContent = selectedPlan;
-          planChip.hidden = false;
-        } else {
-          selectedPlan = '';
-          planChip.textContent = '';
-          planChip.hidden = true;
-        }
-      }
-    });
-  });
-
-  if (deadlineInput) {
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    deadlineInput.min = `${yyyy}-${mm}-${dd}`;
-  }
-
-  if (form) {
-    const formStatus = $('#formStatus');
-    const copyBriefButton = $('#copyBrief');
-
-    function formatDeadline(value) {
-      if (!value) return 'Not specified';
-      const date = new Date(`${value}T00:00:00`);
-      if (Number.isNaN(date.getTime())) return value;
-      return date.toLocaleDateString('en-IN', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-    }
-
-    function buildBrief() {
-      const data = {
-        name: $('#name').value.trim(),
-        email: $('#email').value.trim(),
-        service: serviceSelect ? serviceSelect.options[serviceSelect.selectedIndex].text : '',
-        deadline: deadlineInput ? deadlineInput.value : '',
-        template: $('#template').value.trim(),
-        link: $('#link').value.trim(),
-        details: $('#details').value.trim()
-      };
-
-      const subject = `Free typesetting request — ${data.service || 'LaTeX project'}${data.name ? ` — ${data.name}` : ''}`;
-      const lines = [
-        'Hi TypeSetTeX Studio,',
-        '',
-        "I'd like to request free typesetting (training mode) for a LaTeX project.",
-        '',
-        `Name: ${data.name}`,
-        `Email: ${data.email}`,
-        `Service: ${data.service}`,
-        selectedPlan ? `Plan: ${selectedPlan}` : null,
-        `Deadline: ${formatDeadline(data.deadline)}`,
-        `Target journal / template: ${data.template || 'Not specified'}`,
-        `Draft link: ${data.link || 'Not provided yet'}`,
-        '',
-        'Project details:',
-        data.details,
-        '',
-        'Thanks!'
-      ].filter((line) => line !== null);
-
-      return { subject, body: lines.join('\n') };
-    }
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        if (formStatus) {
-          formStatus.classList.remove('is-success');
-          formStatus.textContent = 'Please complete the highlighted fields so we can prepare your free request.';
-        }
-        return;
-      }
-
-      const { subject, body } = buildBrief();
-      const mailtoLink = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      if (formStatus) {
-        formStatus.classList.remove('is-success');
-        formStatus.textContent = `Opening your email app… If nothing happens, use “Copy brief instead” or email ${STUDIO_EMAIL}.`;
-      }
-
-      window.location.href = mailtoLink;
-    });
-
-    if (copyBriefButton) {
-      copyBriefButton.addEventListener('click', async () => {
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          if (formStatus) {
-            formStatus.classList.remove('is-success');
-            formStatus.textContent = 'Fill in the required fields first, then copy the brief.';
-          }
-          return;
-        }
-
-        const { subject, body } = buildBrief();
-        const fullBrief = `To: ${STUDIO_EMAIL}\nSubject: ${subject}\n\n${body}`;
-        const copied = await copyText(fullBrief);
-
-        if (formStatus) {
-          if (copied) {
-            formStatus.classList.add('is-success');
-            formStatus.textContent = `Brief copied! Paste it into an email to ${STUDIO_EMAIL} and attach your files.`;
-          } else {
-            formStatus.classList.remove('is-success');
-            formStatus.textContent = `Couldn't copy automatically — please email ${STUDIO_EMAIL} directly.`;
-          }
-        }
-
-        if (copied) showToast('Project brief copied to clipboard');
-      });
-    }
-  }
-
-  /* ---------- Hero pointer parallax & 3D paper tilt ---------- */
+  /* ---------- Hero pointer parallax & 3D paper tilt (home only) ---------- */
   const hero = $('.hero');
   const heroVisual = $('.hero__visual');
   const docStack = $('.doc-stack');
@@ -762,7 +684,7 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
 
   /* ---------- Glass spotlight that follows the pointer on cards ---------- */
   if (finePointer.matches && !reduceMotion.matches) {
-    $$('.service-card, .plan').forEach((card) => {
+    $$('.service-card, .plan, .svc-card, .fact-card, .explain-card').forEach((card) => {
       if (card.classList.contains('plan--featured')) return;
 
       let spotRaf = 0;
@@ -862,4 +784,25 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
       animate(!item.open);
     });
   });
+
+  /* ---------- FAQ deep links: open an item if the hash points to one ---------- */
+  function openFaqFromHash() {
+    const id = (window.location.hash || '').replace('#', '');
+    if (!id) return;
+    const item = document.getElementById(id);
+    if (item && item.matches('.faq-item') && !item.open) {
+      $$('.faq-item').forEach((other) => {
+        if (other !== item && other.open) {
+          other.open = false;
+        }
+      });
+      item.open = true;
+    }
+    if (item && item.matches('.faq-item')) {
+      window.requestAnimationFrame(() => item.scrollIntoView({ block: 'start' }));
+    }
+  }
+
+  window.addEventListener('hashchange', openFaqFromHash);
+  openFaqFromHash();
 })();
