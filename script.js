@@ -96,7 +96,7 @@
      reaching the destination. Hold the pill on the clicked link until the
      scroll settles, then let the scroll-spy take over again. */
   let navLock = null;
-  const NAV_LOCK_IDLE_MS = 160;
+  const NAV_LOCK_IDLE_MS = 240;
   const NAV_LOCK_MAX_MS = 4000;
 
   function releaseNavLock() {
@@ -114,7 +114,7 @@
     navLock.idleTimer = window.setTimeout(releaseNavLock, NAV_LOCK_IDLE_MS);
   }
 
-  function lockNavTo(link) {
+  function lockNavTo(link, target) {
     if (navLock) {
       window.clearTimeout(navLock.idleTimer);
       window.clearTimeout(navLock.maxTimer);
@@ -127,11 +127,25 @@
     moveNavIndicator(link || null);
 
     navLock = {
+      target: target || null,
       idleTimer: window.setTimeout(releaseNavLock, NAV_LOCK_IDLE_MS),
       maxTimer: window.setTimeout(releaseNavLock, NAV_LOCK_MAX_MS),
       hold: holdNavLock,
     };
     window.addEventListener('scroll', holdNavLock, { passive: true });
+  }
+
+  // Release the lock as soon as the target section has settled at the
+  // scroll-padding line (or the page bottom), with the idle/max timers as a
+  // fallback for instant scrolls and interrupted ones.
+  function navLockArrived(viewportH) {
+    if (!navLock || !navLock.target) return false;
+    const padTop = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const targetTop = navLock.target.getBoundingClientRect().top;
+    if (Math.abs(targetTop - padTop) <= 3) return true;
+    const y = window.scrollY || window.pageYOffset;
+    const maxScroll = document.documentElement.scrollHeight - viewportH;
+    return maxScroll > 0 && y >= maxScroll - 2 && targetTop <= padTop + 3;
   }
 
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => {
@@ -207,7 +221,7 @@
     if (!target) return;
 
     const link = navLinks.find((item) => item.getAttribute('href') === hash) || null;
-    lockNavTo(link);
+    lockNavTo(link, target);
   });
 
   function updateOnScroll() {
@@ -224,6 +238,8 @@
         currentId = section.id;
       }
     });
+
+    if (navLock && navLockArrived(viewportH)) releaseNavLock();
 
     if (header) header.classList.toggle('is-scrolled', y > 24);
     if (toTop) toTop.classList.toggle('is-visible', y > 620);
