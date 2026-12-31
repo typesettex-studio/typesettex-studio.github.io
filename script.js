@@ -90,6 +90,54 @@
   let activeNavLink = null;
   let hoveredNavLink = null;
 
+  /* While a nav link is clicked, the page smooth-scrolls past every section
+     in between. Without a lock, the scroll-spy would light up each of those
+     sections one by one and the pill would bounce across the menu before
+     reaching the destination. Hold the pill on the clicked link until the
+     scroll settles, then let the scroll-spy take over again. */
+  let navLock = null;
+  const NAV_LOCK_IDLE_MS = 160;
+  const NAV_LOCK_MAX_MS = 4000;
+
+  function releaseNavLock() {
+    if (!navLock) return;
+    window.clearTimeout(navLock.idleTimer);
+    window.clearTimeout(navLock.maxTimer);
+    window.removeEventListener('scroll', navLock.hold);
+    navLock = null;
+    requestScrollUpdate();
+  }
+
+  function holdNavLock() {
+    if (!navLock) return;
+    window.clearTimeout(navLock.idleTimer);
+    navLock.idleTimer = window.setTimeout(releaseNavLock, NAV_LOCK_IDLE_MS);
+  }
+
+  function lockNavTo(link) {
+    if (navLock) {
+      window.clearTimeout(navLock.idleTimer);
+      window.clearTimeout(navLock.maxTimer);
+      window.removeEventListener('scroll', navLock.hold);
+    }
+
+    hoveredNavLink = null;
+    activeNavLink = link || null;
+    navLinks.forEach((item) => item.classList.toggle('is-active', item === link));
+    moveNavIndicator(link || null);
+
+    navLock = {
+      idleTimer: window.setTimeout(releaseNavLock, NAV_LOCK_IDLE_MS),
+      maxTimer: window.setTimeout(releaseNavLock, NAV_LOCK_MAX_MS),
+      hold: holdNavLock,
+    };
+    window.addEventListener('scroll', holdNavLock, { passive: true });
+  }
+
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => {
+    window.addEventListener(type, releaseNavLock, { passive: true });
+  });
+
   function moveNavIndicator(link) {
     if (!nav || !navIndicator) return;
 
@@ -111,11 +159,13 @@
 
   navLinks.forEach((link) => {
     link.addEventListener('pointerenter', () => {
+      if (navLock) return;
       hoveredNavLink = link;
       moveNavIndicator(link);
     });
 
     link.addEventListener('pointerleave', () => {
+      if (navLock) return;
       if (hoveredNavLink === link) {
         hoveredNavLink = null;
         moveNavIndicator(activeNavLink);
@@ -123,11 +173,13 @@
     });
 
     link.addEventListener('focus', () => {
+      if (navLock) return;
       hoveredNavLink = link;
       moveNavIndicator(link);
     });
 
     link.addEventListener('blur', () => {
+      if (navLock) return;
       if (hoveredNavLink === link) {
         hoveredNavLink = null;
         moveNavIndicator(activeNavLink);
@@ -137,10 +189,26 @@
 
   if (nav) {
     nav.addEventListener('pointerleave', () => {
+      if (navLock) return;
       hoveredNavLink = null;
       moveNavIndicator(activeNavLink);
     });
   }
+
+  // Any in-page anchor (header nav, brand, hero CTA, footer links) locks the
+  // pill to its destination — or hides it when the target has no nav link.
+  document.addEventListener('click', (event) => {
+    const anchor = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+    if (!anchor || event.defaultPrevented || event.button !== 0) return;
+
+    const hash = anchor.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+
+    const link = navLinks.find((item) => item.getAttribute('href') === hash) || null;
+    lockNavTo(link);
+  });
 
   function updateOnScroll() {
     const y = window.scrollY || window.pageYOffset;
@@ -166,16 +234,18 @@
       heroGlyph.style.translate = drift > 1 ? `0 ${(-drift).toFixed(1)}px` : '';
     }
 
-    let nextActive = null;
-    navLinks.forEach((link) => {
-      const isActive = link.getAttribute('href') === `#${currentId}`;
-      link.classList.toggle('is-active', isActive);
-      if (isActive) nextActive = link;
-    });
+    if (!navLock) {
+      let nextActive = null;
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${currentId}`;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) nextActive = link;
+      });
 
-    if (nextActive !== activeNavLink) {
-      activeNavLink = nextActive;
-      if (!hoveredNavLink) moveNavIndicator(activeNavLink);
+      if (nextActive !== activeNavLink) {
+        activeNavLink = nextActive;
+        if (!hoveredNavLink) moveNavIndicator(activeNavLink);
+      }
     }
 
     scrollTicking = false;
