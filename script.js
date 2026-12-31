@@ -80,11 +80,29 @@
   const heroGlyph = $('.hero__glyph');
   // Every section the scroll-spy watches, in page order. "quote" has no nav
   // link on purpose, so no item stays highlighted once you reach the form.
-  const navSections = ['top', 'services', 'work', 'process', 'pricing', 'faq', 'quote']
+  const navSections = ['top', 'services', 'work', 'included', 'process', 'pricing', 'faq', 'quote']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   let scrollTicking = false;
+
+  /* Keep aria-current="location" on the active desktop and mobile nav link */
+  const ariaNavLinks = $$('.nav__link, .mobile-nav__links a');
+  let markedNavHash = '';
+
+  function markCurrentNav(hash) {
+    if (hash === markedNavHash) return;
+    markedNavHash = hash;
+    ariaNavLinks.forEach((item) => {
+      const isCurrent = Boolean(hash) && item.getAttribute('href') === `#${hash}`;
+      if (isCurrent) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    });
+  }
+
+  /* Mobile sticky CTA */
+  const mobileCta = $('#mobileCta');
+  const mobileCtaQuery = window.matchMedia('(max-width: 940px)');
 
   /* Sliding glass pill that follows the active or hovered nav link */
   let activeNavLink = null;
@@ -125,6 +143,7 @@
     activeNavLink = link || null;
     navLinks.forEach((item) => item.classList.toggle('is-active', item === link));
     moveNavIndicator(link || null);
+    markCurrentNav(target && target.id ? target.id : '');
 
     navLock = {
       target: target || null,
@@ -145,7 +164,11 @@
     if (Math.abs(targetTop - padTop) <= 3) return true;
     const y = window.scrollY || window.pageYOffset;
     const maxScroll = document.documentElement.scrollHeight - viewportH;
-    return maxScroll > 0 && y >= maxScroll - 2 && targetTop <= padTop + 3;
+    // At the very bottom a short last section can stop a little below the
+    // scroll-padding line — count that as arrived. A target still above the
+    // line (for example clicking a footer link while already at the bottom)
+    // has not arrived yet, so keep holding the lock while the page scrolls up.
+    return maxScroll > 0 && y >= maxScroll - 2 && targetTop >= padTop - 3;
   }
 
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => {
@@ -243,6 +266,15 @@
 
     if (header) header.classList.toggle('is-scrolled', y > 24);
     if (toTop) toTop.classList.toggle('is-visible', y > 620);
+    if (mobileCta) {
+      // Show the sticky CTA on phones once the hero is behind you, but step
+      // aside as soon as the request form starts entering the viewport.
+      const quoteSection = document.getElementById('quote');
+      const quoteTop = quoteSection ? quoteSection.getBoundingClientRect().top : Infinity;
+      const showMobileCta = mobileCtaQuery.matches && y > 520 && quoteTop > viewportH - 24;
+      mobileCta.classList.toggle('is-visible', showMobileCta);
+      document.body.classList.toggle('mobile-cta-visible', showMobileCta);
+    }
     if (scrollBar) scrollBar.style.transform = `scaleX(${progress})`;
 
     if (heroGlyph) {
@@ -257,6 +289,7 @@
         link.classList.toggle('is-active', isActive);
         if (isActive) nextActive = link;
       });
+      markCurrentNav(currentId);
 
       if (nextActive !== activeNavLink) {
         activeNavLink = nextActive;
@@ -618,16 +651,20 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
 
   /* ---------- Copy email buttons ---------- */
   $$('[data-copy-email]').forEach((button) => {
+    const label = $('span', button);
+    const originalLabel = label ? label.textContent : 'Copy';
+    let resetTimer;
+
     button.addEventListener('click', async () => {
       const copied = await copyText(STUDIO_EMAIL);
-      const label = $('span', button);
 
       if (copied) {
         showToast('Email address copied');
         if (label) {
           label.textContent = 'Copied';
-          window.setTimeout(() => {
-            label.textContent = 'Copy';
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            label.textContent = originalLabel;
           }, 1800);
         }
       } else {
@@ -636,23 +673,156 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
     });
   });
 
-  /* ---------- Free request form: prefill from services / plans ---------- */
+  /* ---------- Free request form: prefill, draft autosave & restore ---------- */
   const form = $('#quoteForm');
   const serviceSelect = $('#service');
   const planChip = $('#planChip');
   const deadlineInput = $('#deadline');
+  const draftStatus = $('#draftStatus');
+  const DRAFT_KEY = 'typesettex-brief-v1';
 
   let selectedPlan = '';
+  let draftTimer;
+
+  const draftFields = {
+    name: $('#name'),
+    email: $('#email'),
+    service: serviceSelect,
+    deadline: deadlineInput,
+    template: $('#template'),
+    link: $('#link'),
+    details: $('#details')
+  };
+
+  function setDraftStatus(message) {
+    if (draftStatus) draftStatus.textContent = message || '';
+  }
+
+  function readDraft() {
+    try {
+      const raw = window.localStorage.getItem(DRAFT_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      return data && typeof data === 'object' ? data : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function collectDraft() {
+    const data = { plan: selectedPlan };
+    Object.keys(draftFields).forEach((key) => {
+      const field = draftFields[key];
+      data[key] = field ? field.value : '';
+    });
+    return data;
+  }
+
+  function hasDraftContent(data) {
+    if (!data) return false;
+    if (data.plan) return true;
+    return Object.keys(draftFields).some((key) => {
+      const value = data[key];
+      return typeof value === 'string' && value.trim() !== '';
+    });
+  }
+
+  function storeDraft() {
+    if (!form) return false;
+    const data = collectDraft();
+    const hasContent = hasDraftContent(data);
+    try {
+      if (hasContent) window.localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      else window.localStorage.removeItem(DRAFT_KEY);
+    } catch (error) {
+      /* Storage can be blocked (private mode) — the form still works. */
+    }
+    return hasContent;
+  }
+
+  function clearDraft() {
+    window.clearTimeout(draftTimer);
+    try {
+      window.localStorage.removeItem(DRAFT_KEY);
+    } catch (error) {
+      /* ignore */
+    }
+  }
+
+  function restoreDraft() {
+    const data = readDraft();
+    if (!hasDraftContent(data)) return;
+
+    Object.keys(draftFields).forEach((key) => {
+      const field = draftFields[key];
+      const value = data[key];
+      if (!field || typeof value !== 'string') return;
+
+      if (field === serviceSelect) {
+        const hasOption = Array.from(field.options).some(
+          (option) => option.value === value && !option.disabled
+        );
+        if (hasOption) field.value = value;
+        return;
+      }
+
+      if (field === deadlineInput) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value) && (!field.min || value >= field.min)) {
+          field.value = value;
+        }
+        return;
+      }
+
+      field.value = value;
+    });
+
+    if (typeof data.plan === 'string' && data.plan && planChip) {
+      selectedPlan = data.plan;
+      planChip.textContent = data.plan;
+      planChip.hidden = false;
+    }
+
+    setDraftStatus('Draft restored from this device.');
+  }
+
+  function queueDraftSave() {
+    if (!form) return;
+    window.clearTimeout(draftTimer);
+    draftTimer = window.setTimeout(() => {
+      const hasContent = storeDraft();
+      setDraftStatus(
+        hasContent ? 'Draft saved on this device — only you can see it.' : ''
+      );
+    }, 350);
+  }
+
+  const prefillTimers = new WeakMap();
+  function flashPrefill(element) {
+    if (!element) return;
+    window.clearTimeout(prefillTimers.get(element));
+    element.classList.remove('is-prefilled');
+    void element.offsetWidth;
+    element.classList.add('is-prefilled');
+    prefillTimers.set(
+      element,
+      window.setTimeout(() => element.classList.remove('is-prefilled'), 950)
+    );
+  }
 
   $$('[data-service]').forEach((link) => {
     link.addEventListener('click', () => {
       const service = link.dataset.service;
+      let didPrefill = false;
 
       if (serviceSelect && service) {
         const hasOption = Array.from(serviceSelect.options).some(
           (option) => option.value === service
         );
-        if (hasOption) serviceSelect.value = service;
+        if (hasOption) {
+          serviceSelect.value = service;
+          flashPrefill(serviceSelect);
+          didPrefill = true;
+        }
       }
 
       if (planChip) {
@@ -660,12 +830,16 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
           selectedPlan = link.dataset.plan;
           planChip.textContent = selectedPlan;
           planChip.hidden = false;
+          flashPrefill(planChip);
+          didPrefill = true;
         } else {
           selectedPlan = '';
           planChip.textContent = '';
           planChip.hidden = true;
         }
       }
+
+      if (didPrefill) queueDraftSave();
     });
   });
 
@@ -678,6 +852,10 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
   }
 
   if (form) {
+    restoreDraft();
+    form.addEventListener('input', queueDraftSave);
+    form.addEventListener('change', queueDraftSave);
+
     const formStatus = $('#formStatus');
     const copyBriefButton = $('#copyBrief');
 
@@ -746,6 +924,8 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
         formStatus.textContent = `Opening your email app… If nothing happens, use “Copy brief instead” or email ${STUDIO_EMAIL}.`;
       }
 
+      clearDraft();
+      setDraftStatus('');
       window.location.href = mailtoLink;
     });
 
