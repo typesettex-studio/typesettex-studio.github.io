@@ -80,7 +80,7 @@
   const heroGlyph = $('.hero__glyph');
   // Every section the scroll-spy watches, in page order. "quote" has no nav
   // link on purpose, so no item stays highlighted once you reach the form.
-  const navSections = ['top', 'services', 'work', 'included', 'process', 'pricing', 'faq', 'quote']
+  const navSections = ['top', 'services', 'work', 'process', 'pricing', 'faq', 'quote']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
