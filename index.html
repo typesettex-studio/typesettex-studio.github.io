@@ -1103,7 +1103,7 @@
           <ul class="quote__points">
             <li class="reveal">
               <span>01</span>
-              <div><strong>Send the brief</strong><p>Share your draft link, target template and deadline.</p></div>
+              <div><strong>Send the brief</strong><p>Share your draft link or attach your files, target template and deadline.</p></div>
             </li>
             <li class="reveal" style="--delay: 70ms">
               <span>02</span>
@@ -1126,7 +1126,7 @@
         </div>
 
         <div class="quote__form-wrap reveal" style="--delay: 120ms">
-          <form class="quote-form" id="quoteForm" action="#" method="post">
+          <form class="quote-form" id="quoteForm" action="#" method="post" novalidate>
             <div class="quote-form__head">
               <div>
                 <h3>Request free typesetting</h3>
@@ -1183,7 +1183,7 @@
             <div class="field">
               <label for="link">Link to your draft <span class="optional">(optional)</span></label>
               <input id="link" name="link" type="text" inputmode="url" placeholder="Google Drive, Dropbox or Overleaf link">
-              <p class="field__hint">No link yet? That's fine — reply to our email with the files attached.</p>
+              <p class="field__hint">No link yet? That's fine — attach your files below or email them after we reply.</p>
             </div>
 
             <div class="field">
@@ -1191,9 +1191,21 @@
               <textarea id="details" name="details" rows="4" placeholder="Page count, number of equations or figures, template requirements, anything unusual…" required></textarea>
             </div>
 
+            <div class="field" id="fileField" hidden>
+              <label for="files">Attach your document <span class="optional">(optional)</span></label>
+              <input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.tex,.bib,.cls,.sty,.zip,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg" aria-describedby="fileHint">
+              <p class="field__hint" id="fileHint">PDF, DOC, PPT, XLS, LaTeX, ZIP or images — up to 3 files, 10 MB each (15 MB total). Files go with your brief and are not saved in the browser draft.</p>
+              <ul class="quote-form__file-list" id="fileList" aria-live="polite" hidden></ul>
+            </div>
+
+            <div class="quote-form__hp" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="quote-form__actions">
-              <button class="btn btn--primary btn--submit" type="submit">
-                Send free request
+              <button class="btn btn--primary btn--submit" id="submitBtn" type="submit">
+                <span class="btn__label">Send free request</span>
                 <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
               </button>
               <button class="btn btn--copy-brief" id="copyBrief" type="button">Copy brief instead</button>
@@ -1203,7 +1215,7 @@
 
             <p class="quote-form__note">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
-              This opens your email app with the brief pre-filled. Your draft stays private — NDA available on request. We never ask for payment details during training mode.
+              <span id="formNoteText">This sends your brief and attachments straight to our studio inbox. Prefer your own email app? Use “Copy brief instead”. Your draft stays private — NDA available on request. We never ask for payment details during training mode.</span>
             </p>
             <p class="quote-form__status" id="formStatus" role="status" aria-live="polite"></p>
           </form>

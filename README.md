@@ -4,7 +4,7 @@
 
 A complete, responsive one-page website for **TypeSetTeX Studio**, a LaTeX typesetting and academic formatting studio (research papers, theses, conference papers, books, reports, academic CVs, Word/PDF → LaTeX conversion).
 
-It is a **static site**: plain HTML, CSS and JavaScript with no build step, no framework and no dependencies to install. Fonts are loaded from Google Fonts; everything else is local.
+It is a **static site**: plain HTML, CSS and JavaScript with no build step, no framework and no dependencies to install. Fonts are loaded from Google Fonts; the request form delivers briefs + attached files to the studio inbox through a small Google Apps Script relay (`apps-script/Code.gs`, see §6).
 
 ---
 
@@ -22,7 +22,7 @@ python -m http.server 4173
 npx serve -l 4173 .
 ```
 
-Then open `http://localhost:4173` in Chrome, Edge, Firefox or Safari. (A server is needed only if you later add a form backend; `file://` works for everything currently in the site.)
+Then open `http://localhost:4173` in Chrome, Edge, Firefox or Safari. A local server is recommended (especially when testing the request form's submission + CORS behaviour); `file://` works for viewing the page.
 
 ---
 
@@ -32,7 +32,9 @@ Then open `http://localhost:4173` in Chrome, Edge, Firefox or Safari. (A server 
 typesettex-studio/
 ├── index.html            All page content: hero, services, showcase, process, pricing (free), FAQ, request form, footer
 ├── styles.css            Complete design system + responsive styles + reduced-motion support
-├── script.js             All interactivity (edit STUDIO_EMAIL and the LaTeX examples here)
+├── script.js             All interactivity (STUDIO_EMAIL, FORM_ENDPOINT, FORM_TOKEN and the LaTeX examples)
+├── apps-script/
+│   └── Code.gs           Google Apps Script relay that emails form briefs + attachments to the studio
 ├── README.md             This file
 └── assets/
     ├── logo-mark.svg     Orange rounded tile mark used in the header, menu and footer
@@ -40,7 +42,7 @@ typesettex-studio/
     └── og-card.png       1200 × 630 social sharing / link-preview card
 ```
 
-External requests: only Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`). No analytics, no trackers, no cookies.
+External requests: Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`), and — only when a visitor actually submits the request form — the Google Apps Script relay (`script.google.com` / `script.googleusercontent.com`). No analytics, no trackers, no third-party form service, no cookies.
 
 ---
 
@@ -55,9 +57,9 @@ External requests: only Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.co
 | Process (`#process`) | Four steps with glass time chips + a sticky sunset-gradient card with the 12-point “publish-ready” checklist. |
 | Pricing / free (`#pricing`) | Three plans (Quick typeset, Research paper, Thesis & long-form) — all **Free in training mode** (no charges, no subscriptions, no payment details; honest feedback requested in return) — two frosted glass cards with pointer spotlight, one frosted sunset-gradient featured card. Plan buttons pre-fill the request form and add the chosen plan to the brief. |
 | FAQ (`#faq`) | Twelve native `<details>` accordion items (each its own glass card); the first one, open by default, explains the free training mode. The three newest cover sharing large files/theses, journal revisions & resubmissions, and file ownership after delivery. A copy-email button sits beside the email card. With JavaScript on, open/close animates smoothly via height; with JavaScript off, the browser's native accordion still works. The matching `FAQPage` JSON-LD in `<head>` (`#faqSchema`) lists all twelve Q&As. |
-| Quote / contact (`#quote`) | Frosted glass free-request form over a refracted gradient halo, with three assurance chips (reply in 1 working day · free in training mode · NDA on request). Validates input, builds a free typesetting request brief, opens the visitor's email app (`mailto:`) or copies the brief to the clipboard. Service/plan links pre-fill the form with a short flash highlight. The form **autosaves a draft in this browser** (`localStorage` key `typesettex-brief-v1`) and restores it on the next visit, showing “Draft saved / restored” status; clearing the fields or sending a valid request removes it. Also has copy-email buttons. |
+| Quote / contact (`#quote`) | Frosted glass free-request form over a refracted gradient halo, with three assurance chips (reply in 1 working day · free in training mode · NDA on request). Validates input and sends the brief straight to the studio inbox through the Google Apps Script relay (see §6), with an optional **document attachment picker** (up to 3 files, 10 MB each, 15 MB total; PDF, Word, LaTeX, PPT, XLS, ZIP or images). Files show in a list with sizes; the button switches to a pending state while uploading, then shows a success message and resets the form (or an error message while keeping everything). “Copy brief instead” copies the brief + selected file names; reply-to is set to the visitor's email. A hidden honeypot field filters bots. Service/plan links pre-fill the form with a short flash highlight. The form **autosaves a draft in this browser** (`localStorage` key `typesettex-brief-v1`, text fields + plan only — files are never stored) and restores it on the next visit, showing “Draft saved / restored” status; clearing the fields or a successful send removes it. Also has copy-email buttons. |
 | Footer | Glass footer with brand, section links, service links, format chips, email + copy button, a signed **H.x.H — HAPPYLYZER.x.HACKSUN** signature card, owner credit, dynamic year and back-to-top link. On phones (≤940px) a sticky **Start free** bar appears after the hero and steps aside when the request form is in view or the menu is open. |
-| Extras | **“Aurora Polish” (v3.3+)**: three extra FAQs + `FAQPage` JSON-LD, copy-email buttons in FAQ and footer, form draft autosave/restore + pre-fill flash, assurance chips, mobile sticky CTA, `aria-current` on nav links, and the nav-lock arrival fix. **“Training mode” (v3.3)**: all prices and payment wording removed — every service and plan is shown as **Free in training mode** (no charges, no subscriptions, no payment details; honest feedback requested in return), with CTAs, process, FAQ, request form, meta/OG tags and JSON-LD `priceRange` updated to match. **“Silk” (v3.2) polish**: blur-free frosted glass tuned for 60fps scrolling, static sunset gradients instead of repainting animations, composited-only motion with iOS-like easing, native-app text selection (only the LaTeX source, email addresses and form fields can be selected/copied — everything else is locked like an app), 2 × 2 showcase tabs on phones, tighter small-phone spacing and a smaller back-to-top button. **“Liquid Glass” (v3) theme**: fixed living aurora backdrop, transparent frosted-glass sections/cards/nav/form/footer, sliding nav pill, pointer-parallax hero glows, 3D tilt on the paper stack, spotlights on cards, animated FAQ accordion, floating glass back-to-top button (hides over the footer), owner signature **HAPPYLYZER.x.HACKSUN / H.x.H** in the hero, mobile menu, footer, page metadata and social card, blur-rise scroll reveals, drifting aurora blobs, drawn headline underline, gradient text accents, button shine sweep, hover lifts, custom sunset scrollbar, fits every screen from 320px phones to 4K in portrait & landscape, notch-safe insets, touch-friendly tap targets and a compact / two-column mobile menu on short screens, skip-to-content link, keyboard-accessible tabs (arrow keys, Home/End), toast notifications, `prefers-reduced-motion` support, JSON-LD `ProfessionalService` schema with founder, Open Graph/Twitter meta tags. |
+| Extras | **“Aurora Polish” (v3.3+)**: three extra FAQs + `FAQPage` JSON-LD, copy-email buttons in FAQ and footer, form draft autosave/restore + pre-fill flash, assurance chips, mobile sticky CTA, `aria-current` on nav links, the nav-lock arrival fix, and direct form delivery with file attachments via Google Apps Script. **“Training mode” (v3.3)**: all prices and payment wording removed — every service and plan is shown as **Free in training mode** (no charges, no subscriptions, no payment details; honest feedback requested in return), with CTAs, process, FAQ, request form, meta/OG tags and JSON-LD `priceRange` updated to match. **“Silk” (v3.2) polish**: blur-free frosted glass tuned for 60fps scrolling, static sunset gradients instead of repainting animations, composited-only motion with iOS-like easing, native-app text selection (only the LaTeX source, email addresses and form fields can be selected/copied — everything else is locked like an app), 2 × 2 showcase tabs on phones, tighter small-phone spacing and a smaller back-to-top button. **“Liquid Glass” (v3) theme**: fixed living aurora backdrop, transparent frosted-glass sections/cards/nav/form/footer, sliding nav pill, pointer-parallax hero glows, 3D tilt on the paper stack, spotlights on cards, animated FAQ accordion, floating glass back-to-top button (hides over the footer), owner signature **HAPPYLYZER.x.HACKSUN / H.x.H** in the hero, mobile menu, footer, page metadata and social card, blur-rise scroll reveals, drifting aurora blobs, drawn headline underline, gradient text accents, button shine sweep, hover lifts, custom sunset scrollbar, fits every screen from 320px phones to 4K in portrait & landscape, notch-safe insets, touch-friendly tap targets and a compact / two-column mobile menu on short screens, skip-to-content link, keyboard-accessible tabs (arrow keys, Home/End), toast notifications, `prefers-reduced-motion` support, JSON-LD `ProfessionalService` schema with founder, Open Graph/Twitter meta tags. |
 
 ---
 
@@ -66,15 +68,16 @@ External requests: only Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.co
 Everything below is a **placeholder** written to make the site look complete. Check each one and replace it with your real details before launch.
 
 ### 4.1 Email address
-The studio email is already set to **`hellotypesettex.studio@gmail.com`** everywhere (JSON-LD `email`, mobile menu, FAQ contact card + copy button, quote section, footer + copy button, `mailto:` links and `script.js`).
+The studio email is already set to **`hellotypesettex.studio@gmail.com`** everywhere (JSON-LD `email`, mobile menu, FAQ contact card + copy button, quote section, footer + copy button, `mailto:` links, `script.js` and `apps-script/Code.gs`).
 
 To change it later:
-1. Open `script.js` and change line ~12 (and the fallbacks in `index.html` so the no-JS address matches):
+1. Open `script.js` and change the constant near the top (and the fallbacks in `index.html` so the no-JS address matches):
    ```js
    const STUDIO_EMAIL = 'hellotypesettex.studio@gmail.com';
    ```
-   All email links, visible addresses, the copy-email buttons and the form submission update automatically from this constant (when JS is enabled).
+   All email links, visible addresses, the copy-email buttons and the form fallback copy update automatically from this constant (when JS is enabled).
 2. Update the hard-coded fallbacks too (for no-JS visitors, search engines and link previews): replace every `hellotypesettex.studio@gmail.com` in `index.html` (search for it — it appears in the mobile menu, FAQ contact card, quote section, footer, `mailto:` links and the JSON-LD `"email"` field).
+3. Change `OWNER_EMAIL` at the top of `apps-script/Code.gs` to the new inbox, then redeploy a new version of the Apps Script Web App (§6) — the relay sends every form submission to `OWNER_EMAIL`.
 
 ### 4.2 Training mode — everything is free (current state)
 The studio is in **training mode** right now, so the site charges nothing: every service and all three plans are shown as **Free** — no charges, no subscriptions, no payment details — in exchange for honest feedback on the formatted document. This is applied consistently across the site:
@@ -194,7 +197,7 @@ Edit/add/remove `<details class="faq-item">` blocks in `#faq`. No JavaScript cha
 Kickers are numbered in page order: Services 01, Work 02, Process 03, Training mode/Free 04, FAQ 05, Start a project/Quote 06. Mobile menu links are numbered 01–06 (Services, Work, Process, Free, FAQ, Start free). If you add or remove a section, update the `<span>` numbers in the kickers and the mobile menu as well as the nav links and `navSections` array in `script.js`.
 
 ### Form draft autosave
-The request form saves its fields (plus the selected plan) to `localStorage` under the key `typesettex-brief-v1` a moment after the visitor types, and restores them on the next visit. It is stored only on the visitor's device and is cleared when they clear the form or send a valid request. To change the key or disable the feature, edit `DRAFT_KEY` and the draft helpers in `script.js` (§ “Free request form: prefill, draft autosave & restore”). To reset a saved draft in a browser during testing, run `localStorage.removeItem('typesettex-brief-v1')` in the console.
+The request form saves its text fields (plus the selected plan) to `localStorage` under the key `typesettex-brief-v1` a moment after the visitor types, and restores them on the next visit. Attached files are **never** saved in the draft — the visitor re-attaches them if they reload. The draft is stored only on the visitor's device and is cleared when they clear the form or when the relay confirms a successful send. To change the key or disable the feature, edit `DRAFT_KEY` and the draft helpers in `script.js` (§ “Free request form: prefill, draft autosave & restore”). To reset a saved draft in a browser during testing, run `localStorage.removeItem('typesettex-brief-v1')` in the console.
 
 ### Owner name & signature (HAPPYLYZER.x.HACKSUN / H.x.H)
 The site is signed by **HAPPYLYZER.x.HACKSUN**, short **H.x.H**. To change or localise it, search for `HAPPYLYZER` / `H.x.H` in:
@@ -207,20 +210,54 @@ There is currently **no phone number or WhatsApp button** (I didn't want to inve
 
 ---
 
-## 6. Making the request form send real emails
+## 6. Request form backend (Google Apps Script → Gmail)
 
-Right now the form is **100% static and privacy-friendly**:
+The request form delivers briefs **and attached files** straight to `hellotypesettex.studio@gmail.com` through a small Google Apps Script Web App (`apps-script/Code.gs`). No third-party form service is involved: the script runs in the studio's own Google account and sends the email with `GmailApp.sendEmail()`, with the visitor's address as **Reply-To** and every uploaded file attached to the message.
 
-- **Send free request** validates the fields, builds a formatted brief and opens the visitor's default email app with the recipient, subject and body pre-filled. The visitor must press Send in their own mail app. If they don't have one configured, nothing is sent — that's why the **Copy brief instead** button exists (it copies “To / Subject / body” to the clipboard and tells them to paste it into an email).
-- No data is transmitted to any server by this website. While the visitor types, the form keeps a draft in their own browser's `localStorage` (`typesettex-brief-v1`) so a refresh or accidental close doesn't lose the brief; it is cleared after a valid submit and never leaves the device. If you switch to a form backend below, keep or remove the `clearDraft()` call in the submit handler to match your preference.
+The form picks its mode automatically from `FORM_ENDPOINT` in `script.js`:
 
-If you want submissions to arrive without the visitor opening their email app, connect a form service. The easiest options (all have free tiers):
+- **Connected** (`FORM_ENDPOINT` = the deployed `/exec` URL): the file picker is visible, and **Send free request** uploads the brief + attachments to the relay and emails the studio directly.
+- **Fallback** (`FORM_ENDPOINT` still holds the `REPLACE_WITH_DEPLOYMENT_ID` placeholder): the file picker stays hidden, **Send free request** opens the visitor's email app with the brief pre-filled (`mailto:`), and the note under the button says “This opens your email app…”. That keeps the site usable exactly like before the relay existed, until the Apps Script deployment is wired in step 5 below.
 
-1. **Formspree / Getform / Basin / Web3Forms** — create a form endpoint, then in `script.js` replace the `window.location.href = mailtoLink;` line inside the `form.addEventListener('submit', …)` handler with a `fetch('https://…', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })` call, and show the success state on OK. Remember to add `name="..."` attributes to the fields.
-2. **Netlify Forms** (if hosting on Netlify) — add `name="quote" method="POST" data-netlify="true"` to `<form id="quoteForm">`, include a hidden `<input type="hidden" name="form-name" value="quote">`, and remove the `e.preventDefault()` submit handler so the browser posts normally.
-3. **Your own endpoint** — any serverless function or PHP script that accepts a POST and emails you.
+### How it works (connected mode)
 
-Whichever you choose, add a spam honeypot field and test it before launch. Keep the **Copy brief** button as a fallback.
+1. The visitor fills the form and optionally picks up to **3 files** (10 MB each, **15 MB total**; `.pdf .doc .docx .odt .rtf .txt .tex .bib .cls .sty .zip .ppt .pptx .xls .xlsx .png .jpg .jpeg`). Files are validated in the browser (`script.js`) and again on the server (`Code.gs`).
+2. On **Send free request** the script reads each file as base64 and POSTs a JSON payload (`token`, `website` honeypot, all text fields, `plan`, `files[]`) to `FORM_ENDPOINT` as `text/plain;charset=utf-8` — that avoids a CORS preflight, which Apps Script Web Apps can't answer.
+3. `doPost(e)` checks the shared `FORM_TOKEN`, silently accepts anything that filled the hidden `website` honeypot, clamps field lengths, validates the email + fields + files, rebuilds the attachments in memory and calls `GmailApp.sendEmail(OWNER_EMAIL, subject, body, { replyTo, name, attachments })`.
+4. The JSON response (`{ ok: true }` or `{ ok: false, error: "…" }`) drives the form status:
+   - **Success** → green confirmation, form reset, saved draft cleared, toast shown; files are dropped from the picker.
+   - **Failure** (network, timeout after 2 min, or a server validation message) → red error, button re-enabled, **everything is kept** — text, plan and selected files — and the saved draft stays so the visitor can retry or use **Copy brief instead**.
+5. **Copy brief instead** still works with no backend: it copies “To / Subject / body” (including the selected file names + sizes) to the clipboard so the visitor can paste it into their own email and attach the files manually.
+
+Privacy: while the visitor types, the text fields + plan are autosaved in their own browser (`localStorage` key `typesettex-brief-v1`). **Files are never stored in the draft.** Nothing leaves the browser until the visitor presses Send; then the brief + files go only to the studio's Apps Script deployment, which emails them to the studio Gmail inbox. The script does not store anything beyond the email in the studio Gmail account; Apps Script's execution log keeps only the error message on failure, never the brief or files.
+
+### One-time setup (about 5 minutes)
+
+1. Sign in to the **studio Google account** (`hellotypesettex.studio@gmail.com`) and open <https://script.google.com/> → **New project**.
+2. Delete the default `function myFunction() {}` and paste the whole contents of **`apps-script/Code.gs`** into `Code.gs` → **Save** (💾).
+3. **Deploy → New deployment → ⚙ → Web app**:
+   - **Description:** `TypeSetTeX form relay`
+   - **Execute as:** `Me` (`hellotypesettex.studio@gmail.com`)
+   - **Who has access:** `Anyone` (required so visitors who aren't signed in can submit)
+   - **Deploy** → **Authorize access** → choose the studio account → **Advanced → Go to TypeSetTeX form relay (unsafe) → Allow**. (The “unsafe” warning is just Google's standard notice for personal scripts; the script only calls `GmailApp.sendEmail()`.)
+4. Copy the **Web app URL** — it ends in `/exec` — and open it in a browser tab. You should see `{"ok":true,"service":"TypeSetTeX brief relay","ready":true}` (that's `doGet()`, the health check).
+5. Paste that URL into `FORM_ENDPOINT` near the top of **`script.js`** (replacing the `REPLACE_WITH_DEPLOYMENT_ID` placeholder) and `git push`. The site is live with automatic delivery once GitHub Pages rebuilds.
+
+`FORM_TOKEN` is shared by `script.js` and `apps-script/Code.gs` (`aea69fbeeabf4fce9646d1bc5f6bc25b4b83`). It is not a real secret — it ships in public JS — it just filters casual spam together with the honeypot. To rotate it, change it in **both** files and redeploy a new Apps Script version.
+
+### Updating the relay later
+
+Apps Script serves the **last deployed version**, not the saved editor copy. After editing `Code.gs`: **Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy**. The `/exec` URL stays the same.
+
+### Limits & troubleshooting
+
+- **Files:** max 3 per submission, 10 MB each, 15 MB total. Gmail's own limit is 25 MB per message; base64 adds ~33% in transit, which is why the limits are set below it. Larger theses should use a Drive/Dropbox/Overleaf link in the **Draft link** field.
+- **Gmail quota:** consumer Gmail accounts can send ~100 emails/day via Apps Script (Google Workspace ~1,500). More than enough for a studio inbox; failed sends return a friendly error and are logged in the Apps Script **Executions** panel.
+- **`{"ok":false,"error":"This form is not connected correctly…"}`** → `FORM_TOKEN` in `script.js` and `Code.gs` don't match (or the old version is still deployed).
+- **HTML sign-in page instead of JSON** → the deployment's access is not **Anyone**; redeploy/edit the deployment.
+- **Emails not arriving** → check **Executions** in the Apps Script editor for errors and the Gmail **Spam** folder once.
+- **First submission after inactivity** can take a few extra seconds while Google cold-starts the script; the pending state says “Sending brief…”.
+- **No JavaScript / backend unreachable:** the form falls back to the **Copy brief instead** button, whose text includes the exact studio address.
 
 ---
 
@@ -257,7 +294,7 @@ After publishing: open the live URL on a real phone, click every link, submit th
 - **Fonts:** the Google Fonts URL loads Instrument Serif (display), Manrope (UI), JetBrains Mono (code/labels), STIX Two Text (paper previews), Caveat (handwritten note in the hero) and Mrs Saint Delafield (H.x.H signature).
 - **Scrollbar:** in Chromium, Edge and Safari the page scrollbar is a rounded coral → rose → violet pill on a clear 12px track (`::-webkit-scrollbar` rules in the Finish & Fit layer); Firefox falls back to `scrollbar-width: thin; scrollbar-color`. On iOS/Android the native overlay scrollbar is used (nothing to style there) and the dark code window gets its own subtle light thumb.
 - **Text selection:** global `user-select: none` lives in the Silk (v3.2) layer, with `user-select: text` re-enabled only for `.code-window__pre`, `.js-email-text`, and form controls. Native inputs still select/edit normally; the JS clipboard fallback uses a temporary off-screen `<textarea>`, so it is unaffected.
-- **Testing done:** Chrome headless at 320–2560 px widths plus landscape phones and touch emulation (no horizontal overflow, no clipped text, no console errors, mobile menu fits without scrolling at every phone size), tab switching/keyboard navigation across all four showcase tabs, copy-code, service & plan pre-fill, form validation, copy-brief, mobile menu (open / Escape / link click), FAQ animated open/close, nav sliding pill, pointer tilt/spotlight, back-to-top, anchor offsets, scroll reveals, `file://` mode, no-JS mode and reduced-motion mode — all re-checked after the v3.2 Silk pass (email set to `hellotypesettex.studio@gmail.com`). The Silk checks additionally confirm: zero `backdrop-filter` / blend-mode surfaces, no looping `background-position` animations, computed `user-select: none` on headings/paragraphs/buttons and `text` on code, email text and inputs, triple-click copy of every email address, drag/double-click selection in the code window, and the 2 × 2 phone tab layout at 320px. The v3.3 training-mode content update (all plans free, new “Is everything really free?” FAQ, updated CTAs/hero/process/quote/request form/JSON-LD) was re-tested across desktop and phone widths with zero overflow and zero console errors. The original v3.3 structure is unchanged (hero → services → work → process → free → FAQ → quote). The v3.3+ Aurora Polish pass was checked with a Playwright suite (desktop 1440, phone 390, reduced motion): section order and kicker numbering, five-link header + six-link mobile menu fit at 22 widths from 320–1920px with no overflow/overlap, `aria-current` following the active section, all 12 FAQ items + matching `FAQPage` JSON-LD, accordion on the new items, FAQ/footer copy-email clipboard + label reset + toast, exact email consistency, service/plan pre-fill flash, draft autosave → reload restore → copy-brief → clear → submit clears, corrupt-draft tolerance, mobile CTA show/hide/menu-hide/scroll-to-quote + to-top offset, and reduced-motion behaviour with zero console/page errors. The 48-check nav regression suite passes on the updated page.
+- **Testing done:** Chrome headless at 320–2560 px widths plus landscape phones and touch emulation (no horizontal overflow, no clipped text, no console errors, mobile menu fits without scrolling at every phone size), tab switching/keyboard navigation across all four showcase tabs, copy-code, service & plan pre-fill, form validation, copy-brief, mobile menu (open / Escape / link click), FAQ animated open/close, nav sliding pill, pointer tilt/spotlight, back-to-top, anchor offsets, scroll reveals, `file://` mode, no-JS mode and reduced-motion mode — all re-checked after the v3.2 Silk pass (email set to `hellotypesettex.studio@gmail.com`). The Silk checks additionally confirm: zero `backdrop-filter` / blend-mode surfaces, no looping `background-position` animations, computed `user-select: none` on headings/paragraphs/buttons and `text` on code, email text and inputs, triple-click copy of every email address, drag/double-click selection in the code window, and the 2 × 2 phone tab layout at 320px. The v3.3 training-mode content update (all plans free, new “Is everything really free?” FAQ, updated CTAs/hero/process/quote/request form/JSON-LD) was re-tested across desktop and phone widths with zero overflow and zero console errors. The original v3.3 structure is unchanged (hero → services → work → process → free → FAQ → quote). The v3.3+ Aurora Polish pass was checked with a Playwright suite (desktop 1440, phone 390, reduced motion): section order and kicker numbering, five-link header + six-link mobile menu fit at 22 widths from 320–1920px with no overflow/overlap, `aria-current` following the active section, all 12 FAQ items + matching `FAQPage` JSON-LD, accordion on the new items, FAQ/footer copy-email clipboard + label reset + toast, exact email consistency, service/plan pre-fill flash, draft autosave → reload restore → copy-brief → clear → submit clears, corrupt-draft tolerance, mobile CTA show/hide/menu-hide/scroll-to-quote + to-top offset, and reduced-motion behaviour with zero console/page errors. The 48-check nav regression suite passes on the updated page. The direct-delivery update (file attachments + Apps Script relay) was tested with a dedicated submit suite (desktop 1440 + phone 390, mocked relay): file-type/count/per-file/combined-size/empty-file rejection, 3-file listing, copy-brief with file names, draft stores text + plan only, network/non-JSON/server-error handling with draft + files preserved and button reset, pending/disabled/aria-busy state, double-click guard, payload token + base64 round-trip, success reset + toast, honeypot, mobile fit with no overflow and no console errors; plus a Node VM harness for `Code.gs` (health check, valid submission → email with replyTo + attachments, token/honeypot/validation/size/CRLF/templating checks).
 
 ---
 
@@ -270,4 +307,4 @@ After publishing: open the live URL on a real phone, click every link, submit th
 - [ ] Confirm the owner name & signature (`HAPPYLYZER.x.HACKSUN` / `H.x.H`) in `index.html`, JSON-LD and `assets/og-card.png`.
 - [x] Deploy on GitHub Pages at `https://typesettex-studio.github.io/` with absolute canonical / Open Graph / Twitter image URLs and JSON-LD `url`.
 - [ ] (Optional) Connect a custom domain or add `sameAs` social profile links to the JSON-LD.
-- [ ] Test the request form on the live site (and connect a form backend if you don't want to rely on `mailto:`).
+- [ ] Deploy `apps-script/Code.gs` as a Web App from the studio Google account (§6), paste the `/exec` URL into `FORM_ENDPOINT` in `script.js`, and test a real submission with a small file on the live site.

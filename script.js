@@ -1,8 +1,9 @@
 /* ==========================================================================
    TypeSetTeX Studio — interactions
    --------------------------------------------------------------------------
-   1. Change STUDIO_EMAIL below to your real email address. Every email link,
-      visible address and form submission updates automatically.
+   1. STUDIO_EMAIL below controls every email link and visible address.
+      FORM_ENDPOINT + FORM_TOKEN connect the request form to the Google Apps
+      Script relay in apps-script/Code.gs (setup steps: README section 6).
    2. Plans, copy and example documents live in index.html.
    ========================================================================== */
 
@@ -10,6 +11,19 @@
   'use strict';
 
   const STUDIO_EMAIL = 'hellotypesettex.studio@gmail.com';
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOYMENT_ID/exec';
+  const FORM_TOKEN = 'aea69fbeeabf4fce9646d1bc5f6bc25b4b83';
+  const FORM_LIMITS = {
+    files: 3,
+    fileBytes: 10 * 1024 * 1024,
+    totalBytes: 15 * 1024 * 1024
+  };
+  const FORM_ALLOWED_EXTENSIONS = [
+    'pdf', 'doc', 'docx', 'odt', 'rtf', 'txt',
+    'tex', 'bib', 'cls', 'sty',
+    'zip', 'ppt', 'pptx', 'xls', 'xlsx',
+    'png', 'jpg', 'jpeg'
+  ];
 
   /* ---------- Small helpers ---------- */
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -858,6 +872,149 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
 
     const formStatus = $('#formStatus');
     const copyBriefButton = $('#copyBrief');
+    const submitButton = $('#submitBtn');
+    const submitLabel = submitButton ? submitButton.querySelector('.btn__label') : null;
+    const fileInput = $('#files');
+    const fileList = $('#fileList');
+    const fileField = $('#fileField');
+    const formNoteText = $('#formNoteText');
+    const honeypot = $('#website');
+    // When FORM_ENDPOINT still holds the placeholder, the form stays usable
+    // through the visitor's email app (mailto) and the file picker stays hidden.
+    const endpointConfigured = Boolean(FORM_ENDPOINT) && FORM_ENDPOINT.indexOf('REPLACE_WITH') === -1;
+
+    if (fileField) fileField.hidden = !endpointConfigured;
+    if (formNoteText && !endpointConfigured) {
+      formNoteText.textContent = 'This opens your email app with the brief pre-filled. Your draft stays private — NDA available on request. We never ask for payment details during training mode.';
+    }
+
+    let sending = false;
+
+    function setFormStatus(message, state) {
+      if (!formStatus) return;
+      formStatus.classList.remove('is-success', 'is-error', 'is-pending');
+      if (state === 'success') formStatus.classList.add('is-success');
+      else if (state === 'error') formStatus.classList.add('is-error');
+      else if (state === 'pending') formStatus.classList.add('is-pending');
+      formStatus.textContent = message || '';
+    }
+
+    function setSendingState(isSending) {
+      sending = isSending;
+      if (!submitButton) return;
+      submitButton.disabled = isSending;
+      if (isSending) submitButton.setAttribute('aria-busy', 'true');
+      else submitButton.removeAttribute('aria-busy');
+
+      if (submitLabel) {
+        submitLabel.textContent = isSending
+          ? (getSelectedFiles().length ? 'Sending brief & files…' : 'Sending brief…')
+          : 'Send free request';
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      if (bytes >= 1024) return `${Math.round(bytes / 1024)} KB`;
+      return `${bytes} B`;
+    }
+
+    function extensionOf(fileName) {
+      const match = /\.([A-Za-z0-9]+)$/.exec(fileName || '');
+      return match ? match[1].toLowerCase() : '';
+    }
+
+    function getSelectedFiles() {
+      if (!fileInput || !fileInput.files) return [];
+      return Array.from(fileInput.files);
+    }
+
+    function getServiceLabel() {
+      if (!serviceSelect || serviceSelect.selectedIndex < 0) return '';
+      return serviceSelect.options[serviceSelect.selectedIndex].text;
+    }
+
+    function validateFiles(files) {
+      if (files.length > FORM_LIMITS.files) {
+        return `Please attach up to ${FORM_LIMITS.files} files.`;
+      }
+
+      let totalBytes = 0;
+      for (const file of files) {
+        if (!FORM_ALLOWED_EXTENSIONS.includes(extensionOf(file.name))) {
+          return `"${file.name}" is not a supported file type. Attach PDF, Word, LaTeX, PPT, XLS, ZIP or image files.`;
+        }
+        if (file.size === 0) {
+          return `"${file.name}" is empty. Please choose another file.`;
+        }
+        if (file.size > FORM_LIMITS.fileBytes) {
+          return `"${file.name}" is ${formatBytes(file.size)} — the limit is 10 MB per file.`;
+        }
+        totalBytes += file.size;
+      }
+
+      if (totalBytes > FORM_LIMITS.totalBytes) {
+        return `The attachments total ${formatBytes(totalBytes)} — the limit is 15 MB in total. Please attach fewer or smaller files.`;
+      }
+      return '';
+    }
+
+    function renderFileList() {
+      if (!fileList) return;
+      const files = getSelectedFiles();
+      fileList.textContent = '';
+      files.forEach((file) => {
+        const item = document.createElement('li');
+        const name = document.createElement('span');
+        name.className = 'quote-form__file-name';
+        name.textContent = file.name;
+        const size = document.createElement('span');
+        size.className = 'quote-form__file-size';
+        size.textContent = formatBytes(file.size);
+        item.append(name, size);
+        fileList.append(item);
+      });
+      fileList.hidden = files.length === 0;
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = typeof reader.result === 'string' ? reader.result : '';
+          const comma = result.indexOf(',');
+          if (comma === -1) {
+            reject(new Error(`The file "${file.name}" could not be read.`));
+            return;
+          }
+          resolve({
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            data: result.slice(comma + 1)
+          });
+        };
+        reader.onerror = () => reject(new Error(`The file "${file.name}" could not be read.`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resetAfterSuccess(visitorEmail) {
+      form.reset();
+      if (fileInput) fileInput.value = '';
+      renderFileList();
+      selectedPlan = '';
+      if (planChip) {
+        planChip.textContent = '';
+        planChip.hidden = true;
+      }
+      clearDraft();
+      setDraftStatus('');
+      setFormStatus(
+        `Brief sent — it's in the studio inbox. We'll reply to ${visitorEmail} within one working day.`,
+        'success'
+      );
+    }
 
     function formatDeadline(value) {
       if (!value) return 'Not specified';
@@ -871,17 +1028,21 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
     }
 
     function buildBrief() {
+      const files = getSelectedFiles();
       const data = {
-        name: $('#name').value.trim(),
-        email: $('#email').value.trim(),
-        service: serviceSelect ? serviceSelect.options[serviceSelect.selectedIndex].text : '',
+        name: draftFields.name.value.trim(),
+        email: draftFields.email.value.trim(),
+        service: getServiceLabel(),
         deadline: deadlineInput ? deadlineInput.value : '',
-        template: $('#template').value.trim(),
-        link: $('#link').value.trim(),
-        details: $('#details').value.trim()
+        template: draftFields.template.value.trim(),
+        link: draftFields.link.value.trim(),
+        details: draftFields.details.value.trim()
       };
 
       const subject = `Free typesetting request — ${data.service || 'LaTeX project'}${data.name ? ` — ${data.name}` : ''}`;
+      const fileLine = files.length
+        ? `Files to attach: ${files.map((file) => `${file.name} (${formatBytes(file.size)})`).join(', ')}`
+        : null;
       const lines = [
         'Hi TypeSetTeX Studio,',
         '',
@@ -894,6 +1055,7 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
         `Deadline: ${formatDeadline(data.deadline)}`,
         `Target journal / template: ${data.template || 'Not specified'}`,
         `Draft link: ${data.link || 'Not provided yet'}`,
+        fileLine,
         '',
         'Project details:',
         data.details,
@@ -904,39 +1066,136 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
       return { subject, body: lines.join('\n') };
     }
 
-    form.addEventListener('submit', (event) => {
+    if (fileInput) {
+      fileInput.addEventListener('change', () => {
+        if (!endpointConfigured || sending) return;
+        const files = getSelectedFiles();
+        const fileError = validateFiles(files);
+        if (fileError) {
+          fileInput.value = '';
+          renderFileList();
+          setFormStatus(fileError, 'error');
+          return;
+        }
+        renderFileList();
+        if (formStatus && (formStatus.classList.contains('is-error') || formStatus.classList.contains('is-success'))) {
+          setFormStatus('', '');
+        }
+      });
+    }
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (sending) return;
 
       if (!form.checkValidity()) {
         form.reportValidity();
-        if (formStatus) {
-          formStatus.classList.remove('is-success');
-          formStatus.textContent = 'Please complete the highlighted fields so we can prepare your free request.';
-        }
+        setFormStatus('Please complete the highlighted fields so we can prepare your free request.', 'error');
         return;
       }
 
-      const { subject, body } = buildBrief();
-      const mailtoLink = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      if (formStatus) {
-        formStatus.classList.remove('is-success');
-        formStatus.textContent = `Opening your email app… If nothing happens, use “Copy brief instead” or email ${STUDIO_EMAIL}.`;
+      const files = getSelectedFiles();
+      const fileError = validateFiles(files);
+      if (fileError) {
+        setFormStatus(fileError, 'error');
+        if (fileInput) fileInput.focus();
+        return;
       }
 
-      clearDraft();
-      setDraftStatus('');
-      window.location.href = mailtoLink;
+      const visitorEmail = draftFields.email.value.trim();
+
+      // Honeypot: bots that fill the hidden field get a quiet success, no email.
+      if (honeypot && honeypot.value.trim()) {
+        resetAfterSuccess(visitorEmail);
+        return;
+      }
+
+      if (!endpointConfigured) {
+        // Relay not connected yet: keep the site usable by opening the visitor's
+        // email app with the brief pre-filled (attachments can't ride along).
+        const { subject, body } = buildBrief();
+        const mailtoLink = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        clearDraft();
+        setDraftStatus('');
+        setFormStatus(
+          `Opening your email app… If nothing happens, use “Copy brief instead” or email ${STUDIO_EMAIL}.`,
+          'pending'
+        );
+        window.location.href = mailtoLink;
+        return;
+      }
+
+      setSendingState(true);
+      setFormStatus(
+        files.length
+          ? 'Uploading your brief and files to the studio inbox…'
+          : 'Sending your brief to the studio inbox…',
+        'pending'
+      );
+
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timeoutId = controller ? window.setTimeout(() => controller.abort(), 120000) : 0;
+
+      try {
+        const encodedFiles = await Promise.all(files.map(readFileAsBase64));
+        const payload = {
+          token: FORM_TOKEN,
+          website: honeypot ? honeypot.value : '',
+          name: draftFields.name.value.trim(),
+          email: visitorEmail,
+          service: getServiceLabel(),
+          plan: selectedPlan,
+          deadline: deadlineInput ? deadlineInput.value : '',
+          template: draftFields.template.value.trim(),
+          link: draftFields.link.value.trim(),
+          details: draftFields.details.value.trim(),
+          files: encodedFiles
+        };
+
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow',
+          signal: controller ? controller.signal : undefined
+        });
+
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (error) {
+          result = null;
+        }
+
+        if (!response.ok || !result || result.ok !== true) {
+          throw new Error(
+            result && typeof result.error === 'string' && result.error
+              ? result.error
+              : "The studio inbox didn't confirm your brief. Please try again."
+          );
+        }
+
+        resetAfterSuccess(visitorEmail);
+        showToast('Brief sent to TypeSetTeX Studio');
+      } catch (error) {
+        let message = error && error.message ? error.message : '';
+        if (error && error.name === 'AbortError') {
+          message = 'The upload took too long and was stopped. Please try again with a smaller file or a better connection.';
+        } else if (!message || /Failed to fetch|NetworkError|Load failed/i.test(message)) {
+          message = "Couldn't reach the studio inbox. Check your internet connection and try again.";
+        }
+        setFormStatus(`${message} Your draft is still here — try again, or use “Copy brief instead”.`, 'error');
+      } finally {
+        if (timeoutId) window.clearTimeout(timeoutId);
+        setSendingState(false);
+      }
     });
 
     if (copyBriefButton) {
       copyBriefButton.addEventListener('click', async () => {
         if (!form.checkValidity()) {
           form.reportValidity();
-          if (formStatus) {
-            formStatus.classList.remove('is-success');
-            formStatus.textContent = 'Fill in the required fields first, then copy the brief.';
-          }
+          setFormStatus('Fill in the required fields first, then copy the brief.', 'error');
           return;
         }
 
@@ -944,17 +1203,12 @@ A.\ Sharma, R.\ Iyer, and M.\ Chen, Adaptive Graph Learning,
         const fullBrief = `To: ${STUDIO_EMAIL}\nSubject: ${subject}\n\n${body}`;
         const copied = await copyText(fullBrief);
 
-        if (formStatus) {
-          if (copied) {
-            formStatus.classList.add('is-success');
-            formStatus.textContent = `Brief copied! Paste it into an email to ${STUDIO_EMAIL} and attach your files.`;
-          } else {
-            formStatus.classList.remove('is-success');
-            formStatus.textContent = `Couldn't copy automatically — please email ${STUDIO_EMAIL} directly.`;
-          }
+        if (copied) {
+          setFormStatus(`Brief copied! Paste it into an email to ${STUDIO_EMAIL} and attach your files.`, 'success');
+          showToast('Project brief copied to clipboard');
+        } else {
+          setFormStatus(`Couldn't copy automatically — please email ${STUDIO_EMAIL} directly.`, 'error');
         }
-
-        if (copied) showToast('Project brief copied to clipboard');
       });
     }
   }
