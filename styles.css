@@ -1274,8 +1274,9 @@ ol {
   font-size: 0.9em;
 }
 
-.j-col h5 {
+.j-col .j-subhead {
   margin: 7px 0 2px;
+  text-align: left;
   font-family: var(--font-paper);
   font-size: 0.9em;
   font-weight: 700;
@@ -2012,8 +2013,9 @@ ol {
   color: var(--accent-deep);
 }
 
-.t-chapter h5 {
+.t-chapter .t-subhead {
   margin: 2px 0 6px;
+  text-align: left;
   font-family: var(--font-paper);
   font-size: 1.95em;
   font-weight: 700;
@@ -2132,8 +2134,10 @@ ol {
   color: var(--accent-deep);
 }
 
-.b-chapter h4 {
+.b-chapter .b-title {
   margin: 0 0 9px;
+  text-align: center;
+  text-indent: 0;
   font-family: var(--font-paper);
   font-size: 2.5em;
   font-weight: 600;
@@ -2211,7 +2215,7 @@ ol {
   text-align: center;
 }
 
-.cv-head h4 {
+.cv-head .cv-name {
   margin: 0 0 2px;
   font-family: var(--font-paper);
   font-size: 2.75em;
@@ -2241,7 +2245,7 @@ ol {
   margin-top: 9px;
 }
 
-.cv-sec h5 {
+.cv-sec .cv-subhead {
   margin: 0 0 5px;
   padding-bottom: 2px;
   border-bottom: 0.6px solid rgba(27, 23, 34, 0.28);
@@ -3487,7 +3491,7 @@ ol {
   color: #ffa086;
 }
 
-.footer__col h4 {
+.footer__col .footer__col-title {
   margin: 4px 0 16px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -4269,7 +4273,7 @@ ol {
     font-size: 7.9px;
   }
 
-  .cv-head h4 {
+  .cv-head .cv-name {
     font-size: 2.55em;
   }
 
@@ -5661,7 +5665,7 @@ body {
   color: #a82a12;
 }
 
-.footer__col h4 {
+.footer__col .footer__col-title {
   color: #8a7f9c;
 }
 

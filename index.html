@@ -19,11 +19,19 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="TypeSetTeX Studio — From rough draft to publish-ready. LaTeX typesetting and academic formatting.">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TypeSetTeX Studio — From rough draft to publish-ready">
   <meta name="twitter:description" content="LaTeX typesetting &amp; academic formatting for research papers, theses, books, reports and CVs. Free during training mode.">
   <meta name="twitter:image" content="https://typesettex-studio.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="TypeSetTeX Studio — From rough draft to publish-ready. LaTeX typesetting and academic formatting.">
+  <meta name="application-name" content="TypeSetTeX Studio">
+  <meta name="apple-mobile-web-app-title" content="TypeSetTeX">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -272,7 +280,7 @@
         </div>
 
         <div class="hero__visual reveal" style="--delay: 220ms">
-          <div class="stage" aria-label="Sample of a typeset research paper">
+          <div class="stage" role="group" aria-label="Sample of a typeset research paper">
             <div class="stage__orbit" aria-hidden="true"></div>
             <div class="stage__spark stage__spark--one" aria-hidden="true">✦</div>
             <div class="stage__spark stage__spark--two" aria-hidden="true">✦</div>
@@ -294,15 +302,15 @@
                     <span>Journal of Computational Science</span>
                     <span>Vol. 14 · 2026 · pp. 041–052</span>
                   </div>
-                  <h4 class="j-title">Adaptive Graph Learning for Low-Resource Scientific Retrieval</h4>
+                  <p class="j-title">Adaptive Graph Learning for Low-Resource Scientific Retrieval</p>
                   <p class="j-authors">Aarav Sharma, Riya Iyer, and Meilin Chen</p>
                   <div class="j-cols">
                     <div class="j-col">
                       <p class="j-abs"><b>Abstract—</b>Scientific search engines rely on dense retrieval models that struggle when labelled data is scarce. We introduce a lightweight, graph-aware framework that couples citation structure with query-aware attention. Across three benchmarks, it improves retrieval accuracy while using 38% fewer parameters.</p>
                       <p class="j-kw"><b>Index Terms—</b>Graph learning, information retrieval, low-resource learning.</p>
-                      <h5>I. Introduction</h5>
+                      <p class="j-subhead">I. Introduction</p>
                       <p>Scientific literature is growing faster than any researcher can read. Dense retrievers ease the burden, yet they demand large labelled datasets that rarely exist in specialised fields. We argue that citation graphs already contain the missing signal.</p>
-                      <h5>II. Method</h5>
+                      <p class="j-subhead">II. Method</p>
                       <p>We encode each paper as a node and propagate contextual information across citation edges. A query-aware gate balances lexical and semantic evidence before scoring.</p>
                       <div class="j-eq">
                         <span class="j-eq__body">ℒ = − <span class="j-sum">∑</span> log p<sub>θ</sub>(y<sub>i</sub> | x<sub>i</sub>) + λ‖θ‖<sup>2</sup><sub>2</sub></span>
@@ -336,9 +344,9 @@
                         </svg>
                       </div>
                       <p class="j-cap">Fig. 1. Retrieval accuracy across three scientific benchmarks.</p>
-                      <h5>III. Results</h5>
+                      <p class="j-subhead">III. Results</p>
                       <p>On SciDocs, SciRepEval and a private lab corpus, our method improves nDCG@10 by 4.1 points over strong baselines while converging in fewer epochs.</p>
-                      <h5>References</h5>
+                      <p class="j-subhead">References</p>
                       <p class="j-ref">[1] T. Chen, L. Wu, and K. Park, “Graph-aware dense retrieval,” in <i>Proc. ACL</i>, 2024.</p>
                       <p class="j-ref">[2] M. Rossi et al., “Low-resource scientific search,” <i>J. Informetrics</i>, 2025.</p>
                     </div>
@@ -599,15 +607,15 @@
                     <span>IEEE Transactions on Data Science</span>
                     <span>Vol. 12 · No. 4 · 2026</span>
                   </div>
-                  <h4 class="j-title">Adaptive Graph Learning for Low-Resource Scientific Retrieval</h4>
+                  <p class="j-title">Adaptive Graph Learning for Low-Resource Scientific Retrieval</p>
                   <p class="j-authors">Aarav Sharma, Riya Iyer, and Meilin Chen</p>
                   <div class="j-cols">
                     <div class="j-col">
                       <p class="j-abs"><b>Abstract—</b>Scientific search engines rely on dense retrieval models that struggle when labelled data is scarce. We introduce a lightweight, graph-aware framework that couples citation structure with query-aware attention. Across three benchmarks, it improves retrieval accuracy while using 38% fewer parameters.</p>
                       <p class="j-kw"><b>Index Terms—</b>Graph learning, information retrieval, low-resource learning.</p>
-                      <h5>I. Introduction</h5>
+                      <p class="j-subhead">I. Introduction</p>
                       <p>Scientific literature is growing faster than any researcher can read. Dense retrievers ease the burden, yet they demand large labelled datasets that rarely exist in specialised fields.</p>
-                      <h5>II. Method</h5>
+                      <p class="j-subhead">II. Method</p>
                       <p>We encode each paper as a node and propagate contextual information across citation edges. A query-aware gate balances lexical and semantic evidence before scoring.</p>
                       <div class="j-eq">
                         <span class="j-eq__body">ℒ = − <span class="j-sum">∑</span> log p<sub>θ</sub>(y<sub>i</sub> | x<sub>i</sub>) + λ‖θ‖<sup>2</sup><sub>2</sub></span>
@@ -641,9 +649,9 @@
                         </svg>
                       </div>
                       <p class="j-cap">Fig. 1. Retrieval accuracy across three scientific benchmarks.</p>
-                      <h5>III. Results</h5>
+                      <p class="j-subhead">III. Results</p>
                       <p>On SciDocs, SciRepEval and a private lab corpus, our method improves nDCG@10 by 4.1 points over strong baselines while converging in fewer epochs.</p>
-                      <h5>References</h5>
+                      <p class="j-subhead">References</p>
                       <p class="j-ref">[1] T. Chen, L. Wu, and K. Park, “Graph-aware dense retrieval,” in <i>Proc. ACL</i>, 2024.</p>
                       <p class="j-ref">[2] M. Rossi et al., “Low-resource scientific search,” <i>J. Informetrics</i>, 2025.</p>
                     </div>
@@ -657,12 +665,12 @@
                   <div class="t-uni">Northfield Institute of Technology</div>
                   <div class="t-dept">Department of Computer Science &amp; Engineering</div>
                   <div class="t-rule" aria-hidden="true"></div>
-                  <h4 class="t-title">Adaptive Graph Learning for Scientific Discovery</h4>
+                  <p class="t-title">Adaptive Graph Learning for Scientific Discovery</p>
                   <p class="t-sub">A thesis submitted in partial fulfilment of the requirements for the degree of Doctor of Philosophy</p>
                   <p class="t-author">Aarav Sharma · 2026</p>
                   <div class="t-chapter">
                     <span class="t-chapnum">Chapter 3</span>
-                    <h5>Methodology</h5>
+                    <p class="t-subhead">Methodology</p>
                     <p><span class="drop">T</span>his chapter presents the proposed graph-aware retrieval framework and the experimental protocol used to evaluate it. We begin with an overview of the architecture, then formalise the training objective and describe the datasets.</p>
                     <div class="t-theorem">
                       <b>Theorem 3.1.</b> Let <i>G</i> = (<i>V</i>, <i>E</i>) be a connected citation graph and let <i>f</i><sub>θ</sub> be a query-aware encoder. Then the retrieval risk is bounded by the spectral gap of the normalised Laplacian <i>L</i><sub>sym</sub>.
@@ -689,7 +697,7 @@
                   <div class="b-running"><span>Designing Calm Systems</span><span>Chapter Two</span></div>
                   <div class="b-chapter">
                     <span class="b-num">Chapter Two</span>
-                    <h4>The Quiet Architecture</h4>
+                    <p class="b-title">The Quiet Architecture</p>
                     <svg class="b-ornament" viewBox="0 0 90 12" aria-hidden="true">
                       <path d="M2 6h30M58 6h30" stroke="currentColor" stroke-width="0.8"/>
                       <path d="M45 1.5 49 6l-4 4.5L41 6l4-4.5Z" fill="currentColor"/>
@@ -709,12 +717,12 @@
               <div class="project-panel" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" tabindex="0" hidden>
                 <article class="paper paper--cv">
                   <header class="cv-head">
-                    <h4>Aarav Sharma</h4>
+                    <p class="cv-name">Aarav Sharma</p>
                     <p class="cv-role">Ph.D. Candidate · Computational Linguistics &amp; Information Retrieval</p>
                     <p class="cv-contact">aarav.sharma@example.edu · github.com/aarav-sharma · Bengaluru, India</p>
                   </header>
                   <div class="cv-sec">
-                    <h5>Education</h5>
+                    <p class="cv-subhead">Education</p>
                     <div class="cv-row">
                       <b>Ph.D. in Computer Science</b><span>2022 – 2026 (expected)</span>
                       <p>Northfield Institute of Technology · Thesis: Adaptive Graph Learning for Scientific Discovery</p>
@@ -725,7 +733,7 @@
                     </div>
                   </div>
                   <div class="cv-sec">
-                    <h5>Research Experience</h5>
+                    <p class="cv-subhead">Research Experience</p>
                     <div class="cv-row">
                       <b>Graduate Research Assistant · Scientific Retrieval Lab</b><span>2023 – Present</span>
                       <ul>
@@ -741,14 +749,14 @@
                     </div>
                   </div>
                   <div class="cv-sec">
-                    <h5>Selected Publications</h5>
+                    <p class="cv-subhead">Selected Publications</p>
                     <div class="cv-row">
                       <p class="cv-pub"><b>A. Sharma</b>, R. Iyer, and M. Chen. “Adaptive Graph Learning for Low-Resource Scientific Retrieval.” <i>IEEE Trans. Data Science</i>, 2026.</p>
                       <p class="cv-pub"><b>A. Sharma</b> and R. Iyer. “Citation Signals for Scientific Search.” <i>Proc. ACL</i>, 2025.</p>
                     </div>
                   </div>
                   <div class="cv-sec">
-                    <h5>Skills &amp; Awards</h5>
+                    <p class="cv-subhead">Skills &amp; Awards</p>
                     <p class="cv-skills"><b>Languages:</b> Python, LaTeX, SQL, R &nbsp;·&nbsp; <b>Tools:</b> PyTorch, Hugging Face, Git, Docker</p>
                     <p class="cv-skills"><b>Honours:</b> Best Student Paper (ACL 2025) · Prime Minister's Research Fellowship</p>
                   </div>
@@ -1259,7 +1267,7 @@
         </div>
 
         <div class="footer__col">
-          <h4>Services</h4>
+          <h2 class="footer__col-title">Services</h2>
           <ul>
             <li><a href="#services">Research papers</a></li>
             <li><a href="#services">Theses &amp; dissertations</a></li>
@@ -1271,7 +1279,7 @@
         </div>
 
         <div class="footer__col">
-          <h4>Studio</h4>
+          <h2 class="footer__col-title">Studio</h2>
           <ul>
             <li><a href="#work">Inside the studio</a></li>
             <li><a href="#process">How it works</a></li>
@@ -1282,7 +1290,7 @@
         </div>
 
         <div class="footer__col footer__col--wide">
-          <h4>Formats &amp; tools</h4>
+          <h2 class="footer__col-title">Formats &amp; tools</h2>
           <div class="footer__chips">
             <span>IEEEtran</span><span>Elsevier</span><span>Springer</span><span>ACM</span><span>BibTeX</span><span>TikZ</span><span>Beamer</span><span>Report class</span><span>Book class</span><span>APA · Chicago</span>
           </div>
